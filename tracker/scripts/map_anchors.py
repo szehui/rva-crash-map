@@ -90,7 +90,9 @@ ROW_ANCHORS = {
     61: (37.37801, -77.40910, "surveyed", "VA-288 x I-95 geometry"),
     68: (37.68813, -77.45207, "surveyed", "I-95 x Sliding Hill Rd crossing geometry (Exit 86 = MM 86), gap 0.4 m"),
     69: (37.47764, -77.71794, "surveyed", "Brightwalton Rd x Webster Crescent Ln shared OSM node (gap 0.0 m)"),
-    70: (37.63003, -77.53562, "approximate", "W Broad St x N Parham Rd (source names only 'West Broad Street')"),
+    70: (37.35313, -77.35573, "surveyed", "Rivers Bend Blvd x Hogans Alley shared OSM node (gap 0.0 m); article gives the 12700 block near Hogans Alley"),
+    71: (37.68813, -77.45177, "surveyed", "snapped to the I-95 northbound (east) carriageway at the Sliding Hill Rd crossing; 26 m east of the row 68 southbound point"),
+    72: (37.63003, -77.53562, "approximate", "W Broad St x N Parham Rd (source names only 'West Broad Street')"),
 }
 
 # Fallback matching when row numbers shift: (row, location substring)
@@ -155,9 +157,11 @@ ROW_LOCATION_HINTS = {
     58: "mile marker 67 (Bensley",
     59: "Seventh Street overpass",
     61: "Ramp from Route 288 South",
-    68: "mile marker 86",
+    68: "I-95 southbound at mile marker 86",
     69: "Brightwalton Road & Webster Crescent",
-    70: "West Broad Street, Henrico",
+    70: "12700 block of Rivers Bend",
+    71: "I-95 northbound near Sliding Hill Road",
+    72: "West Broad Street, Henrico",
 }
 
 

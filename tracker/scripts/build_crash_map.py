@@ -219,11 +219,27 @@ def best_cached(loc, cache):
     return None
 
 
+NEG_RE = re.compile(r"^(none|no one|no injur|nobody|n/?a|not reported|unknown)\b")
+KILLED_RE = re.compile(r"^(\d+)?\s*(killed|dead|deceased|fatalit)")
+
+
 def num(s):
+    """Count of injured from an 'Injuries' cell.
+
+    Numbers inside parentheses are context, not counts: 'None reported (the
+    80-year-old mother whose bedroom was struck was not injured)' was being
+    counted as 80 injuries. Strip parentheticals first, then treat a leading
+    negation or an 'N killed' cell (a death, not an injury) as zero.
+    """
     s = (s or "").strip().lower()
-    if not s or s in ("none", "none reported", "not reported"):
+    if not s:
         return 0
-    m = re.search(r"\d+", s)
+    core = re.sub(r"\([^)]*\)", " ", s).strip(" .;,-")
+    if NEG_RE.match(core):
+        return 0
+    if KILLED_RE.match(core):
+        return 0
+    m = re.search(r"\d+", core)
     return int(m.group()) if m else 1
 
 
