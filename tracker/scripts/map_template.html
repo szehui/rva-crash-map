@@ -117,7 +117,7 @@ const MLABEL = {};
 // ?lat=&lon=&z= deep-links to a spot (handy for sharing "look at this pin")
 const Q = new URLSearchParams(location.search);
 const vLat = parseFloat(Q.get('lat')), vLon = parseFloat(Q.get('lon')), vZ = parseInt(Q.get('z'),10);
-const map = L.map('map',{zoomControl:true,scrollWheelZoom:true})
+const map = L.map('map',{zoomControl:true,scrollWheelZoom:true,closeOnClick:false})
    .setView(isFinite(vLat)&&isFinite(vLon)?[vLat,vLon]:[37.56,-77.48], isFinite(vZ)?vZ:10);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
   attribution:'&copy; OpenStreetMap contributors', maxZoom:19
