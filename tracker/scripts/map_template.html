@@ -65,6 +65,9 @@
     <h2>Jurisdiction</h2>
     <div id="locf"></div>
 
+    <h2>District overlay</h2>
+    <div id="distf"></div>
+
     <h2>Outcome</h2>
     <div id="sevf"></div>
 
@@ -76,6 +79,8 @@
       Solid markers are placed from a street address or intersection; markers with a
       dashed edge are interpolated from a highway mile marker; hollow markers are
       approximate (the source names no landmark).
+      District outlines come from city/county GIS services (Richmond council, county
+      boards of supervisors); hover any outline for the district name.
       <div id="foot"></div>
     </div>
   </aside>
@@ -171,6 +176,57 @@ function render(){
   document.getElementById('c-fatalc').textContent=vis.filter(m=>m._x.severity==="fatal").length;
 }
 if(!NOCTL) map.addLayer(cluster);
+
+// ---- district boundary overlay ---------------------------------------------
+// GeoJSON files come from fetch_boundaries.py (output/boundaries/, copied to the
+// map root at publish time). Polygons sit on their own pane under the markers.
+map.createPane('districts');
+map.getPane('districts').style.zIndex = 350;
+
+const DISTRICTS = [
+  {file:"richmond_council.geojson",        color:"#1f6feb", label:"Richmond City Council (9)",
+   name:p=>"District "+p.Name},
+  {file:"henrico_magisterial.geojson",     color:"#e8590c", label:"Henrico supervisors (5)",
+   name:p=>p.MAG_DIST_NAME},
+  {file:"hanover_magisterial.geojson",     color:"#2f9e44", label:"Hanover supervisors (7)",
+   name:p=>p.PROPDIST},
+  {file:"goochland_voting.geojson",        color:"#0c8599", label:"Goochland supervisors (5)",
+   name:p=>p.NAME},
+  {file:"chesterfield_magisterial.geojson",color:"#7048e8", label:"Chesterfield supervisors (5)",
+   name:p=>p.MagDistName}
+];
+function tc(s){return String(s||"").replace(/\S+/g,w=>w[0]+w.slice(1).toLowerCase());}
+
+document.getElementById('distf').innerHTML = DISTRICTS.map(c=>
+  '<label class="f"><input type="checkbox" disabled data-dist="'+c.file+'">'+
+  '<span class="sw" style="background:'+c.color+';border-radius:2px"></span>'+
+  c.label+'</label>').join('');
+
+DISTRICTS.forEach(c=>{
+  const cb = document.querySelector('#distf input[data-dist="'+c.file+'"]');
+  function styleOn(hover){return {pane:'districts',color:c.color,weight:hover?2.6:1.4,
+    opacity:0.9,fillColor:c.color,fillOpacity:hover?0.16:0.06};}
+  fetch('boundaries/'+c.file,{cache:'no-cache'})
+   .then(r=>{if(!r.ok) throw new Error('HTTP '+r.status); return r.json();})
+   .then(gj=>{
+     const lyr = L.geoJSON(gj,{pane:'districts',style:styleOn(false),
+       onEachFeature:(f,l)=>{
+         l.bindTooltip(tc(c.name(f.properties)),{sticky:true,direction:'top',opacity:0.95});
+         l.on('mouseover',()=>l.setStyle(styleOn(true)));
+         l.on('mouseout',()=>l.setStyle(styleOn(false)));
+       }});
+     c.layer = lyr;
+     if(cb.checked) lyr.addTo(map);
+     cb.disabled = false;
+   })
+   .catch(e=>{
+     cb.disabled = true;
+     cb.parentElement.title = 'boundaries unavailable: '+e.message;
+     cb.parentElement.style.opacity = 0.45;
+   });
+  cb.onchange = ()=>{ if(!c.layer) return;
+    cb.checked ? c.layer.addTo(map) : map.removeLayer(c.layer); };
+});
 
 // jurisdiction filters
 const locCounts={}; INC.forEach(x=>locCounts[x.locality]=(locCounts[x.locality]||0)+1);

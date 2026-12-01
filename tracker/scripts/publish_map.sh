@@ -36,6 +36,18 @@ if (( BUILT_AT < START - 2 )); then
   exit 1
 fi
 
+echo "== boundaries"
+# District outlines change only on redistricting, so fetch once and reuse. A stale
+# or missing file is repaired here; a valid file costs nothing and keeps the
+# nightly run off the county GIS servers.
+if ! python3 fetch_boundaries.py --check >/dev/null 2>&1; then
+  python3 fetch_boundaries.py || { echo "FAIL: fetch_boundaries.py"; exit 1; }
+fi
+# capture first, then filter — a pipe would mask the validation exit status
+CHECK_OUT=$(python3 fetch_boundaries.py --check 2>&1) || {
+  echo "$CHECK_OUT" | tail -6; echo "FAIL: boundary files invalid"; exit 1; }
+echo "$CHECK_OUT" | tail -5
+
 echo "== audit"
 AUDIT_OUT=$(python3 locality_audit.py 2>&1)
 AUDIT_CODE=$?
@@ -55,6 +67,8 @@ echo "== publish"
 [[ -d "$DEST/.git" ]] || { echo "FAIL: $DEST is not a git checkout"; exit 1; }
 cp "$OUT/rva_crash_map.html" "$DEST/index.html" || exit 1
 cp "$OUT/rva_crashes.geojson" "$OUT/rva_crash_incidents.json" "$DEST/" || exit 1
+mkdir -p "$DEST/boundaries" || exit 1
+cp "$OUT"/boundaries/*.geojson "$DEST/boundaries/" || exit 1
 
 cd "$DEST" || exit 1
 if [[ -z "$(git status --porcelain)" ]]; then
