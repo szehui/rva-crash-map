@@ -123,6 +123,14 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
   attribution:'&copy; OpenStreetMap contributors', maxZoom:19
 }).addTo(map);
 
+// Popups: a mobile tap can fire a second synthesized click right after the one that
+// opened the popup, which used to dismiss the card instantly. closeOnClick is off and
+// this handler only dismisses on a deliberate later tap (marker clicks don't reach the
+// map, so tapping a pin never closes its own card).
+let popupOpenedAt = 0;
+map.on('popupopen', ()=>{ popupOpenedAt = Date.now(); });
+map.on('click', ()=>{ if(Date.now() - popupOpenedAt > 450) map.closePopup(); });
+
 // ?nocluster=1 disables clustering (useful for verifying individual placements)
 const NOCTL = new URLSearchParams(location.search).get('nocluster') === '1';
 const cluster = NOCTL ? {clearLayers(){map.eachLayer(l=>{if(l.options&&l.options.icon)map.removeLayer(l);});}, addLayers(l){l.forEach(m=>m.addTo(map));}}
