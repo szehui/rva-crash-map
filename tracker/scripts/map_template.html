@@ -135,6 +135,9 @@ map.on('click', ()=>{ if(Date.now() - popupOpenedAt > 450) map.closePopup(); });
 const NOCTL = new URLSearchParams(location.search).get('nocluster') === '1';
 const cluster = NOCTL ? {clearLayers(){map.eachLayer(l=>{if(l.options&&l.options.icon)map.removeLayer(l);});}, addLayers(l){l.forEach(m=>m.addTo(map));}}
                      : L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:44,
+  // Keep markers alive when a popup auto-pans them near the edge: pruning the marker
+  // tears down its popup, which is what made the info card vanish on a phone.
+  removeOutsideVisibleBounds:false,
   iconCreateFunction:(c)=>{const n=c.getChildCount();const s=n>19?48:(n>9?42:36);
     return L.divIcon({html:'<div style="background:#1b1b1b;color:#fff;border-radius:50%;width:'+s+'px;height:'+s+'px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:'+(s>40?14:12)+'px;box-shadow:0 0 0 3px rgba(255,255,255,.85)">'+n+'</div>',
       className:'',iconSize:[s,s]});}});
@@ -186,7 +189,9 @@ function icon(x){
 const state={loc:new Set(Object.keys(COLORS)),sev:new Set(["fatal","injury","property"]),month:null,district:new Set()};
 const markers = INC.map(x=>{
   const m=L.marker([x.lat,x.lon],{icon:icon(x)});
-  m.bindPopup(popup(x)); m._x=x; return m;
+  // maxWidth keeps the card inside a 390px phone screen; generous bottom padding keeps
+  // the auto-pan from tucking the card under the bottom edge.
+  m.bindPopup(popup(x),{maxWidth:280,autoPanPadding:[18,26]}); m._x=x; return m;
 });
 
 function render(){
