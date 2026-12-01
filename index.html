@@ -128,7 +128,11 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
 // this handler only dismisses on a deliberate later tap (marker clicks don't reach the
 // map, so tapping a pin never closes its own card).
 let popupOpenedAt = 0;
-map.on('popupopen', ()=>{ popupOpenedAt = Date.now(); });
+map.on('popupopen', (e)=>{
+  popupOpenedAt = Date.now();
+  // one card at a time — with autoClose off, opening another pin must replace the card
+  markers.forEach(m=>{ if(m!==e.layer && m.isPopupOpen()) m.closePopup(); });
+});
 map.on('click', ()=>{ if(Date.now() - popupOpenedAt > 450) map.closePopup(); });
 
 // ?nocluster=1 disables clustering (useful for verifying individual placements)
@@ -189,9 +193,11 @@ function icon(x){
 const state={loc:new Set(Object.keys(COLORS)),sev:new Set(["fatal","injury","property"]),month:null,district:new Set()};
 const markers = INC.map(x=>{
   const m=L.marker([x.lat,x.lon],{icon:icon(x)});
-  // maxWidth keeps the card inside a 390px phone screen; generous bottom padding keeps
-  // the auto-pan from tucking the card under the bottom edge.
-  m.bindPopup(popup(x),{maxWidth:280,autoPanPadding:[18,26]}); m._x=x; return m;
+  // maxWidth keeps the card inside a 390px phone screen. autoClose:false is the mobile
+  // fix: Leaflet otherwise closes on any map 'preclick', and a tap on a phone auto-pans
+  // the map under the finger so the same tap lands on the background and dismisses the
+  // card instantly. Dismissal is handled explicitly by the guarded map click below.
+  m.bindPopup(popup(x),{maxWidth:280,autoClose:false,autoPanPadding:[18,26]}); m._x=x; return m;
 });
 
 function render(){
