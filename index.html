@@ -130,8 +130,11 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
 let popupOpenedAt = 0;
 map.on('popupopen', (e)=>{
   popupOpenedAt = Date.now();
-  // one card at a time — with autoClose off, opening another pin must replace the card
-  markers.forEach(m=>{ if(m!==e.layer && m.isPopupOpen()) m.closePopup(); });
+  // one card at a time — Leaflet's popupopen carries {popup}, and the owning marker is
+  // popup._source (there is no e.layer). Compare against the source, or this closes the
+  // card that just opened.
+  const src = e.popup && e.popup._source;
+  if(src) markers.forEach(m=>{ if(m!==src && m.isPopupOpen()) m.closePopup(); });
 });
 map.on('click', ()=>{ if(Date.now() - popupOpenedAt > 450) map.closePopup(); });
 
