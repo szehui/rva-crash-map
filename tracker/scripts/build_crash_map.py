@@ -31,6 +31,8 @@ import difflib
 import json
 import os
 import re
+import subprocess
+import sys
 import time
 from collections import Counter
 from urllib.parse import quote
@@ -307,7 +309,95 @@ def main():
             "pre_window": bool(date) and date < WINDOW_START,
             "geo_confidence": g.get("confidence", "approximate"),
             "geo_how": g.get("how", g.get("display", "")),
+            "district": None,
         })
+
+    # ---- district attribution (point-in-polygon against overlay boundaries) ----
+    BOUNDS_DIR = os.path.join(OUT_DIR, "boundaries")
+    # locality -> (boundary file, label, name field, formatter). Attribution only
+    # searches the crash's own locality, so a pin near a border cannot inherit a
+    # neighbouring jurisdiction's district.
+    DISTRICT_FILES = {
+        "City of Richmond": ("richmond_council.geojson", "Richmond City Council", "Name",
+                             lambda v: f"District {v}"),
+        "Henrico County": ("henrico_magisterial.geojson", "Henrico supervisors",
+                           "MAG_DIST_NAME", str.title),
+        "Hanover County": ("hanover_magisterial.geojson", "Hanover supervisors",
+                           "PROPDIST", str.title),
+        "Goochland County": ("goochland_voting.geojson", "Goochland supervisors",
+                             "NAME", str.title),
+        "Chesterfield County": ("chesterfield_magisterial.geojson", "Chesterfield supervisors",
+                                "MagDistName", str.title),
+    }
+    # dataset spellings that differ from the district's usual written name
+    DISTRICT_DISPLAY = {"Cloverhill": "Clover Hill"}
+
+    def ensure_boundaries():
+        """Fetch district overlays if any are missing or invalid."""
+        missing = [fname for _, (fname, _, _, _) in DISTRICT_FILES.items()
+                   if not os.path.exists(os.path.join(BOUNDS_DIR, fname))]
+        if missing:
+            print("boundaries missing or incomplete, fetching ...")
+            try:
+                subprocess.run([sys.executable, os.path.join(HERE, "fetch_boundaries.py")],
+                               check=True, cwd=HERE)
+            except subprocess.CalledProcessError as exc:
+                print(f"  boundary fetch failed: {exc}; districts will be unattributed")
+
+    def load_district_polys():
+        """Return {locality: [(district_name, [rings])]}."""
+        out = {}
+        for loc, (fname, _label, name_field, fmt) in DISTRICT_FILES.items():
+            p = os.path.join(BOUNDS_DIR, fname)
+            try:
+                d = json.load(open(p))
+            except (OSError, ValueError):
+                continue
+            polys = []
+            for f in d.get("features", []):
+                props = f.get("properties") or {}
+                geom = f.get("geometry") or {}
+                gtype = geom.get("type")
+                coords = geom.get("coordinates")
+                if not coords:
+                    continue
+                rings_raw = coords if gtype == "Polygon" else coords[0]
+                rings = [[(pt[1], pt[0]) for pt in ring] for ring in rings_raw if len(ring) >= 4]
+                val = props.get(name_field)
+                if rings and val not in (None, ""):
+                    nm = fmt(str(val))
+                    polys.append((DISTRICT_DISPLAY.get(nm, nm), rings))
+            out[loc] = polys
+        return out
+
+    def point_in_ring(lat, lon, ring):
+        inside = False
+        n = len(ring)
+        j = n - 1
+        for i in range(n):
+            yi, xi = ring[i]
+            yj, xj = ring[j]
+            if ((yi > lat) != (yj > lat)) and (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi):
+                inside = not inside
+            j = i
+        return inside
+
+    def district_for(lat, lon, locality, polys_by_loc):
+        for nm, rings in polys_by_loc.get(locality, []):
+            for ring in rings:
+                if point_in_ring(lat, lon, ring):
+                    return nm
+        return None
+
+    ensure_boundaries()
+    district_polys = load_district_polys()
+    for x in incidents:
+        x["district"] = (district_for(x["lat"], x["lon"], x["locality"], district_polys)
+                         or "unattributed") if district_polys else None
+    # Full roster per locality so the chart can show districts with zero reported
+    # crashes instead of silently omitting them.
+    district_catalog = {loc: sorted({nm for nm, _ in polys})
+                        for loc, polys in district_polys.items()}
 
     os.makedirs(OUT_DIR, exist_ok=True)
     json.dump(cache, open(CACHE, "w"), indent=2)
@@ -322,6 +412,7 @@ def main():
 
     tpl = open(TEMPLATE).read()
     html = tpl.replace("__DATA__", json.dumps(incidents, ensure_ascii=False))
+    html = html.replace("__DISTRICTS__", json.dumps(district_catalog, ensure_ascii=False))
     open(os.path.join(OUT_DIR, "rva_crash_map.html"), "w").write(html)
 
     pre = sum(1 for x in incidents if x.get("pre_window"))
@@ -329,6 +420,8 @@ def main():
           f"approx={sum(1 for x in incidents if x['approx'])} ungeocoded={missing}")
     print("by locality:", dict(Counter(x["locality"] for x in incidents)))
     print("by severity:", dict(Counter(x["severity"] for x in incidents)))
+    if any(x.get("district") for x in incidents):
+        print("by district:", dict(Counter(x["district"] for x in incidents if x.get("district"))))
     print("outputs:", OUT_DIR)
 
 

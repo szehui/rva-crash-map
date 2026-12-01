@@ -270,6 +270,38 @@ Gotchas:
   `elections.virginia.gov/media/redistricting/gis/-zip-files/<LOCALITY>_COUNTY.zip`
   (shapefiles, EPSG:3968 — needs reprojection).
 
+### District attribution and the by-district chart
+
+`build_crash_map.py` tags every incident with a `district` — point-in-polygon against
+the same five files, searched **only within the incident's own locality** so a pin near
+a border cannot inherit a neighbouring jurisdiction's district. The value is the plain
+district name (`District 3`, `Tuckahoe`, `South Anna`) or `unattributed` for a point
+outside every polygon (the New Kent row has no boundary file; an approximate Henrico
+pin can also sit just outside Henrico's line — that is reported honestly, not guessed).
+The field is written into `rva_crash_incidents.json`, the GeoJSON properties, and each
+marker popup.
+
+`publish_map.sh` runs the boundary step **before** `build_crash_map.py` because the build
+needs the polygons; the build also self-heals by running `fetch_boundaries.py` if any
+file is missing, so a standalone `python3 build_crash_map.py` still attributes correctly.
+
+The sidebar chart groups counts by locality and district, and includes districts with
+zero reported crashes — `Clover Hill 0` is an explicit statement, not an omission. Rows
+with crashes are clickable and filter the map (multi-select, dims the rest). The full
+roster is injected as `__DISTRICTS__`, so the chart is complete even before the
+boundary fetches finish.
+
+Map labels: each polygon carries a permanent label (`dlabel`) drawn above the markers
+(tooltips are `pointer-events:none`, so pins under a label stay clickable). Labels show
+at zoom ≥ 11, or at zoom ≥ 10 when exactly one overlay is enabled; at the regional
+overview with several overlays on they collide in Richmond's nine small districts, so
+hover reveals only the district under the cursor.
+
+Gotcha: dataset spellings drift. Chesterfield stores `CLOVERHILL`; the display map
+(`DISTRICT_DISPLAY` in Python, `DSP` in the template) renders it `Clover Hill`. Any new
+mismatch must be fixed in **both** places or the map label and the chart row will
+disagree.
+
 Screenshot without a display (the browser tool has no Chrome here):
 
 ```bash
@@ -507,6 +539,7 @@ Police lookup per-run: `Police lookup: swept N rows → M cells updated, K uncha
 
 ## Status
 
+- 2026-12-01: **district attribution + by-district chart shipped.** Each incident now carries a `district` (point-in-polygon within its own locality; 69/71 attributed, 1 New Kent row and 1 approximate eastern-Henrico pin honestly `unattributed`). Sidebar "Crashes by district" groups counts by locality, includes zero-crash districts, and filters the map on click; popups show the district. District names render as permanent labels above the markers (zoom ≥ 11, or ≥ 10 with one overlay on; hover at wider zooms). Verified: 27 chart rows (20 clickable), 31 labeled polygons, filter 71→11→71, zero console errors.
 - 2026-12-01: **district boundary overlay shipped.** `fetch_boundaries.py` pulls five ArcGIS polygon services (Richmond council 9, Henrico 5, Hanover 7, Goochland 5, Chesterfield 5) as simplified WGS84 GeoJSON into `output/boundaries/`, the map template renders them on a dedicated pane under the markers with hover district names, and `publish_map.sh` fetches only when the files are missing/invalid and copies them to the repo. Verified in-browser at 1600×1000: 31 polygons, zero console errors.
 - 2026-12-01 09:00 ET monthly rollup (cron `0a77de5b7c86`, November 2026): `monthly_summary.py` → **31 incidents, 14 deaths / 12 fatal crashes, 25 injured**, +14 incidents vs October (17). Jurisdictions: Chesterfield 13, Henrico 7, Richmond 6, Hanover 5. VRU 11/31 (35%) incidents, 7/14 (50%) deaths. 13 interstate/route vs 18 surface street; repeat corridors I-95 (6), I-64 (2), Midlothian Tpke (2). Wrote `output/monthly/2026-11.md`.
   - **Fixed a real number bug before publishing:** the script first printed **112 injured**. `build_crash_map.py::num()` pulled the first digit out of parenthetical text, so the 11/16 Kingscross Rd row — `None reported (the 80-year-old mother … was not injured)` — counted as 80 injuries; six other rows (`None reported (1 fatality)`, `2 killed`) each added a phantom 1–2. New `num()` strips parentheticals and treats a leading negation or `N killed` as zero → 25 injured, severity 15 injury / 12 fatal / 4 property. All 71 dataset rows re-checked: no other cell now over-counts.

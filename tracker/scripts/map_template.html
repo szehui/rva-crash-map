@@ -47,6 +47,18 @@
   .pop a{color:#1f6feb;text-decoration:none}
   .leaflet-popup-content{margin:11px 13px}
   #foot{font-size:10.5px;color:#9a9a9a;margin-top:14px}
+  /* permanent district name labels drawn at each polygon's centre */
+  .leaflet-tooltip.dlabel{display:none;background:rgba(255,255,255,.92);border:0;
+    box-shadow:0 0 0 1px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.10);border-radius:3px;
+    padding:1px 4px;font-size:10.5px;font-weight:700;color:#242424;
+    letter-spacing:.2px;white-space:nowrap;text-shadow:0 0 2px #fff,0 0 2px #fff}
+  .leaflet-tooltip.dlabel::before{display:none}
+  .show-dlabels .leaflet-tooltip.dlabel,.leaflet-tooltip.dlabel.dlabel-hover{display:block}
+  .dgroup{font-size:9.5px;text-transform:uppercase;letter-spacing:.4px;color:#8a8a8a;
+    margin:9px 0 4px;font-weight:700}
+  .dbar .m{width:104px;flex:0 0 104px;font-size:10px;white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis}
+  .dbar:hover .track{outline:1px solid #c9c4ba}
   @media (max-width:820px){#app{flex-direction:column}#side{width:100%;min-width:0;height:auto;max-height:46%;border-right:0;border-bottom:1px solid #ddd}#map{height:54%}}
 </style>
 </head>
@@ -67,6 +79,9 @@
 
     <h2>District overlay</h2>
     <div id="distf"></div>
+
+    <h2>Crashes by district</h2>
+    <div class="bars" id="dists"></div>
 
     <h2>Outcome</h2>
     <div id="sevf"></div>
@@ -91,6 +106,7 @@
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
 const INC = __DATA__;
+const DISTCAT = __DISTRICTS__;   // {locality: [district names]} incl. zero-crash districts
 const COLORS = {
   "City of Richmond":"#1f6feb","Henrico County":"#e8590c",
   "Chesterfield County":"#7048e8","Hanover County":"#2f9e44","New Kent County":"#c2255c","Charles City County":"#868e96"
@@ -135,6 +151,7 @@ function popup(x){
     '<div class="loc">'+esc(x.location)+'</div>'+
     '<div style="font-size:10.5px;color:#8a8a8a;margin:-3px 0 6px">'+esc(CONF[conf]||CONF.approximate)+'</div>'+
     '<div style="font-size:11.5px;color:#666;margin-bottom:6px">'+esc(x.locality)+'</div>'+
+    (x.district&&x.district!=="unattributed"?'<div class="row"><b>District</b><span>'+esc(x.district)+'</span></div>':'')+
     (x.what?'<div class="what">'+esc(x.what)+'</div>':'')+
     (x.injuries?'<div class="row"><b>Injuries</b><span>'+esc(x.injuries)+'</span></div>':'')+
     (x.fatalities?'<div class="row"><b>Fatalities</b><span>'+esc(x.fatalities)+'</span></div>':'')+
@@ -158,7 +175,7 @@ function icon(x){
   return L.divIcon({html:html,className:'',iconSize:[r*2+6,r*2+6],iconAnchor:[r+3,r+3],popupAnchor:[0,-r-2]});
 }
 
-const state={loc:new Set(Object.keys(COLORS)),sev:new Set(["fatal","injury","property"]),month:null};
+const state={loc:new Set(Object.keys(COLORS)),sev:new Set(["fatal","injury","property"]),month:null,district:new Set()};
 const markers = INC.map(x=>{
   const m=L.marker([x.lat,x.lon],{icon:icon(x)});
   m.bindPopup(popup(x)); m._x=x; return m;
@@ -166,7 +183,9 @@ const markers = INC.map(x=>{
 
 function render(){
   cluster.clearLayers();
-  const vis=markers.filter(m=>state.loc.has(m._x.locality)&&state.sev.has(m._x.severity)&&(!state.month||m._x.month===state.month));
+  const vis=markers.filter(m=>state.loc.has(m._x.locality)&&state.sev.has(m._x.severity)&&
+    (!state.month||m._x.month===state.month)&&
+    (!state.district.size||state.district.has(m._x.district)));
   cluster.addLayers(vis);
   const deaths=vis.reduce((a,b)=>a+(b._x.fatal_n||0),0);
   const inj=vis.reduce((a,b)=>a+(b._x.inj_n||0),0);
@@ -174,6 +193,12 @@ function render(){
   document.getElementById('c-deaths').textContent=deaths;
   document.getElementById('c-inj').textContent=inj;
   document.getElementById('c-fatalc').textContent=vis.filter(m=>m._x.severity==="fatal").length;
+  // dim district bars that the active district filter excludes
+  document.querySelectorAll('#dists .dbar').forEach(b=>{
+    const on=state.district.has(b.dataset.district);
+    b.style.opacity=(state.district.size&&!on)?0.3:1;
+    b.style.fontWeight=on?'700':'400';
+  });
 }
 if(!NOCTL) map.addLayer(cluster);
 
@@ -195,7 +220,18 @@ const DISTRICTS = [
   {file:"chesterfield_magisterial.geojson",color:"#7048e8", label:"Chesterfield supervisors (5)",
    name:p=>p.MagDistName}
 ];
+// Labels stay hidden at the regional overview where Richmond's 9 small districts
+// would collide — except when a single overlay is on, which leaves plenty of room.
+function syncLabels(){
+  const active = DISTRICTS.filter(c=>c.layer && map.hasLayer(c.layer)).length;
+  const show = map.getZoom() >= 11 || (active === 1 && map.getZoom() >= 10);
+  document.getElementById('map').classList.toggle('show-dlabels', show);
+}
+map.on('zoomend', syncLabels);
+syncLabels();
 function tc(s){return String(s||"").replace(/\S+/g,w=>w[0]+w.slice(1).toLowerCase());}
+// dataset spellings that differ from the district's usual written name
+const DSP={"Cloverhill":"Clover Hill"};
 
 document.getElementById('distf').innerHTML = DISTRICTS.map(c=>
   '<label class="f"><input type="checkbox" disabled data-dist="'+c.file+'">'+
@@ -211,13 +247,22 @@ DISTRICTS.forEach(c=>{
    .then(gj=>{
      const lyr = L.geoJSON(gj,{pane:'districts',style:styleOn(false),
        onEachFeature:(f,l)=>{
-         l.bindTooltip(tc(c.name(f.properties)),{sticky:true,direction:'top',opacity:0.95});
-         l.on('mouseover',()=>l.setStyle(styleOn(true)));
-         l.on('mouseout',()=>l.setStyle(styleOn(false)));
+         // permanent label at the polygon centre, drawn above the markers (tooltips
+         // are pointer-events:none, so pins underneath stay clickable). CSS hides it
+         // at wide zooms and reveals it on hover for just the district under the cursor.
+         l.bindTooltip(DSP[tc(c.name(f.properties))]||tc(c.name(f.properties)),
+           {permanent:true,direction:'center',className:'dlabel',opacity:1});
+         l.on('mouseover',()=>{l.setStyle(styleOn(true));
+           const el=l.getTooltip()&&l.getTooltip().getElement();
+           if(el) el.classList.add('dlabel-hover');});
+         l.on('mouseout',()=>{l.setStyle(styleOn(false));
+           const el=l.getTooltip()&&l.getTooltip().getElement();
+           if(el) el.classList.remove('dlabel-hover');});
        }});
      c.layer = lyr;
      if(cb.checked) lyr.addTo(map);
      cb.disabled = false;
+     syncLabels();
    })
    .catch(e=>{
      cb.disabled = true;
@@ -225,7 +270,7 @@ DISTRICTS.forEach(c=>{
      cb.parentElement.style.opacity = 0.45;
    });
   cb.onchange = ()=>{ if(!c.layer) return;
-    cb.checked ? c.layer.addTo(map) : map.removeLayer(c.layer); };
+    cb.checked ? c.layer.addTo(map) : map.removeLayer(c.layer); syncLabels(); };
 });
 
 // jurisdiction filters
@@ -257,10 +302,42 @@ document.getElementById('months').innerHTML=months.map(m=>{
    '<span class="s" style="width:'+(p/set.length*w)+'%;background:#7a8b99"></span></span>'+
    '<span class="cnt" style="margin-left:0">'+set.length+'</span></div>';
 }).join('');
-document.querySelectorAll('.bar').forEach(el=>el.onclick=()=>{
+document.querySelectorAll('#months .bar').forEach(el=>el.onclick=()=>{
   const m=el.dataset.month;
   state.month = (state.month===m)?null:m;
-  document.querySelectorAll('.bar').forEach(b=>b.style.opacity=(state.month&&b.dataset.month!==state.month)?0.35:1);
+  document.querySelectorAll('#months .bar').forEach(b=>b.style.opacity=(state.month&&b.dataset.month!==state.month)?0.35:1);
+  render();
+});
+
+// crashes by district — grouped by locality, click a row to filter
+const distByLoc={}, distUnattributed=[];
+INC.forEach(x=>{
+  if(!x.district||x.district==="unattributed"){distUnattributed.push(x);return;}
+  (distByLoc[x.locality]=distByLoc[x.locality]||{})[x.district]=
+    (distByLoc[x.locality][x.district]||0)+1;
+});
+document.getElementById('dists').innerHTML =
+  Object.keys(COLORS).filter(k=>distByLoc[k]||DISTCAT[k]).map(loc=>{
+    const counts=distByLoc[loc]||{};
+    const rows=[...new Set([...(DISTCAT[loc]||[]),...Object.keys(counts)])]
+      .map(d=>[d,counts[d]||0]).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+    const maxD=Math.max(1,...rows.map(r=>r[1]));
+    return '<div class="dgroup">'+esc(loc.replace(" County","").replace("City of ",""))+'</div>'+
+      rows.map(([d,n])=>
+        '<div class="bar'+(n?' dbar':'')+'" data-district="'+esc(d)+'"'+(n?'':' style="opacity:.45"')+
+        ' title="'+esc(d)+' — '+n+' crash'+(n===1?'':'es')+'">'+
+        '<span class="m">'+esc(d)+'</span>'+
+        '<span class="track"><span class="s" style="width:'+(n/maxD*100)+'%;background:'+
+        (COLORS[loc]||"#868e96")+'"></span></span>'+
+        '<span class="cnt">'+n+'</span></div>').join('');
+  }).join('')+
+  (distUnattributed.length?'<div class="dgroup" style="opacity:.6">not attributable</div>'+
+    '<div class="bar" style="opacity:.6"><span class="m" style="width:104px;flex:0 0 104px;font-size:10px">outside a district</span>'+
+    '<span class="track"></span><span class="cnt">'+distUnattributed.length+'</span></div>':'');
+
+document.querySelectorAll('#dists .dbar').forEach(el=>el.onclick=()=>{
+  const d=el.dataset.district;
+  state.district.has(d)?state.district.delete(d):state.district.add(d);
   render();
 });
 

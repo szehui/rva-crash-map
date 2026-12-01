@@ -25,8 +25,22 @@ cd "$SCRIPTS" || { echo "FAIL: scripts dir missing"; exit 1; }
 
 echo "== build"
 python3 map_anchors.py || { echo "FAIL: map_anchors.py"; exit 1; }
+
+echo "== boundaries"
+# District outlines change only on redistricting, so fetch once and reuse. The map
+# build reads these for point-in-polygon district attribution, so they must exist
+# before build_crash_map.py runs. A stale or missing file is repaired here; a valid
+# file costs nothing and keeps the nightly run off the county GIS servers.
+if ! python3 fetch_boundaries.py --check >/dev/null 2>&1; then
+  python3 fetch_boundaries.py || { echo "FAIL: fetch_boundaries.py"; exit 1; }
+fi
+# capture first, then filter — a pipe would mask the validation exit status
+CHECK_OUT=$(python3 fetch_boundaries.py --check 2>&1) || {
+  echo "$CHECK_OUT" | tail -6; echo "FAIL: boundary files invalid"; exit 1; }
+echo "$CHECK_OUT" | tail -5
+
 START=$(date +%s)
-python3 build_crash_map.py 2>&1 | grep -v FutureWarning | grep -v "warnings.warn" | tail -6
+python3 build_crash_map.py 2>&1 | grep -v FutureWarning | grep -v "warnings.warn" | tail -7
 # the pipe masks the exit status, so verify the build actually rewrote its artefacts —
 # a stale JSON left over from a previous run would otherwise get published.
 [[ -s "$OUT/rva_crash_incidents.json" ]] || { echo "FAIL: no incidents output"; exit 1; }
@@ -35,18 +49,6 @@ if (( BUILT_AT < START - 2 )); then
   echo "FAIL: build_crash_map.py did not refresh its output (stale artefact)"
   exit 1
 fi
-
-echo "== boundaries"
-# District outlines change only on redistricting, so fetch once and reuse. A stale
-# or missing file is repaired here; a valid file costs nothing and keeps the
-# nightly run off the county GIS servers.
-if ! python3 fetch_boundaries.py --check >/dev/null 2>&1; then
-  python3 fetch_boundaries.py || { echo "FAIL: fetch_boundaries.py"; exit 1; }
-fi
-# capture first, then filter — a pipe would mask the validation exit status
-CHECK_OUT=$(python3 fetch_boundaries.py --check 2>&1) || {
-  echo "$CHECK_OUT" | tail -6; echo "FAIL: boundary files invalid"; exit 1; }
-echo "$CHECK_OUT" | tail -5
 
 echo "== audit"
 AUDIT_OUT=$(python3 locality_audit.py 2>&1)
