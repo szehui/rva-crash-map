@@ -123,20 +123,20 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
   attribution:'&copy; OpenStreetMap contributors', maxZoom:19
 }).addTo(map);
 
-// Popups: a mobile tap can fire a second synthesized click right after the one that
-// opened the popup, which used to dismiss the card instantly. closeOnClick is off and
-// this handler only dismisses on a deliberate later tap (marker clicks don't reach the
-// map, so tapping a pin never closes its own card).
+// Popups: a tap can deliver a follow-up click after the one that opened the card (and
+// the popup's auto-pan moves the map under the finger), which used to dismiss the card
+// instantly. Popups are bound with autoClose:false so nothing else closes them, and this
+// handler dismisses only on a later deliberate tap. 700ms covers slow/janky phones.
 let popupOpenedAt = 0;
 map.on('popupopen', (e)=>{
-  popupOpenedAt = Date.now();
+  popupOpenedAt = performance.now();
   // one card at a time — Leaflet's popupopen carries {popup}, and the owning marker is
   // popup._source (there is no e.layer). Compare against the source, or this closes the
   // card that just opened.
   const src = e.popup && e.popup._source;
   if(src) markers.forEach(m=>{ if(m!==src && m.isPopupOpen()) m.closePopup(); });
 });
-map.on('click', ()=>{ if(Date.now() - popupOpenedAt > 450) map.closePopup(); });
+map.on('click', ()=>{ if(performance.now() - popupOpenedAt > 700) map.closePopup(); });
 
 // ?nocluster=1 disables clustering (useful for verifying individual placements)
 const NOCTL = new URLSearchParams(location.search).get('nocluster') === '1';
