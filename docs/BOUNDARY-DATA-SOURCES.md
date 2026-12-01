@@ -70,6 +70,11 @@ that level). Per-locality is the only route.
 
 ## Build notes for the overlay
 
+Implemented in `tracker/scripts/fetch_boundaries.py` (writes
+`output/boundaries/*.geojson`) and rendered by `map_template.html` on a dedicated
+`districts` pane (zIndex 350, under the marker clusters); `publish_map.sh` copies
+the files to the Pages root and only re-fetches when they are missing or invalid.
+
 1. **Fetch as GeoJSON, already in WGS84:**
    `.../query?where=1=1&outFields=*&outSR=4326&f=geojson`
 2. **Simplify — this is not optional.** Raw geometry for all five is **7.5 MB**
