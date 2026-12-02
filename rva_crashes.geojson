@@ -29,7 +29,9 @@
     "pre_window": false,
     "geo_confidence": "interpolated",
     "geo_how": "OSM mile-marker 88 node on I-95",
-    "district": "Ashland"
+    "district": "Ashland",
+    "vru": false,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -60,7 +62,9 @@
     "pre_window": false,
     "geo_confidence": "approximate",
     "geo_how": "7800 W BROAD ST, RICHMOND, VA, 23294",
-    "district": "Brookland"
+    "district": "Brookland",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -91,7 +95,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM address node 9000 River Rd (Chesterfield); corrects a Census match to a Henrico River Rd",
-    "district": "Matoaca"
+    "district": "Matoaca",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -122,7 +128,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "Census address 10300 River Rd; between Chesdin Ridge Dr and Chesdin Park Dr",
-    "district": "Matoaca"
+    "district": "Matoaca",
+    "vru": true,
+    "road_owner": null
    }
   },
   {
@@ -153,7 +161,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM shared intersection node (gap 0.0 m)",
-    "district": "Tuckahoe"
+    "district": "Tuckahoe",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -184,7 +194,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM shared intersection node (gap 0.0 m)",
-    "district": "Brookland"
+    "district": "Brookland",
+    "vru": true,
+    "road_owner": null
    }
   },
   {
@@ -215,7 +227,9 @@
     "pre_window": false,
     "geo_confidence": "interpolated",
     "geo_how": "I-64 MM 217, interpolated between OSM exits 214 and 220 (New Kent)",
-    "district": "unattributed"
+    "district": "unattributed",
+    "vru": false,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -246,7 +260,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "New Market Rd x Turner Rd geometry",
-    "district": "Varina"
+    "district": "Varina",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -277,7 +293,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM shared intersection node (gap 0.0 m)",
-    "district": "District 4"
+    "district": "District 4",
+    "vru": true,
+    "road_owner": null
    }
   },
   {
@@ -308,7 +326,9 @@
     "pre_window": false,
     "geo_confidence": "midpoint",
     "geo_how": "I-295 midpoint within Henrico (source gives no landmark)",
-    "district": "Three Chopt"
+    "district": "Three Chopt",
+    "vru": false,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -339,7 +359,9 @@
     "pre_window": false,
     "geo_confidence": "approximate",
     "geo_how": "Glen Allen, Henrico",
-    "district": "Brookland"
+    "district": "Brookland",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -370,7 +392,9 @@
     "pre_window": false,
     "geo_confidence": "midpoint",
     "geo_how": "I-295 midpoint in eastern Henrico",
-    "district": "Varina"
+    "district": "Varina",
+    "vru": true,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -401,7 +425,9 @@
     "pre_window": false,
     "geo_confidence": "approximate",
     "geo_how": "900 W LEIGH ST, RICHMOND, VA, 23220",
-    "district": "District 2"
+    "district": "District 2",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -432,7 +458,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM shared intersection node (gap 0.0 m)",
-    "district": "Fairfield"
+    "district": "Fairfield",
+    "vru": true,
+    "road_owner": null
    }
   },
   {
@@ -463,7 +491,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "I-95 x Chamberlayne Ave crossing (unsnapped: the snapped centreline point is the I-64/I-95 junction used by row 21)",
-    "district": "District 3"
+    "district": "District 3",
+    "vru": false,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -494,7 +524,9 @@
     "pre_window": false,
     "geo_confidence": "approximate",
     "geo_how": "9210 STONY POINT PKWY, RICHMOND, VA, 23235",
-    "district": "District 4"
+    "district": "District 4",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -525,7 +557,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM shared intersection node (gap 0.0 m)",
-    "district": "District 6"
+    "district": "District 6",
+    "vru": true,
+    "road_owner": null
    }
   },
   {
@@ -556,7 +590,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "VA-288 x Courthouse Rd geometry",
-    "district": "Dale"
+    "district": "Dale",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -587,7 +623,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM addresses 15104-15240 Ashland Rd",
-    "district": "South Anna"
+    "district": "South Anna",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -618,7 +656,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "I-64 x I-95 interchange geometry",
-    "district": "District 3"
+    "district": "District 3",
+    "vru": true,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -649,7 +689,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "I-95 x Lewistown Rd geometry (Exit 89)",
-    "district": "Ashland"
+    "district": "Ashland",
+    "vru": false,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -680,7 +722,9 @@
     "pre_window": false,
     "geo_confidence": "interpolated",
     "geo_how": "I-64 MM 178 (article text); exit 178 = Short Pump/Rt 250",
-    "district": "Three Chopt"
+    "district": "Three Chopt",
+    "vru": true,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -711,7 +755,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM address node 900 W Hundred Rd",
-    "district": "Bermuda"
+    "district": "Bermuda",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -742,7 +788,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "I-95 x Woods Edge Rd geometry (Exit 58)",
-    "district": "Bermuda"
+    "district": "Bermuda",
+    "vru": false,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -773,7 +821,9 @@
     "pre_window": false,
     "geo_confidence": "midpoint",
     "geo_how": "I-95 midpoint within Hanover (source gives no landmark)",
-    "district": "Beaverdam"
+    "district": "Beaverdam",
+    "vru": false,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -804,7 +854,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM addresses 11920-12020 Jefferson Davis Hwy",
-    "district": "Bermuda"
+    "district": "Bermuda",
+    "vru": true,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -835,7 +887,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM address node 2700 Old Gun Road W",
-    "district": "Midlothian"
+    "district": "Midlothian",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -866,7 +920,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM address node 6400 Iron Bridge Pl",
-    "district": "Dale"
+    "district": "Dale",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -897,7 +953,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM address node 5700 Hull Street Rd (interpolated 5696-5724)",
-    "district": "District 9"
+    "district": "District 9",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -928,7 +986,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "Lakeridge Pkwy x Lewistown Rd geometry",
-    "district": "Ashland"
+    "district": "Ashland",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -959,7 +1019,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM shared intersection node (gap 0.0 m)",
-    "district": "Brookland"
+    "district": "Brookland",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -990,7 +1052,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "Nuckols Rd x I-295 geometry",
-    "district": "Three Chopt"
+    "district": "Three Chopt",
+    "vru": true,
+    "road_owner": null
    }
   },
   {
@@ -1021,7 +1085,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM shared intersection node (gap 0.0 m)",
-    "district": "Midlothian"
+    "district": "Midlothian",
+    "vru": true,
+    "road_owner": null
    }
   },
   {
@@ -1052,7 +1118,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "Census address 16701 Jefferson Davis Hwy (Eagle Motors)",
-    "district": "Bermuda"
+    "district": "Bermuda",
+    "vru": false,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -1083,7 +1151,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM address node 7200 W Broad St; previously collapsed onto the 7800 block",
-    "district": "Brookland"
+    "district": "Brookland",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -1114,7 +1184,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM address node 10000 Spring Run Rd",
-    "district": "Matoaca"
+    "district": "Matoaca",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -1145,7 +1217,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM address node 13000 Harrowgate Rd",
-    "district": "Bermuda"
+    "district": "Bermuda",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -1176,7 +1250,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM shared intersection node (gap 0.0 m)",
-    "district": "Varina"
+    "district": "Varina",
+    "vru": true,
+    "road_owner": null
    }
   },
   {
@@ -1207,7 +1283,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM shared intersection node (gap 0.0 m)",
-    "district": "Brookland"
+    "district": "Brookland",
+    "vru": true,
+    "road_owner": null
    }
   },
   {
@@ -1238,7 +1316,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM addresses 8746-8824 Chester Forest Ln",
-    "district": "Dale"
+    "district": "Dale",
+    "vru": true,
+    "road_owner": null
    }
   },
   {
@@ -1269,7 +1349,9 @@
     "pre_window": false,
     "geo_confidence": "approximate",
     "geo_how": "16861 MOUNTAIN RD, MONTPELIER, VA, 23192",
-    "district": "South Anna"
+    "district": "South Anna",
+    "vru": false,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -1300,7 +1382,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM shared intersection node (gap 0.0 m)",
-    "district": "District 5"
+    "district": "District 5",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -1331,7 +1415,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "I-295 x Portugee Rd geometry",
-    "district": "Varina"
+    "district": "Varina",
+    "vru": false,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -1362,7 +1448,9 @@
     "pre_window": false,
     "geo_confidence": "interpolated",
     "geo_how": "I-95 MM 62.8, bracketed by OSM exits 62 and 64",
-    "district": "Bermuda"
+    "district": "Bermuda",
+    "vru": false,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -1393,7 +1481,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM shared intersection node (gap 0.0 m)",
-    "district": "Tuckahoe"
+    "district": "Tuckahoe",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -1424,7 +1514,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM shared intersection node (gap 0.0 m)",
-    "district": "District 7"
+    "district": "District 7",
+    "vru": true,
+    "road_owner": null
    }
   },
   {
@@ -1455,7 +1547,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM shared intersection node (gap 0.0 m)",
-    "district": "District 6"
+    "district": "District 6",
+    "vru": true,
+    "road_owner": null
    }
   },
   {
@@ -1486,7 +1580,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM shared intersection node (gap 0.0 m)",
-    "district": "Tuckahoe"
+    "district": "Tuckahoe",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -1517,7 +1613,9 @@
     "pre_window": false,
     "geo_confidence": "interpolated",
     "geo_how": "I-64 MM 182.2, bracketed by OSM exits 181 and 183",
-    "district": "Three Chopt"
+    "district": "Three Chopt",
+    "vru": false,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -1548,7 +1646,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "Census address 12100 Washington Hwy, Ashland",
-    "district": "Ashland"
+    "district": "Ashland",
+    "vru": true,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -1579,7 +1679,9 @@
     "pre_window": false,
     "geo_confidence": "interpolated",
     "geo_how": "I-95 MM 57.9, bracketed by OSM exits 54 and 58",
-    "district": "Bermuda"
+    "district": "Bermuda",
+    "vru": false,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -1610,7 +1712,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM address node 7700 Midlothian Tpke",
-    "district": "Midlothian"
+    "district": "Midlothian",
+    "vru": true,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -1641,7 +1745,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM shared intersection node (gap 0.0 m)",
-    "district": "Midlothian"
+    "district": "Midlothian",
+    "vru": false,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -1672,7 +1778,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "I-64 x N Gayton Rd overpass geometry (article cites MM 176.3; OSM exits 177/178 are coincident, so the named cross street is the more reliable anchor)",
-    "district": "Three Chopt"
+    "district": "Three Chopt",
+    "vru": false,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -1703,7 +1811,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "Creighton Rd x I-295 geometry",
-    "district": "unattributed"
+    "district": "unattributed",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -1734,7 +1844,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM shared intersection node (gap 0.0 m)",
-    "district": "District 6"
+    "district": "District 6",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -1765,7 +1877,9 @@
     "pre_window": false,
     "geo_confidence": "interpolated",
     "geo_how": "I-95 MM 67, bracketed by OSM exits 62 and 69",
-    "district": "Bermuda"
+    "district": "Bermuda",
+    "vru": false,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -1796,7 +1910,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "I-95 x N 7th St geometry",
-    "district": "District 6"
+    "district": "District 6",
+    "vru": false,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -1827,7 +1943,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM addresses 9174-9332 Hickory Hill Rd",
-    "district": "Beaverdam"
+    "district": "Beaverdam",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -1858,7 +1976,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "VA-288 x I-95 geometry",
-    "district": "Bermuda"
+    "district": "Bermuda",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -1889,7 +2009,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM address node 9700 Midlothian Tpke; previously collapsed onto the 7700 block",
-    "district": "Midlothian"
+    "district": "Midlothian",
+    "vru": false,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -1920,7 +2042,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM addresses 1010-1224 Kingscross Rd",
-    "district": "Midlothian"
+    "district": "Midlothian",
+    "vru": false,
+    "road_owner": null
    }
   },
   {
@@ -1951,7 +2075,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM shared intersection node (gap 0.0 m)",
-    "district": "Midlothian"
+    "district": "Midlothian",
+    "vru": true,
+    "road_owner": null
    }
   },
   {
@@ -1982,7 +2108,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "OSM shared intersection node (gap 0.0 m)",
-    "district": "Bermuda"
+    "district": "Bermuda",
+    "vru": true,
+    "road_owner": null
    }
   },
   {
@@ -2013,7 +2141,9 @@
     "pre_window": false,
     "geo_confidence": "approximate",
     "geo_how": "Mexico Restaurant, Forest Hill Avenue, Richmond",
-    "district": "District 4"
+    "district": "District 4",
+    "vru": true,
+    "road_owner": null
    }
   },
   {
@@ -2044,7 +2174,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "Lauderdale Dr x W Broad St geometry",
-    "district": "Three Chopt"
+    "district": "Three Chopt",
+    "vru": true,
+    "road_owner": null
    }
   },
   {
@@ -2075,7 +2207,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "I-95 x Sliding Hill Rd crossing geometry (Exit 86 = MM 86), gap 0.4 m",
-    "district": "South Anna"
+    "district": "South Anna",
+    "vru": false,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -2106,7 +2240,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "Brightwalton Rd x Webster Crescent Ln shared OSM node (gap 0.0 m)",
-    "district": "Midlothian"
+    "district": "Midlothian",
+    "vru": true,
+    "road_owner": null
    }
   },
   {
@@ -2124,20 +2260,22 @@
     "time": "~5:52 p.m.",
     "location": "12700 block of Rivers Bend Boulevard, near Hogans Alley (Enon area), Chesterfield County",
     "locality": "Chesterfield County",
-    "what": "Pedestrian hit-and-run: Chesterfield County Police were called at about 5:52 p.m. to the 12700 block of Rivers Bend Boulevard near Hogans Alley for a deadly vehicle crash. Police said the preliminary investigation indicates the man had parked his vehicle on the side of the road and exited it; while he was standing near the vehicle, another vehicle struck him and fled the scene. Officers found him lying in the roadway and provided emergency aid, but he died at the scene. Police have not released his name while they notify next of kin, and no description of the striking vehicle or driver has been released. The southbound lanes of Rivers Bend Boulevard were closed Saturday evening while police investigated.",
+    "what": "Pedestrian hit-and-run: Chesterfield County Police were called at about 5:52 p.m. to the 12700 block of Rivers Bend Boulevard near Hogans Alley for a deadly vehicle crash. Police said the preliminary investigation indicates the man had parked his vehicle on the side of the road and exited it; while he was standing near the vehicle, another vehicle struck him and fled the scene. Officers found him lying in the roadway and provided emergency aid, but he died at the scene. Police have not released his name while they notify next of kin, and no description of the striking vehicle or driver has been released. The southbound lanes of Rivers Bend Boulevard were closed Saturday evening while police investigated. On Dec. 1, Chesterfield Police identified him as Tracy L. Tucker, 56, of Petersburg.",
     "injuries": "0 (none reported; the victim died at the scene)",
-    "fatalities": "1 (39-year-old man, pedestrian standing beside his parked vehicle; identity not released)",
+    "fatalities": "1 (Tracy L. Tucker, 56, of Petersburg; pedestrian standing beside his parked vehicle)",
     "fatal_n": 1,
     "inj_n": 0,
     "severity": "fatal",
     "sources": "WTVR CBS 6; NBC12 (WWBT); WRIC 8News; Richmond Times-Dispatch",
-    "links": "https://www.wtvr.com/news/local-news/chesterfield-county/man-dead-rivers-bend-boulevard-hit-and-run-nov-28-2026; https://www.12onyourside.com/2026/11/29/man-killed-after-hit-and-run-chesterfield/; https://www.wric.com/news/local-news/chesterfield-county/man-standing-side-road-killed-hit-and-run/; https://richmond.com/news/local/crime-courts/article_14fc5e87-a4a6-4b03-8894-886498e2594c.html",
+    "links": "https://www.wtvr.com/news/local-news/chesterfield-county/man-dead-rivers-bend-boulevard-hit-and-run-nov-28-2026; https://www.12onyourside.com/2026/11/29/man-killed-after-hit-and-run-chesterfield/; https://www.wric.com/news/local-news/chesterfield-county/man-standing-side-road-killed-hit-and-run/; https://richmond.com/news/local/crime-courts/article_14fc5e87-a4a6-4b03-8894-886498e2594c.html; https://www.wric.com/news/local-news/chesterfield-county/petersburg-man-dead-rivers-bend-blvd-crash/",
     "approx": false,
     "month": "2026-11",
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "Rivers Bend Blvd x Hogans Alley shared OSM node (gap 0.0 m); article gives the 12700 block near Hogans Alley",
-    "district": "Bermuda"
+    "district": "Bermuda",
+    "vru": true,
+    "road_owner": null
    }
   },
   {
@@ -2168,7 +2306,9 @@
     "pre_window": false,
     "geo_confidence": "surveyed",
     "geo_how": "snapped to the I-95 northbound (east) carriageway at the Sliding Hill Rd crossing; 26 m east of the row 68 southbound point",
-    "district": "Chickahominy"
+    "district": "Chickahominy",
+    "vru": false,
+    "road_owner": "VDOT"
    }
   },
   {
@@ -2199,7 +2339,9 @@
     "pre_window": true,
     "geo_confidence": "approximate",
     "geo_how": "W Broad St x N Parham Rd (source names only 'West Broad Street')",
-    "district": "Three Chopt"
+    "district": "Three Chopt",
+    "vru": true,
+    "road_owner": null
    }
   }
  ]

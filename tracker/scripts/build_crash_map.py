@@ -389,11 +389,61 @@ def main():
                     return nm
         return None
 
+    # ---- vulnerable road user + road owner ------------------------------------------
+    # An incident counts as a VRU crash when a person outside a vehicle (on foot, on a
+    # bike, on a motorcycle) was injured or killed. We only look at the injury/fatality
+    # text plus the summary, so a car-vs-car crash that merely mentions a "bike rack"
+    # does not qualify.
+    VRU_RE = re.compile(
+        r"\b(pedestrian|pedestrians|cyclist|cyclists|bicyclist|bicyclists|"
+        r"bike|bicycle|e-?bike|motorcyclist|motorcyclists|motorcycle|motorcycles|"
+        r"moped|scooter|walking|walked|jaywalk\w*|struck\s+while\s+crossing)\b", re.I)
+    # Interstates and US-numbered highways are VDOT's to fix, not the locality's.
+    INTERSTATE_RE = re.compile(r"\bI\s*[-–]?\s*\d{1,3}\b", re.I)
+    US_ROUTE_RE = re.compile(
+        r"\b(?:US|U\.S\.|United\s+States)\s*(?:Route|Highway|Hwy)?\s*[-–]?\s*(\d{1,3})\b", re.I)
+    US_ROUTE_NUMBERS = {1, 17, 33, 50, 58, 60, 250, 301, 360, 460}
+    US_NAMED = ("washington highway", "midlothian turnpike")
+    # "Route 1" / "Route 250" style mentions resolve to a US route only when the number
+    # is in the US set above (Route 288 is a state primary route, so it stays local).
+    BARE_ROUTE_RE = re.compile(r"\bRoute\s+(\d{1,3})\b", re.I)
+    # A highway named only as a landmark ("Nuckols Road at the I-295 overpass") is not the
+    # road the crash happened on, so only the primary clause counts. Intersections keep
+    # both sides, since VDOT co-owns the US-route approach.
+    LANDMARK_SPLIT = re.compile(
+        r"\b(?:at|near|in\s+the\s+area\s+of|just\s+(?:south|north|east|west)\s+of|"
+        r"overpass|interchange)\b", re.I)
+
+    def is_vru(x):
+        # "at least one injured or killed party was outside a vehicle"
+        if (x.get("inj_n") or 0) + (x.get("fatal_n") or 0) <= 0:
+            return False
+        text = " ".join(str(x.get(k) or "") for k in ("what", "injuries", "fatalities"))
+        return bool(VRU_RE.search(text))
+
+    def _on_highway(seg):
+        if INTERSTATE_RE.search(seg):
+            return True
+        m = US_ROUTE_RE.search(seg)
+        if m and int(m.group(1)) in US_ROUTE_NUMBERS:
+            return True
+        if any(n in seg.lower() for n in US_NAMED):
+            return True
+        m = BARE_ROUTE_RE.search(seg)
+        return bool(m and int(m.group(1)) in US_ROUTE_NUMBERS)
+
+    def road_owner(x):
+        loc = str(x.get("location") or "")
+        primary = LANDMARK_SPLIT.split(loc, maxsplit=1)[0]
+        return "VDOT" if any(_on_highway(p) for p in primary.split("&")) else None
+
     ensure_boundaries()
     district_polys = load_district_polys()
     for x in incidents:
         x["district"] = (district_for(x["lat"], x["lon"], x["locality"], district_polys)
                          or "unattributed") if district_polys else None
+        x["vru"] = is_vru(x)
+        x["road_owner"] = road_owner(x)
     # Full roster per locality so the chart can show districts with zero reported
     # crashes instead of silently omitting them.
     district_catalog = {loc: sorted({nm for nm, _ in polys})
@@ -422,6 +472,8 @@ def main():
     print("by severity:", dict(Counter(x["severity"] for x in incidents)))
     if any(x.get("district") for x in incidents):
         print("by district:", dict(Counter(x["district"] for x in incidents if x.get("district"))))
+    print(f"VRU (outside a vehicle): {sum(1 for x in incidents if x.get('vru'))}"
+          f" | VDOT roads: {sum(1 for x in incidents if x.get('road_owner') == 'VDOT')}")
     print("outputs:", OUT_DIR)
 
 

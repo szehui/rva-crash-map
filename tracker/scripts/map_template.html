@@ -40,6 +40,9 @@
   .pop .tag.fatal{background:#ffe3e3;color:#a61e1e}
   .pop .tag.injury{background:#fff4e6;color:#a34a00}
   .pop .tag.property{background:#eef2f5;color:#3d5566}
+  .pop .tag.vru{background:#fff0f6;color:#a61e4d;border:1px solid #ffdeeb}
+  .pop .tag.vdot{background:#e7f5ff;color:#1864ab;border:1px solid #d0ebff}
+  .pop .tag+.tag{margin-left:4px}
   .pop .what{margin:6px 0}
   .pop .row{display:flex;gap:6px;font-size:12px;margin:2px 0}
   .pop .row b{min-width:62px;color:#666;font-weight:600}
@@ -86,11 +89,16 @@
     <h2>Outcome</h2>
     <div id="sevf"></div>
 
+    <h2>Involvement &amp; road owner</h2>
+    <div id="involf"></div>
+
     <h2>Month</h2>
     <div class="bars" id="months"></div>
 
     <div class="note">
       Marker color = jurisdiction. Large markers with a dark ring = fatal crash.
+      Amber ring = someone outside a vehicle (pedestrian, cyclist, motorcyclist) was
+      hurt or killed.
       Solid markers are placed from a street address or intersection; markers with a
       dashed edge are interpolated from a highway mile marker; hollow markers are
       approximate (the source names no landmark).
@@ -158,7 +166,9 @@ function links(s){
   }).join(' · ');
 }
 function popup(x){
-  const tag = '<span class="tag '+x.severity+'">'+SEVLABEL[x.severity]+'</span>';
+  const tag = '<span class="tag '+x.severity+'">'+SEVLABEL[x.severity]+'</span>'+
+    (x.vru?'<span class="tag vru">Outside vehicle</span>':'')+
+    (x.road_owner==='VDOT'?'<span class="tag vdot">VDOT road</span>':'');
   const CONF = {surveyed:"Location from a street address or intersection",
                 interpolated:"Location interpolated from a highway mile marker",
                 midpoint:"Approximate — the source names no landmark",
@@ -170,6 +180,7 @@ function popup(x){
     '<div style="font-size:10.5px;color:#8a8a8a;margin:-3px 0 6px">'+esc(CONF[conf]||CONF.approximate)+'</div>'+
     '<div style="font-size:11.5px;color:#666;margin-bottom:6px">'+esc(x.locality)+'</div>'+
     (x.district&&x.district!=="unattributed"?'<div class="row"><b>District</b><span>'+esc(x.district)+'</span></div>':'')+
+    (x.road_owner==='VDOT'?'<div class="row"><b>Road owner</b><span>VDOT (state highway)</span></div>':'')+
     (x.what?'<div class="what">'+esc(x.what)+'</div>':'')+
     (x.injuries?'<div class="row"><b>Injuries</b><span>'+esc(x.injuries)+'</span></div>':'')+
     (x.fatalities?'<div class="row"><b>Fatalities</b><span>'+esc(x.fatalities)+'</span></div>':'')+
@@ -180,7 +191,6 @@ function icon(x){
   const col = COLORS[x.locality]||"#868e96";
   const fatal = x.severity==="fatal";
   const r = fatal?9:(x.severity==="injury"?6.5:5);
-  const ring = fatal?'<circle cx="12" cy="12" r="10.5" fill="none" stroke="#1b1b1b" stroke-width="1.8"/>':'';
   // solid = surveyed address/intersection; dashed ring = mile-marker interpolation;
   // hollow = no landmark in the source (corridor midpoint)
   const conf = x.geo_confidence || "approximate";
@@ -188,12 +198,22 @@ function icon(x){
   if(conf==="surveyed"){ fill='fill="'+col+'" stroke="#fff"'; sw=1.2; dash=""; }
   else if(conf==="interpolated"){ fill='fill="'+col+'" stroke="#fff"'; sw=1.2; dash=' stroke-dasharray="2 1.6"'; }
   else { fill='fill="#fff" stroke="'+col+'"'; sw=2; dash=""; }
-  const html='<svg width="'+(r*2+6)+'" height="'+(r*2+6)+'" viewBox="0 0 24 24">'+
-     '<circle cx="12" cy="12" r="'+r+'" '+fill+' stroke-width="'+sw+'"'+dash+'/>'+ring+'</svg>';
-  return L.divIcon({html:html,className:'',iconSize:[r*2+6,r*2+6],iconAnchor:[r+3,r+3],popupAnchor:[0,-r-2]});
+  // A crash that hurt or killed someone outside a vehicle gets an amber ring outside the
+  // jurisdiction/fatality rings, so it reads differently at a glance (and survives being
+  // drawn at cluster zoom). VRU icons get a bigger viewBox to fit that ring.
+  const vru = !!x.vru;
+  const c = vru ? r+6 : 12;          // svg centre
+  const box = vru ? 2*(r+6) : 24;    // viewBox edge
+  const px = vru ? box*1.35 : r*2+6; // rendered px
+  const ring = fatal?'<circle cx="'+c+'" cy="'+c+'" r="'+(r+1.5)+'" fill="none" stroke="#1b1b1b" stroke-width="1.8"/>':'';
+  const vruRing = vru?'<circle cx="'+c+'" cy="'+c+'" r="'+(r+4.4)+'" fill="none" stroke="#fff" stroke-width="2.8"/>'+
+                     '<circle cx="'+c+'" cy="'+c+'" r="'+(r+4.4)+'" fill="none" stroke="#f08c00" stroke-width="1.7"/>':'';
+  const html='<svg width="'+px+'" height="'+px+'" viewBox="0 0 '+box+' '+box+'">'+vruRing+
+     '<circle cx="'+c+'" cy="'+c+'" r="'+r+'" '+fill+' stroke-width="'+sw+'"'+dash+'/>'+ring+'</svg>';
+  return L.divIcon({html:html,className:'',iconSize:[px,px],iconAnchor:[px/2,px/2],popupAnchor:[0,-r-3]});
 }
 
-const state={loc:new Set(Object.keys(COLORS)),sev:new Set(["fatal","injury","property"]),month:null,district:new Set()};
+const state={loc:new Set(Object.keys(COLORS)),sev:new Set(["fatal","injury","property"]),month:null,district:new Set(),vru:false,vdot:false};
 const markers = INC.map(x=>{
   const m=L.marker([x.lat,x.lon],{icon:icon(x)});
   // maxWidth keeps the card inside a 390px phone screen. autoClose:false is the mobile
@@ -207,7 +227,9 @@ function render(){
   cluster.clearLayers();
   const vis=markers.filter(m=>state.loc.has(m._x.locality)&&state.sev.has(m._x.severity)&&
     (!state.month||m._x.month===state.month)&&
-    (!state.district.size||state.district.has(m._x.district)));
+    (!state.district.size||state.district.has(m._x.district))&&
+    (!state.vru||m._x.vru)&&
+    (!state.vdot||m._x.road_owner==="VDOT"));
   cluster.addLayers(vis);
   const deaths=vis.reduce((a,b)=>a+(b._x.fatal_n||0),0);
   const inj=vis.reduce((a,b)=>a+(b._x.inj_n||0),0);
@@ -310,6 +332,23 @@ document.getElementById('sevf').innerHTML=["fatal","injury","property"].map(s=>
   '<span class="cnt">'+(sevCounts[s]||0)+'</span></label>').join('');
 document.querySelectorAll('#sevf input').forEach(el=>el.onchange=()=>{
   el.checked?state.sev.add(el.dataset.sev):state.sev.delete(el.dataset.sev);render();});
+
+// involvement / road owner — these are emphasis filters, not exclusions
+const vruCount=INC.filter(x=>x.vru).length, vdotCount=INC.filter(x=>x.road_owner==="VDOT").length;
+document.getElementById('involf').innerHTML=
+  '<label class="f"><input type="checkbox" data-inv="vru">'+
+  '<span class="sw" style="background:#fff;box-shadow:0 0 0 1.5px #f08c00 inset"></span>'+
+  'Someone outside a vehicle<span class="cnt">'+vruCount+'</span></label>'+
+  '<label class="f"><input type="checkbox" data-inv="vdot">'+
+  '<span class="sw" style="background:#1864ab;border-radius:2px"></span>'+
+  'On a VDOT road<span class="cnt">'+vdotCount+'</span></label>'+
+  '<div class="note" style="margin:6px 0 0;padding-top:6px;border-top:1px solid #e6e2db;font-size:10.5px">'+
+  'VDOT = interstate or US-numbered highway, where the state sets the safety fix. '+
+  'Amber ring marks a pedestrian, cyclist or motorcyclist hurt or killed.</div>';
+document.querySelectorAll('#involf input').forEach(el=>el.onchange=()=>{
+  if(el.dataset.inv==="vru") state.vru=el.checked; else state.vdot=el.checked;
+  render();
+});
 
 // month bars (stacked by severity)
 const months=[...new Set(INC.map(x=>x.month))].sort();
