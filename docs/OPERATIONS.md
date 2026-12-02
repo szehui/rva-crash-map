@@ -13,6 +13,7 @@ keep the data honest.
 | `locality_audit.py` | county-polygon + duplicate-coordinate checks on the built dataset | every publish |
 | `publish_map.sh` | build → audit → copy → commit → push → verify live | daily |
 | `monthly_summary.py` | previous month's counts, corridors, VRU share, fatals | 1st of the month |
+| `trim_status_log.py` | caps SKILL.md's run history at the last 4 entries, archiving the rest | every daily run |
 | `osm_lookup.py` | resolve one address or intersection against OSM geometry | when a pin is wrong |
 | `osm_download.py` → `overpass_anchors.py` → `mm_reference.py` | rebuild the OSM geometry / junction / mile-marker reference files | rarely, when adding highway anchors |
 | `rva_paths.py` | resolves paths + sheet id from config/env | imported by all of the above |
