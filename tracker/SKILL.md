@@ -81,6 +81,10 @@ All fetching uses a Chrome browser UA — plain urllib works.
   "Nuckols Road at the I-295 overpass" being attributed to VDOT.
 - **Mobile popup opens then vanishes, `popupopen` payload, zoom-gate testing:** see
   `references/map-ui-gotchas.md` (Leaflet `autoClose` + cluster pruning are the usual cause).
+- **Validating district boundaries after a redistricting or layer switch:** see
+  `references/boundary-verification.md` — ELECT precinct shapefiles as referee, and the
+  smallest-containing-polygon assignment test that separates cosmetic offsets from real
+  attribution errors.
 - **Never launch `publish_map.sh` as a background/tracked process.** Background jobs get a
   stripped PATH, so `python3` resolves to `/usr/bin/python3`, which lacks the `google`
   package. The build dies at import, the script exits **before** copying outputs to the
@@ -528,19 +532,16 @@ Police lookup per-run: `Police lookup: swept N rows → M cells updated, K uncha
 
 ## Status
 **Cap: 4 entries.** This file is injected into every run, so history is paid for nightly.
-After writing today's entry, run `python3 scripts/trim_status_log.py` — it keeps the last
+**Order: oldest at the top, newest appended at the BOTTOM** — `trim_status_log.py` keeps
+`entries[-4:]`, so an entry written at the top gets archived instead of an old one.
+After writing today's entry at the bottom, run `python3 scripts/trim_status_log.py` — it keeps the last
 4 entries and appends older ones to `references/run-log.md` verbatim (idempotent, no-op
 when nothing to trim). Keep each entry to ~10 lines: verdict, new/changed rows, skips as
 one line, collector counts, map result. Detail (victim names, every rejected URL,
 per-source forensics) belongs in the run log or the sheet, not here.
 
 
-- 2026-12-01 21:00 ET run (processed 11/30–12/01 articles, Tuesday): 19 candidates → **0 new incidents**, 18 skipped, **1 enrichment**. Sheet stays **71 incidents** (72 grid rows, pre-window 2026-05-23 tail at R72).
-  - **Enrichment R70** (11/28 Rivers Bend Blvd pedestrian hit-and-run, Chesterfield): the sheet's fatality cell said "39-year-old" — wrong. WTVR's own article had been silently updated (`dateModified 2026-12-01T08:05`, body now reads "later identified as 56-year-old Tracy L. Tucker of Petersburg"), and the WRIC 12/01 follow-up carried the same facts. Corrected G to **Tracy L. Tucker, 56, of Petersburg**, appended the identification sentence to E, added the WRIC 12/01 URL as a 5th link.
-  - Skips (18): Bill Martin sentencing coverage (WTVR + NBC12 ×2 + WRIC + RTD) = the 2025-12-27 E Broad/N 10th crash, an 11-month-old court story; WRIC Albemarle I-64 hit-and-run (out of locality); Gilpin Court shooting coverage ×4; 8 non-traffic items (Killers guitarist stroke, daughter-stabs-mother, 4-year-old starvation, Kyle Kennedy, Betty Johnson Rice obituary, Haloti Ngata 911 calls, two Short Pump dog-park pieces).
-  - Stage 1 exit 0: wtvr 45, nbc12 100, wric 132, vpm 20, richmonder 15, henrico citizen 15, rtd 81; 398 unique URLs; 18 keyword + 80 RTD titles → 19 candidates. **WTVR raw 45 vs 430 the day before** — the December monthly sitemap still doesn't exist, so this is news-sitemap-only; the safety net covered it (no missed WTVR crash).
-  - Safety net (14 Google News RSS queries, no 429s): no in-locality traffic crash on 11/30–12/01 beyond R70/R71. Rejected: RTD "Venuti: pedestrian safety at an urban university" (opinion), Hoodline wire copy for Beaumont/Fulton Ave/Pierce County/Hartford/Bethlehem/Crown Point/Hilltop/Botetourt/US 17/Houston/Orangeburg/Smyth County, RTD "Va. traffic fatalities doubled" (rollup).
-  - `publish_map.sh`: built `incidents=71 (window=70, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **48d83c5**, LIVE 71 matches; 65 anchors (surveyed 54 / interpolated 7 / midpoint 3 / approximate 1), ungeocoded 0. Dataset locality census still carries the known `New Kent County: 1` historical row.
+- 2026-12-01: **district boundary overlay shipped.** `fetch_boundaries.py` pulls five ArcGIS polygon services (Richmond council 9, Henrico 5, Hanover 7, Goochland 5, Chesterfield 5) as simplified WGS84 GeoJSON into `output/boundaries/`, the map template renders them on a dedicated pane under the markers with hover district names, and `publish_map.sh` fetches only when the files are missing/invalid and copies them to the repo. Verified in-browser at 1600×1000: 31 polygons, zero console errors.
 - 2026-12-01: **VRU + VDOT attribution shipped.** 25 incidents flagged "outside vehicle"
   (pedestrian/cyclist/motorcyclist hurt or killed) and 26 on VDOT roads (interstate or
   US-numbered highway). Amber ring on markers, "Outside vehicle"/"VDOT road" badges in
@@ -548,10 +549,18 @@ per-source forensics) belongs in the run log or the sheet, not here.
   Verified in-browser: 25/26 rings, badges read, VRU→25, VDOT→26, VRU+VDOT→6, clear
   back to 71. Republished 2624b89 → build 55d0540 → final 0dc5424 → f0efa52 → 2624b89
   (final republish 55d0540+ came after the popup fix; live page matches build output).
-- 2026-12-01: **district boundary overlay shipped.** `fetch_boundaries.py` pulls five ArcGIS polygon services (Richmond council 9, Henrico 5, Hanover 7, Goochland 5, Chesterfield 5) as simplified WGS84 GeoJSON into `output/boundaries/`, the map template renders them on a dedicated pane under the markers with hover district names, and `publish_map.sh` fetches only when the files are missing/invalid and copies them to the repo. Verified in-browser at 1600×1000: 31 polygons, zero console errors.
-- 2026-12-01 09:00 ET monthly rollup (cron `0a77de5b7c86`, November 2026): `monthly_summary.py` → **31 incidents, 14 deaths / 12 fatal crashes, 25 injured**, +14 incidents vs October (17). Jurisdictions: Chesterfield 13, Henrico 7, Richmond 6, Hanover 5. VRU 11/31 (35%) incidents, 7/14 (50%) deaths. 13 interstate/route vs 18 surface street; repeat corridors I-95 (6), I-64 (2), Midlothian Tpke (2). Wrote `output/monthly/2026-11.md`.
-  - **Fixed a real number bug before publishing:** the script first printed **112 injured**. `build_crash_map.py::num()` pulled the first digit out of parenthetical text, so the 11/16 Kingscross Rd row — `None reported (the 80-year-old mother … was not injured)` — counted as 80 injuries; six other rows (`None reported (1 fatality)`, `2 killed`) each added a phantom 1–2. New `num()` strips parentheticals and treats a leading negation or `N killed` as zero → 25 injured, severity 15 injury / 12 fatal / 4 property. All 71 dataset rows re-checked: no other cell now over-counts.
-  - `build_crash_map.py` re-run locally (`incidents=71 (window=70, pre_window=1)`, ungeocoded 0) to refresh `rva_crash_incidents.json`; **not republished** — the 21:00 daily job will push the corrected inj_n to the live map. Dataset locality census still shows `New Kent County: 1`, i.e. the known out-of-locality historical row flagged on 2026-10; no November row is outside the 4 target localities.
+- 2026-12-01 21:00 ET run (processed 11/30–12/01 articles, Tuesday): 19 candidates → **0 new incidents**, 18 skipped, **1 enrichment**. Sheet stays **71 incidents** (72 grid rows, pre-window 2026-05-23 tail at R72).
+  - **Enrichment R70** (11/28 Rivers Bend Blvd pedestrian hit-and-run, Chesterfield): the sheet's fatality cell said "39-year-old" — wrong. WTVR's own article had been silently updated (`dateModified 2026-12-01T08:05`, body now reads "later identified as 56-year-old Tracy L. Tucker of Petersburg"), and the WRIC 12/01 follow-up carried the same facts. Corrected G to **Tracy L. Tucker, 56, of Petersburg**, appended the identification sentence to E, added the WRIC 12/01 URL as a 5th link.
+  - Skips (18): Bill Martin sentencing coverage (WTVR + NBC12 ×2 + WRIC + RTD) = the 2025-12-27 E Broad/N 10th crash, an 11-month-old court story; WRIC Albemarle I-64 hit-and-run (out of locality); Gilpin Court shooting coverage ×4; 8 non-traffic items (Killers guitarist stroke, daughter-stabs-mother, 4-year-old starvation, Kyle Kennedy, Betty Johnson Rice obituary, Haloti Ngata 911 calls, two Short Pump dog-park pieces).
+  - Stage 1 exit 0: wtvr 45, nbc12 100, wric 132, vpm 20, richmonder 15, henrico citizen 15, rtd 81; 398 unique URLs; 18 keyword + 80 RTD titles → 19 candidates. **WTVR raw 45 vs 430 the day before** — the December monthly sitemap still doesn't exist, so this is news-sitemap-only; the safety net covered it (no missed WTVR crash).
+  - Safety net (14 Google News RSS queries, no 429s): no in-locality traffic crash on 11/30–12/01 beyond R70/R71. Rejected: RTD "Venuti: pedestrian safety at an urban university" (opinion), Hoodline wire copy for Beaumont/Fulton Ave/Pierce County/Hartford/Bethlehem/Crown Point/Hilltop/Botetourt/US 17/Houston/Orangeburg/Smyth County, RTD "Va. traffic fatalities doubled" (rollup).
+  - `publish_map.sh`: built `incidents=71 (window=70, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **48d83c5**, LIVE 71 matches; 65 anchors (surveyed 54 / interpolated 7 / midpoint 3 / approximate 1), ungeocoded 0. Dataset locality census still carries the known `New Kent County: 1` historical row.
+- 2026-12-02 21:00 ET run (processed 12/01–12/02 articles, Wednesday): 18 candidates → **1 new incident**, 17 skipped. Sheet now **72 incidents** (73 grid rows, pre-window 2026-05-23 tail at R72, new row at R73).
+  - **New R73**: 12/01 ~6:30 p.m., 12000 block of Iron Bridge Plaza, Chesterfield — pedestrian struck, serious leg injury, hospitalized, no fatality. 3 sources (WTVR, WRIC, Hoodline). Crash date is 12/01 although WTVR's slug says dec-2 (article says "Tuesday evening"; 12/01 was the Tuesday).
+  - Skips (17): 6 Gray/AP wire copies (NC bears, TN jail explosion ×2, GA school bus, MS Nolan Wells, HI stabbing, OK wildlife officer, AZ ATV, SC bond, NJ shooting, CAR fire); Essex County shooting (out of locality); Bill Martin sentencing (WTVR ×2, WWBT, WRIC, Richmonder, RTD) = the 2025-12-27 court story, already rejected 12/01; RTD Short Pump dog-park piece; **Hanover I-95 fire-engine crash (NBC12/WWBT) = already R68** (11/27 MM 86, Camry driver + passenger killed) — no new row.
+  - Stage 1 exit 0: wtvr 43, nbc12 100, wric 123, vpm 20, richmonder 15, henrico citizen 15, rtd 89; 395 unique URLs; 16 keyword + 85 RTD titles → 18 candidates. WTVR still news-sitemap-only (December monthly sitemap absent).
+  - Safety net (Google News RSS, 1× 429 on the Chesterfield query, retried after 20 s): no other in-locality traffic crash on 12/01–12/02. Confirmed R70's WRIC follow-up ("Petersburg man dead…" = Tracy L. Tucker) already merged.
+  - `publish_map.sh`: built `incidents=72 (window=71, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **a10e566**, LIVE 72 matches; new pin 37.3514,-77.4833. VRU 26, VDOT 26.
 
 ## Police-report lookup — stage 3 (added 2026-09-18)
 - Script: `scripts/police_report_lookup.py --days 40` — fetches BOTH portals, scores
