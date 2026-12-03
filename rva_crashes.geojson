@@ -2343,6 +2343,39 @@
     "vru": true,
     "road_owner": null
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -77.4833374,
+     37.3513723
+    ]
+   },
+   "properties": {
+    "row": 73,
+    "date": "2026-12-01",
+    "time": "~6:30 p.m.",
+    "location": "12000 block of Iron Bridge Plaza",
+    "locality": "Chesterfield County",
+    "what": "A pedestrian was struck by a vehicle in the 12000 block of Iron Bridge Plaza, a commercial corridor, shortly before 6:30 p.m. Tuesday. The pedestrian was taken by ambulance to an area hospital with a serious leg injury. Chesterfield County Police said the incident remains under investigation; no information about the driver or any charges has been released.",
+    "injuries": "1 (pedestrian, serious leg injury)",
+    "fatalities": "0 (none reported)",
+    "fatal_n": 0,
+    "inj_n": 1,
+    "severity": "injury",
+    "sources": "WTVR CBS 6; WRIC 8News; Hoodline",
+    "links": "https://www.wtvr.com/news/local-news/chesterfield-county/pedestrian-hospitalized-dec-2-2026; https://www.wric.com/news/local-news/chesterfield-county/person-hit-iron-bridge-plaza/; https://hoodline.com/2026/12/chesterfield-pedestrian-hospitalized-with-serious-leg-injury-after-iron-bridge-plaza-crash/",
+    "approx": false,
+    "month": "2026-12",
+    "pre_window": false,
+    "geo_confidence": "approximate",
+    "geo_how": "Iron Bridge Plaza Shopping Center, Chesterfield, Chesterfield",
+    "district": "Bermuda",
+    "vru": true,
+    "road_owner": null
+   }
   }
  ]
 }
