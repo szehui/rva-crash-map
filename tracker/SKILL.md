@@ -115,6 +115,12 @@ All fetching uses a Chrome browser UA — plain urllib works.
 - Sitemap URL fetches Google-friendly titles but NOT the news body; keyword-filter loses
   WTVR stories whose titles lack crash keywords (e.g. "woman hit by car"). New regex uses
   prefix + `hit by/struck by (car|truck|SUV|van|vehicle)` clauses to catch those.
+- **`hit by driver` / `struck by a driver` (no vehicle noun) still escapes that clause.**
+  2026-12-03: WTVR "Woman hospitalized after being hit by driver in Chesterfield"
+  (slug `chesterfield-driver-dec-3-2026`, the 12/02 W Hundred Rd & Old Stage Rd
+  pedestrian) was in the news sitemap but never became a candidate; only the Google News
+  safety net caught it. Add `hit|struck by (a )?driver` to the prefix-clause family, and
+  keep the safety net mandatory.
 - Fixed 2026-09-18: original CRASH_RE used `\b(kw|prefixed-kw...\b)` so words like
   "injured", "motorcycl", "bicycl", "collidne" never matched (word boundary swallowed by
   the alternation!). Fixed by re-anchoring `\b` INSIDE the group after suffix wildcards.
@@ -541,7 +547,6 @@ one line, collector counts, map result. Detail (victim names, every rejected URL
 per-source forensics) belongs in the run log or the sheet, not here.
 
 
-- 2026-12-01: **district boundary overlay shipped.** `fetch_boundaries.py` pulls five ArcGIS polygon services (Richmond council 9, Henrico 5, Hanover 7, Goochland 5, Chesterfield 5) as simplified WGS84 GeoJSON into `output/boundaries/`, the map template renders them on a dedicated pane under the markers with hover district names, and `publish_map.sh` fetches only when the files are missing/invalid and copies them to the repo. Verified in-browser at 1600×1000: 31 polygons, zero console errors.
 - 2026-12-01: **VRU + VDOT attribution shipped.** 25 incidents flagged "outside vehicle"
   (pedestrian/cyclist/motorcyclist hurt or killed) and 26 on VDOT roads (interstate or
   US-numbered highway). Amber ring on markers, "Outside vehicle"/"VDOT road" badges in
@@ -561,6 +566,14 @@ per-source forensics) belongs in the run log or the sheet, not here.
   - Stage 1 exit 0: wtvr 43, nbc12 100, wric 123, vpm 20, richmonder 15, henrico citizen 15, rtd 89; 395 unique URLs; 16 keyword + 85 RTD titles → 18 candidates. WTVR still news-sitemap-only (December monthly sitemap absent).
   - Safety net (Google News RSS, 1× 429 on the Chesterfield query, retried after 20 s): no other in-locality traffic crash on 12/01–12/02. Confirmed R70's WRIC follow-up ("Petersburg man dead…" = Tracy L. Tucker) already merged.
   - `publish_map.sh`: built `incidents=72 (window=71, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **a10e566**, LIVE 72 matches; new pin 37.3514,-77.4833. VRU 26, VDOT 26.
+- 2026-12-03 21:00 ET run (processed 12/02–12/03 articles, Thursday): 13 candidates → **1 new incident**, 12 skipped, **3 enrichments**. Sheet now **73 incidents** (74 grid rows, pre-window 2026-05-23 at R72, new row at R74).
+  - **New R74**: 12/02 ~8 p.m., West Hundred Road & Old Stage Road, Chesterfield — woman pedestrian struck, hospitalized (severity unreleased), driver remained at scene. Single source (WTVR). **Keyword filter missed it** ("hit by driver" ≠ `hit by (car|truck|vehicle)`) — caught by the Google News safety net only. Exact OSM node 37.3536,-77.3967.
+  - **Enrichments**: R73 Iron Bridge Plaza — WRIC 12/3 update IDs the victim as a 48-year-old man approaching his parked vehicle when the driver in the adjacent spot pulled out and hit him; striking driver stayed (+WRIC URL). R67 I-95 SB MM86 — added WTVR's Hanover Fire follow-up (Engine 410, 12:20 a.m.) as source+link. R4 9/15 River Road — driver named Tyler McCray-Carter, 23, of Chesterfield (WRIC 11/29 follow-up).
+  - Skips (12): Caroline deputy/pickup crash ×3 (out of locality), New Kent tractor-trailer death (out), Goochland Wawa death (out), Campbell County dog attack ×3 + MN wolf-dog + LA mauling + Tucson dismemberment (non-traffic), Richmond comedian stabbing, Charlottesville K-9 cruelty plea, RTD Caroline photo gallery, Chesterfield dark-roads/lighting policy story (R70 follow-up, no new incident).
+  - Stage 1 exit 0: wtvr 61, nbc12 100, **wric 0 (transient)** — WP API recovery (pages 1–3) returned 22 crash-keyword posts since 12/01, none new in-locality; vpm 20, richmonder 15, henrico citizen 15, rtd 100; 301 URLs → 13 candidates.
+  - Safety net: 12 Google News RSS queries, 156 items, no 429s — the only local hit beyond R73/R70 was the R74 Old Stage crash.
+  - `values().append` struck the mid-grid bug again (landed at A35 with 72 rows) — reordered the A..K block, verified J/K police notes stayed paired, 0 blanks, 0 duplicate keys.
+  - `publish_map.sh`: built `incidents=73 (window=72, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **565d52b**, LIVE 73 matches. VRU 27, VDOT 26.
 
 ## Police-report lookup — stage 3 (added 2026-09-18)
 - Script: `scripts/police_report_lookup.py --days 40` — fetches BOTH portals, scores

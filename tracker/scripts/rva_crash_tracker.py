@@ -33,8 +33,8 @@ CAND_FILE = paths.CANDIDATES
 CRASH_RE = re.compile(
     r"\b(crash\w*|collid\w*|collision|pedestrian\w*|fatal\w*|killed|kill\w*|injur\w*"
     r"|motorcycl\w*|bicycl\w*|cyclist|struck|overturn\w*"
-    r"|hit[- ]and[- ]run|struck[- ]and[- ](?:kill|injur)\w*|hit by (?:a |an |one )?(?:car|truck|SUV|van|vehicle)\w*"
-    r"|traffic(?: fatality)?|roadway|wreck\w*|died|death|struck by (?:a |an |one )?(?:car|truck|SUV|van|vehicle))\b", re.I)
+    r"|hit[- ]and[- ]run|struck[- ]and[- ](?:kill|injur)\w*|hit by (?:a |an |one )?(?:car|truck|SUV|van|vehicle|driver|motorist)\w*"
+    r"|traffic(?: fatality)?|roadway|wreck\w*|died|death|struck by (?:a |an |one )?(?:car|truck|SUV|van|vehicle|driver|motorist))\b", re.I)
 
 # reject these clearly-non-traffic senses of "crash"/"struck"
 NON_TRAFFIC_RE = re.compile(
