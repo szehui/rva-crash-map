@@ -2448,8 +2448,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -77.46,
-     37.545
+     -77.44304,
+     37.46547
     ]
    },
    "properties": {
@@ -2466,12 +2466,12 @@
     "severity": "fatal",
     "sources": "WTVR CBS 6; NBC12 (WWBT)",
     "links": "https://www.wtvr.com/news/local-news/richmond/motorcyclist-in-critical-condition-following-crash-with-pickup-in-richmond; https://www.12onyourside.com/2026/12/04/motorcyclist-dies-after-hit-by-pickup-truck/",
-    "approx": true,
+    "approx": false,
     "month": "2026-12",
     "pre_window": false,
-    "geo_confidence": "approximate",
-    "geo_how": "APPROXIMATE (City of Richmond centroid)",
-    "district": "District 5",
+    "geo_confidence": "surveyed",
+    "geo_how": "OSM shared intersection node Richmond Hwy x Dale Ave (gap 0.0 m)",
+    "district": "District 8",
     "vru": true,
     "road_owner": null
    }
