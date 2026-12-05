@@ -9,6 +9,15 @@ Archived from SKILL.md on 2026-11-25 (size limit) — run entries 2026-11-01 →
 Archived from SKILL.md on 2026-12-01 (size limit) — run entries 2026-11-25 → 2026-11-29,
 including the long 11/25 validation-run entry. Newest entries live in SKILL.md `## Status`.Archived from SKILL.md on 2026-12-02 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-03 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+Archived from SKILL.md on 2026-12-04 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+
+- 2026-12-01: **VRU + VDOT attribution shipped.** 25 incidents flagged "outside vehicle"
+  (pedestrian/cyclist/motorcyclist hurt or killed) and 26 on VDOT roads (interstate or
+  US-numbered highway). Amber ring on markers, "Outside vehicle"/"VDOT road" badges in
+  popups, "Road owner" row, sidebar emphasis filters for both, legend text in the note.
+  Verified in-browser: 25/26 rings, badges read, VRU→25, VDOT→26, VRU+VDOT→6, clear
+  back to 71. Republished 2624b89 → build 55d0540 → final 0dc5424 → f0efa52 → 2624b89
+  (final republish 55d0540+ came after the popup fix; live page matches build output).
 
 - 2026-12-01: **district boundary overlay shipped.** `fetch_boundaries.py` pulls five ArcGIS polygon services (Richmond council 9, Henrico 5, Hanover 7, Goochland 5, Chesterfield 5) as simplified WGS84 GeoJSON into `output/boundaries/`, the map template renders them on a dedicated pane under the markers with hover district names, and `publish_map.sh` fetches only when the files are missing/invalid and copies them to the repo. Verified in-browser at 1600×1000: 31 polygons, zero console errors.
 

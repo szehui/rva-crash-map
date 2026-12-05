@@ -145,8 +145,14 @@ All fetching uses a Chrome browser UA — plain urllib works.
   distinct incident. Pattern used 2026-10-01: rows 21/23 were both the 9/28
   Staples Mill/Bethlehem ambulance overturn; kept the fuller WTVR write-up,
   merged Henrico Citizen into Sources+Links, deleted the Henrico Citizen row.
-- **`values().append` can insert MID-GRID instead of after the last data row** (recurred 2026-10-21 and 2026-10-29: with 35 existing data rows, `range='Crashes!A1'` + INSERT_ROWS landed new rows at A33:I34, shifting old tail rows down intact). ALWAYS re-read the full grid after append: assert no blanks AND check WHERE the new rows landed; if mid-grid, reorder the tail block by date with a single `values().update` over the affected row span (preserve any 10-11 col rows with J/K police notes). Also `values().append` leaves a blank row behind (2026-10-02: appending the 9/25
+- **`values().append` can insert MID-GRID instead of after the last data row** (recurred 2026-10-21 and 2026-10-29: with 35 existing data rows, `range='Crashes!A1'` + INSERT_ROWS landed new rows at A33:I34, shifting old tail rows down intact). ALWAYS re-read the full grid after append: assert no blanks AND check WHERE the new rows landed; if mid-grid, reorder the tail block by date with a single `values().update` over the affected row span (preserve any 10-11 col rows with J/K police notes). Also `values().append` leaves a blank row behind  (2026-10-02: appending the 9/25
   Ashland Rd row produced rows 2-22 data, 23 BLANK, 24 data).
+- **After reordering A..I, the J/K police notes stay where the append shifted
+  them.** Row reordering in columns A..I does not move J/K, so every police note
+  from the insertion point down ends up offset by the number of rows inserted
+  (2026-12-04: append at rows 36–37 left 8 J/K cells one row high). Always re-read
+  J:K after a reorder and match each note's street/ICR to the row's own Location
+  column before publishing — nothing downstream validates J/K.
 - **`spreadsheets.batchUpdate` + `deleteRange` is BROKEN** in the installed
   googleapiclient — returns HTTP 400 `Unknown name "dimensions" at
   'requests[0].delete_range'`, even with a correct `sheetId` from
@@ -547,13 +553,6 @@ one line, collector counts, map result. Detail (victim names, every rejected URL
 per-source forensics) belongs in the run log or the sheet, not here.
 
 
-- 2026-12-01: **VRU + VDOT attribution shipped.** 25 incidents flagged "outside vehicle"
-  (pedestrian/cyclist/motorcyclist hurt or killed) and 26 on VDOT roads (interstate or
-  US-numbered highway). Amber ring on markers, "Outside vehicle"/"VDOT road" badges in
-  popups, "Road owner" row, sidebar emphasis filters for both, legend text in the note.
-  Verified in-browser: 25/26 rings, badges read, VRU→25, VDOT→26, VRU+VDOT→6, clear
-  back to 71. Republished 2624b89 → build 55d0540 → final 0dc5424 → f0efa52 → 2624b89
-  (final republish 55d0540+ came after the popup fix; live page matches build output).
 - 2026-12-01 21:00 ET run (processed 11/30–12/01 articles, Tuesday): 19 candidates → **0 new incidents**, 18 skipped, **1 enrichment**. Sheet stays **71 incidents** (72 grid rows, pre-window 2026-05-23 tail at R72).
   - **Enrichment R70** (11/28 Rivers Bend Blvd pedestrian hit-and-run, Chesterfield): the sheet's fatality cell said "39-year-old" — wrong. WTVR's own article had been silently updated (`dateModified 2026-12-01T08:05`, body now reads "later identified as 56-year-old Tracy L. Tucker of Petersburg"), and the WRIC 12/01 follow-up carried the same facts. Corrected G to **Tracy L. Tucker, 56, of Petersburg**, appended the identification sentence to E, added the WRIC 12/01 URL as a 5th link.
   - Skips (18): Bill Martin sentencing coverage (WTVR + NBC12 ×2 + WRIC + RTD) = the 2025-12-27 E Broad/N 10th crash, an 11-month-old court story; WRIC Albemarle I-64 hit-and-run (out of locality); Gilpin Court shooting coverage ×4; 8 non-traffic items (Killers guitarist stroke, daughter-stabs-mother, 4-year-old starvation, Kyle Kennedy, Betty Johnson Rice obituary, Haloti Ngata 911 calls, two Short Pump dog-park pieces).
@@ -574,6 +573,15 @@ per-source forensics) belongs in the run log or the sheet, not here.
   - Safety net: 12 Google News RSS queries, 156 items, no 429s — the only local hit beyond R73/R70 was the R74 Old Stage crash.
   - `values().append` struck the mid-grid bug again (landed at A35 with 72 rows) — reordered the A..K block, verified J/K police notes stayed paired, 0 blanks, 0 duplicate keys.
   - `publish_map.sh`: built `incidents=73 (window=72, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **565d52b**, LIVE 73 matches. VRU 27, VDOT 26.
+
+- 2026-12-04 21:00 ET run (processed 12/03–12/04 articles, Friday): 27 candidates → **2 new incidents**, 25 skipped, **2 enrichments**. Sheet now **75 incidents** (76 grid rows, pre-window 2026-05-23 at R72, new rows R75–R76).
+  - **New R75**: 12/03 ~8:50 p.m., 9800 block of Winterpock Road, Chesterfield — two-vehicle crash, at least 3 hospitalized, severity unreleased. 2 sources (WTVR, Hoodline). Pin exact OSM address node 37.3726,-77.6783 (Census agreed to ~100 m; the road is long, so do not sanity-check it against the Route 360 end).
+  - **New R76**: 12/04 ~4:30 p.m., Richmond Highway & Dale Avenue, City of Richmond — motorcycle vs pickup, rider trapped under the truck, extricated, died at hospital; highway closed both directions. 2 sources (WTVR, NBC12). Census fallback put it on the city centroid; fixed with an OSM crossing anchor (37.4655,-77.4430).
+  - **Enrichments**: R60 Hickory Hill Rd driver IDed as Adam Clements, 45, of Ashland (WRIC 12/4, DNA via OCME). R68 I-95 MM86 victims named Javonte Hackett, 19, and Rhonda Kent, 20 (both Navy; WTVR 12/4).
+  - Skips (25): Caroline deputy crash ×3 (out), Dinwiddie pedestrian death (out), New Kent tractor-trailer (out), Goochland Wawa (out), Campbell dog attack ×3, ~10 Gray/AP wire items, RIC $880M airport expansion + Chesterfield pedestrian-beacon story (policy), R73 Iron Bridge follow-up, RTD sailor story (R68).
+  - Stage 1 exit 0: wtvr 83, nbc12 100, wric 139, vpm 20, richmonder 15, henrico citizen 15, rtd 104; 466 URLs → 27 candidates.
+  - Safety net: 8 Google News RSS queries (2× 429, retried) — no missed in-locality crash; it did surface the Hoodline Winterpock second source.
+  - **`values().append` mid-grid bug again** (landed at rows 36–37 with 73 data rows) and the J/K police-note columns then sat one row off after the A..I reorder — repaired by shifting J/K up one and matching every J street token to its row's Location. Audit: `incidents=75 (window=74, pre_window=1)`, **clean**, published **9b2dd7d**, LIVE 75. VRU 28, VDOT 26.
 
 ## Police-report lookup — stage 3 (added 2026-09-18)
 - Script: `scripts/police_report_lookup.py --days 40` — fetches BOTH portals, scores
