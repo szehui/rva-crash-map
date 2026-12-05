@@ -553,12 +553,6 @@ one line, collector counts, map result. Detail (victim names, every rejected URL
 per-source forensics) belongs in the run log or the sheet, not here.
 
 
-- 2026-12-01 21:00 ET run (processed 11/30–12/01 articles, Tuesday): 19 candidates → **0 new incidents**, 18 skipped, **1 enrichment**. Sheet stays **71 incidents** (72 grid rows, pre-window 2026-05-23 tail at R72).
-  - **Enrichment R70** (11/28 Rivers Bend Blvd pedestrian hit-and-run, Chesterfield): the sheet's fatality cell said "39-year-old" — wrong. WTVR's own article had been silently updated (`dateModified 2026-12-01T08:05`, body now reads "later identified as 56-year-old Tracy L. Tucker of Petersburg"), and the WRIC 12/01 follow-up carried the same facts. Corrected G to **Tracy L. Tucker, 56, of Petersburg**, appended the identification sentence to E, added the WRIC 12/01 URL as a 5th link.
-  - Skips (18): Bill Martin sentencing coverage (WTVR + NBC12 ×2 + WRIC + RTD) = the 2025-12-27 E Broad/N 10th crash, an 11-month-old court story; WRIC Albemarle I-64 hit-and-run (out of locality); Gilpin Court shooting coverage ×4; 8 non-traffic items (Killers guitarist stroke, daughter-stabs-mother, 4-year-old starvation, Kyle Kennedy, Betty Johnson Rice obituary, Haloti Ngata 911 calls, two Short Pump dog-park pieces).
-  - Stage 1 exit 0: wtvr 45, nbc12 100, wric 132, vpm 20, richmonder 15, henrico citizen 15, rtd 81; 398 unique URLs; 18 keyword + 80 RTD titles → 19 candidates. **WTVR raw 45 vs 430 the day before** — the December monthly sitemap still doesn't exist, so this is news-sitemap-only; the safety net covered it (no missed WTVR crash).
-  - Safety net (14 Google News RSS queries, no 429s): no in-locality traffic crash on 11/30–12/01 beyond R70/R71. Rejected: RTD "Venuti: pedestrian safety at an urban university" (opinion), Hoodline wire copy for Beaumont/Fulton Ave/Pierce County/Hartford/Bethlehem/Crown Point/Hilltop/Botetourt/US 17/Houston/Orangeburg/Smyth County, RTD "Va. traffic fatalities doubled" (rollup).
-  - `publish_map.sh`: built `incidents=71 (window=70, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **48d83c5**, LIVE 71 matches; 65 anchors (surveyed 54 / interpolated 7 / midpoint 3 / approximate 1), ungeocoded 0. Dataset locality census still carries the known `New Kent County: 1` historical row.
 - 2026-12-02 21:00 ET run (processed 12/01–12/02 articles, Wednesday): 18 candidates → **1 new incident**, 17 skipped. Sheet now **72 incidents** (73 grid rows, pre-window 2026-05-23 tail at R72, new row at R73).
   - **New R73**: 12/01 ~6:30 p.m., 12000 block of Iron Bridge Plaza, Chesterfield — pedestrian struck, serious leg injury, hospitalized, no fatality. 3 sources (WTVR, WRIC, Hoodline). Crash date is 12/01 although WTVR's slug says dec-2 (article says "Tuesday evening"; 12/01 was the Tuesday).
   - Skips (17): 6 Gray/AP wire copies (NC bears, TN jail explosion ×2, GA school bus, MS Nolan Wells, HI stabbing, OK wildlife officer, AZ ATV, SC bond, NJ shooting, CAR fire); Essex County shooting (out of locality); Bill Martin sentencing (WTVR ×2, WWBT, WRIC, Richmonder, RTD) = the 2025-12-27 court story, already rejected 12/01; RTD Short Pump dog-park piece; **Hanover I-95 fire-engine crash (NBC12/WWBT) = already R68** (11/27 MM 86, Camry driver + passenger killed) — no new row.
@@ -582,6 +576,12 @@ per-source forensics) belongs in the run log or the sheet, not here.
   - Stage 1 exit 0: wtvr 83, nbc12 100, wric 139, vpm 20, richmonder 15, henrico citizen 15, rtd 104; 466 URLs → 27 candidates.
   - Safety net: 8 Google News RSS queries (2× 429, retried) — no missed in-locality crash; it did surface the Hoodline Winterpock second source.
   - **`values().append` mid-grid bug again** (landed at rows 36–37 with 73 data rows) and the J/K police-note columns then sat one row off after the A..I reorder — repaired by shifting J/K up one and matching every J street token to its row's Location. Audit: `incidents=75 (window=74, pre_window=1)`, **clean**, published **9b2dd7d**, LIVE 75. VRU 28, VDOT 26.
+
+- 2026-12-04 22:00 ET police lookup (window 10/25–12/04): **19 rows swept → 1 cell updated, 18 unchanged, 0 pending review.**
+  - Henrico export 3,459 records. All 7 in-window Henrico `match` verdicts (R32, R36, R39, R40, R46, R49, R67) already carried a correct ICR — no rewrites.
+  - **J32** (W Broad & Libbie, 10/27 pedestrian) refreshed to `checked 12/04/2026` with the reasoning: the 0.88 candidate ICR 261026200-1 is R36's West End Thrift DUI, and the export has no 10/27 record at that intersection.
+  - Richmond portal still dark: 9/25–10/05 = 504 rows, 10/25–12/04 = 0, 11/15–11/30 = 0 → **no K writes and no fresh stamps** for the 8 Richmond rows (30, 43, 47, 48, 57, 59, 66, 76).
+  - Skipped 5 VSP/interstate rows (44, 50, 55, 56, 59); R76 (Richmond Hwy & Dale Ave, 12/04 fatal) has no portal record yet and is untouchable while the portal is down.
 
 ## Police-report lookup — stage 3 (added 2026-09-18)
 - Script: `scripts/police_report_lookup.py --days 40` — fetches BOTH portals, scores
@@ -648,7 +648,7 @@ per-source forensics) belongs in the run log or the sheet, not here.
 - Richmond reports can lag: portal only shows "OTHER"/offense classifications, no injury/
   fatality detail. Report format: incident# — address — datetime — offenses — disposition.
 - Known portal quirks: dates M/D/YYYY; incident # = YYYYMMDD### (### = sequence).
-- **Portal data outage (found 2026-11-13, still ongoing 2026-11-27 — 5 consecutive weekly lookups): the `OTHER` listing returns ZERO rows for every date after 2026-10-10.** Confirmed again 11/27: 9/25–10/05 → 504 rows, 10/25–11/27 → 0 rows (1.2 KB empty body). Consequence: **a Richmond `no_match` verdict is meaningless in this state — never write a fresh "No matching public report (checked <date>)" stamp for a Richmond row while the portal is down.** Sanity check first: query 9/25–10/05 and the recent window; old full + recent empty ⇒ portal outage, not "no incidents". Full history in `references/run-log.md`.
+- **Portal data outage (found 2026-11-13, still ongoing 2026-12-04 — 6 consecutive weekly lookups): the `OTHER` listing returns ZERO rows for every date after 2026-10-10.** Confirmed again 12/04: 9/25–10/05 → 504 rows, 10/25–12/04 → 0, 11/15–11/30 → 0. Consequence: **a Richmond `no_match` verdict is meaningless in this state — never write a fresh "No matching public report (checked <date>)" stamp for a Richmond row while the portal is down.** Sanity check first: query 9/25–10/05 and the recent window; old full + recent empty ⇒ portal outage, not "no incidents". Full history in `references/run-log.md`.
 
 - Portal https://ppd.henrico.gov/incident-crime-reports is an htmx app — no JS needed.
   POST form-encoded to the same URL with header `HX-Request: true` +
