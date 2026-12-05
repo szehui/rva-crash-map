@@ -2415,8 +2415,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -77.677358754609,
-     37.372899683951
+     -77.67825,
+     37.37261
     ]
    },
    "properties": {
@@ -2436,8 +2436,8 @@
     "approx": false,
     "month": "2026-12",
     "pre_window": false,
-    "geo_confidence": "approximate",
-    "geo_how": "9800 WINTERPOCK RD, CHESTERFIELD, VA, 23832",
+    "geo_confidence": "surveyed",
+    "geo_how": "exact OSM address node 9800 Winterpock Rd",
     "district": "Matoaca",
     "vru": false,
     "road_owner": null
