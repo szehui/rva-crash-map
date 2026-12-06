@@ -28,6 +28,7 @@ ANCHORS_PATH = os.path.expanduser("~/.hermes/state/rva_map_row_anchors.json")
 #             "interpolated" (mile-marker interpolation between OSM junctions)
 #             "midpoint" (vague source: corridor midpoint inside the locality)
 ROW_ANCHORS = {
+    77: (37.50305, -77.51883, "surveyed", "exact OSM address node 6700 Midlothian Tpke (130 m from the Carnation St crossing)"),
     75: (37.37261, -77.67825, "surveyed", "exact OSM address node 9800 Winterpock Rd"),
     76: (37.46547, -77.44304, "surveyed", "OSM shared intersection node Richmond Hwy x Dale Ave (gap 0.0 m)"),
     65: (37.34961, -77.36518, "surveyed", "OSM shared intersection node (gap 0.0 m)"),
@@ -99,6 +100,7 @@ ROW_ANCHORS = {
 
 # Fallback matching when row numbers shift: (row, location substring)
 ROW_LOCATION_HINTS = {
+    77: "6700 block of Midlothian Turnpike",
     75: "9800 block of Winterpock Road",
     76: "Richmond Highway near Dale Avenue",
     65: "West Hundred Road & Rivers Bend",

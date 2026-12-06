@@ -11,6 +11,14 @@ including the long 11/25 validation-run entry. Newest entries live in SKILL.md `
 Archived from SKILL.md on 2026-12-03 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-04 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-04 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+Archived from SKILL.md on 2026-12-05 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+
+- 2026-12-02 21:00 ET run (processed 12/01–12/02 articles, Wednesday): 18 candidates → **1 new incident**, 17 skipped. Sheet now **72 incidents** (73 grid rows, pre-window 2026-05-23 tail at R72, new row at R73).
+  - **New R73**: 12/01 ~6:30 p.m., 12000 block of Iron Bridge Plaza, Chesterfield — pedestrian struck, serious leg injury, hospitalized, no fatality. 3 sources (WTVR, WRIC, Hoodline). Crash date is 12/01 although WTVR's slug says dec-2 (article says "Tuesday evening"; 12/01 was the Tuesday).
+  - Skips (17): 6 Gray/AP wire copies (NC bears, TN jail explosion ×2, GA school bus, MS Nolan Wells, HI stabbing, OK wildlife officer, AZ ATV, SC bond, NJ shooting, CAR fire); Essex County shooting (out of locality); Bill Martin sentencing (WTVR ×2, WWBT, WRIC, Richmonder, RTD) = the 2025-12-27 court story, already rejected 12/01; RTD Short Pump dog-park piece; **Hanover I-95 fire-engine crash (NBC12/WWBT) = already R68** (11/27 MM 86, Camry driver + passenger killed) — no new row.
+  - Stage 1 exit 0: wtvr 43, nbc12 100, wric 123, vpm 20, richmonder 15, henrico citizen 15, rtd 89; 395 unique URLs; 16 keyword + 85 RTD titles → 18 candidates. WTVR still news-sitemap-only (December monthly sitemap absent).
+  - Safety net (Google News RSS, 1× 429 on the Chesterfield query, retried after 20 s): no other in-locality traffic crash on 12/01–12/02. Confirmed R70's WRIC follow-up ("Petersburg man dead…" = Tracy L. Tucker) already merged.
+  - `publish_map.sh`: built `incidents=72 (window=71, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **a10e566**, LIVE 72 matches; new pin 37.3514,-77.4833. VRU 26, VDOT 26.
 
 - 2026-12-01 21:00 ET run (processed 11/30–12/01 articles, Tuesday): 19 candidates → **0 new incidents**, 18 skipped, **1 enrichment**. Sheet stays **71 incidents** (72 grid rows, pre-window 2026-05-23 tail at R72).
   - **Enrichment R70** (11/28 Rivers Bend Blvd pedestrian hit-and-run, Chesterfield): the sheet's fatality cell said "39-year-old" — wrong. WTVR's own article had been silently updated (`dateModified 2026-12-01T08:05`, body now reads "later identified as 56-year-old Tracy L. Tucker of Petersburg"), and the WRIC 12/01 follow-up carried the same facts. Corrected G to **Tracy L. Tucker, 56, of Petersburg**, appended the identification sentence to E, added the WRIC 12/01 URL as a 5th link.

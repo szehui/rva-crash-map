@@ -553,12 +553,6 @@ one line, collector counts, map result. Detail (victim names, every rejected URL
 per-source forensics) belongs in the run log or the sheet, not here.
 
 
-- 2026-12-02 21:00 ET run (processed 12/01–12/02 articles, Wednesday): 18 candidates → **1 new incident**, 17 skipped. Sheet now **72 incidents** (73 grid rows, pre-window 2026-05-23 tail at R72, new row at R73).
-  - **New R73**: 12/01 ~6:30 p.m., 12000 block of Iron Bridge Plaza, Chesterfield — pedestrian struck, serious leg injury, hospitalized, no fatality. 3 sources (WTVR, WRIC, Hoodline). Crash date is 12/01 although WTVR's slug says dec-2 (article says "Tuesday evening"; 12/01 was the Tuesday).
-  - Skips (17): 6 Gray/AP wire copies (NC bears, TN jail explosion ×2, GA school bus, MS Nolan Wells, HI stabbing, OK wildlife officer, AZ ATV, SC bond, NJ shooting, CAR fire); Essex County shooting (out of locality); Bill Martin sentencing (WTVR ×2, WWBT, WRIC, Richmonder, RTD) = the 2025-12-27 court story, already rejected 12/01; RTD Short Pump dog-park piece; **Hanover I-95 fire-engine crash (NBC12/WWBT) = already R68** (11/27 MM 86, Camry driver + passenger killed) — no new row.
-  - Stage 1 exit 0: wtvr 43, nbc12 100, wric 123, vpm 20, richmonder 15, henrico citizen 15, rtd 89; 395 unique URLs; 16 keyword + 85 RTD titles → 18 candidates. WTVR still news-sitemap-only (December monthly sitemap absent).
-  - Safety net (Google News RSS, 1× 429 on the Chesterfield query, retried after 20 s): no other in-locality traffic crash on 12/01–12/02. Confirmed R70's WRIC follow-up ("Petersburg man dead…" = Tracy L. Tucker) already merged.
-  - `publish_map.sh`: built `incidents=72 (window=71, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **a10e566**, LIVE 72 matches; new pin 37.3514,-77.4833. VRU 26, VDOT 26.
 - 2026-12-03 21:00 ET run (processed 12/02–12/03 articles, Thursday): 13 candidates → **1 new incident**, 12 skipped, **3 enrichments**. Sheet now **73 incidents** (74 grid rows, pre-window 2026-05-23 at R72, new row at R74).
   - **New R74**: 12/02 ~8 p.m., West Hundred Road & Old Stage Road, Chesterfield — woman pedestrian struck, hospitalized (severity unreleased), driver remained at scene. Single source (WTVR). **Keyword filter missed it** ("hit by driver" ≠ `hit by (car|truck|vehicle)`) — caught by the Google News safety net only. Exact OSM node 37.3536,-77.3967.
   - **Enrichments**: R73 Iron Bridge Plaza — WRIC 12/3 update IDs the victim as a 48-year-old man approaching his parked vehicle when the driver in the adjacent spot pulled out and hit him; striking driver stayed (+WRIC URL). R67 I-95 SB MM86 — added WTVR's Hanover Fire follow-up (Engine 410, 12:20 a.m.) as source+link. R4 9/15 River Road — driver named Tyler McCray-Carter, 23, of Chesterfield (WRIC 11/29 follow-up).
@@ -582,6 +576,15 @@ per-source forensics) belongs in the run log or the sheet, not here.
   - **J32** (W Broad & Libbie, 10/27 pedestrian) refreshed to `checked 12/04/2026` with the reasoning: the 0.88 candidate ICR 261026200-1 is R36's West End Thrift DUI, and the export has no 10/27 record at that intersection.
   - Richmond portal still dark: 9/25–10/05 = 504 rows, 10/25–12/04 = 0, 11/15–11/30 = 0 → **no K writes and no fresh stamps** for the 8 Richmond rows (30, 43, 47, 48, 57, 59, 66, 76).
   - Skipped 5 VSP/interstate rows (44, 50, 55, 56, 59); R76 (Richmond Hwy & Dale Ave, 12/04 fatal) has no portal record yet and is untouchable while the portal is down.
+
+- 2026-12-05 21:00 ET run (processed 12/04–12/05 articles, Saturday): 15 candidates → **1 new incident**, 14 skipped, **1 enrichment**. Sheet now **76 incidents** (77 grid rows, pre-window 2026-05-23 at R72, new row R77).
+  - **New R77**: 12/05 ~4 a.m., 6700 block of Midlothian Turnpike near Carnation Street, City of Richmond — hit-and-run pedestrian; Melvin Robinson, 72, of Richmond found unresponsive in the eastbound lanes, pronounced dead at scene, driver fled before officers arrived. 2 sources (NBC12, WRIC). Anchor exact OSM address node 6700 Midlothian Tpke 37.50305,-77.51883 → District 9.
+  - **Enrichment**: R76 Richmond Hwy & Dale Ave — victim IDed as Issac Valencia, 20, of North Chesterfield (+2 WRIC URLs, NBC12 combined story, RTD URL; sources now 4 outlets).
+  - Skips (14): Amelia County gunshot-after-crash ×4 (out of locality); Gray wire ×2 (TX mail truck, AK head-on); R68/R76 follow-ups (Hanover fire-truck victims, "two deadly incidents" combined piece); Chesterfield kitchen fire; Fort Hood execution victim list; RTD Delmont St shooting.
+  - Stage 1 exit 0: wtvr 97, nbc12 100, wric 116, vpm 20, richmonder 15, henrico citizen 15, rtd 43; 396 URLs → 15 candidates.
+  - Safety net: 6 Google News RSS queries, no 429s — no missed in-locality crash. Lone unexplained hit ("Woman Hospitalized After Car Overturns in Richmond", Wisevoter 12/06) has no local-outlet corroboration and never became a collector candidate → stale aggregator re-index, not logged.
+  - Direct `values().update` at A77:I77 instead of `append` — sidesteps the mid-grid bug entirely; J/K untouched, 0 blanks, 0 duplicate keys verified.
+  - `publish_map.sh`: built `incidents=76 (window=75, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **de50c30**, LIVE 76 matches. VRU 29, VDOT 27.
 
 ## Police-report lookup — stage 3 (added 2026-09-18)
 - Script: `scripts/police_report_lookup.py --days 40` — fetches BOTH portals, scores
