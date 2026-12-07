@@ -553,15 +553,6 @@ one line, collector counts, map result. Detail (victim names, every rejected URL
 per-source forensics) belongs in the run log or the sheet, not here.
 
 
-- 2026-12-03 21:00 ET run (processed 12/02–12/03 articles, Thursday): 13 candidates → **1 new incident**, 12 skipped, **3 enrichments**. Sheet now **73 incidents** (74 grid rows, pre-window 2026-05-23 at R72, new row at R74).
-  - **New R74**: 12/02 ~8 p.m., West Hundred Road & Old Stage Road, Chesterfield — woman pedestrian struck, hospitalized (severity unreleased), driver remained at scene. Single source (WTVR). **Keyword filter missed it** ("hit by driver" ≠ `hit by (car|truck|vehicle)`) — caught by the Google News safety net only. Exact OSM node 37.3536,-77.3967.
-  - **Enrichments**: R73 Iron Bridge Plaza — WRIC 12/3 update IDs the victim as a 48-year-old man approaching his parked vehicle when the driver in the adjacent spot pulled out and hit him; striking driver stayed (+WRIC URL). R67 I-95 SB MM86 — added WTVR's Hanover Fire follow-up (Engine 410, 12:20 a.m.) as source+link. R4 9/15 River Road — driver named Tyler McCray-Carter, 23, of Chesterfield (WRIC 11/29 follow-up).
-  - Skips (12): Caroline deputy/pickup crash ×3 (out of locality), New Kent tractor-trailer death (out), Goochland Wawa death (out), Campbell County dog attack ×3 + MN wolf-dog + LA mauling + Tucson dismemberment (non-traffic), Richmond comedian stabbing, Charlottesville K-9 cruelty plea, RTD Caroline photo gallery, Chesterfield dark-roads/lighting policy story (R70 follow-up, no new incident).
-  - Stage 1 exit 0: wtvr 61, nbc12 100, **wric 0 (transient)** — WP API recovery (pages 1–3) returned 22 crash-keyword posts since 12/01, none new in-locality; vpm 20, richmonder 15, henrico citizen 15, rtd 100; 301 URLs → 13 candidates.
-  - Safety net: 12 Google News RSS queries, 156 items, no 429s — the only local hit beyond R73/R70 was the R74 Old Stage crash.
-  - `values().append` struck the mid-grid bug again (landed at A35 with 72 rows) — reordered the A..K block, verified J/K police notes stayed paired, 0 blanks, 0 duplicate keys.
-  - `publish_map.sh`: built `incidents=73 (window=72, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **565d52b**, LIVE 73 matches. VRU 27, VDOT 26.
-
 - 2026-12-04 21:00 ET run (processed 12/03–12/04 articles, Friday): 27 candidates → **2 new incidents**, 25 skipped, **2 enrichments**. Sheet now **75 incidents** (76 grid rows, pre-window 2026-05-23 at R72, new rows R75–R76).
   - **New R75**: 12/03 ~8:50 p.m., 9800 block of Winterpock Road, Chesterfield — two-vehicle crash, at least 3 hospitalized, severity unreleased. 2 sources (WTVR, Hoodline). Pin exact OSM address node 37.3726,-77.6783 (Census agreed to ~100 m; the road is long, so do not sanity-check it against the Route 360 end).
   - **New R76**: 12/04 ~4:30 p.m., Richmond Highway & Dale Avenue, City of Richmond — motorcycle vs pickup, rider trapped under the truck, extricated, died at hospital; highway closed both directions. 2 sources (WTVR, NBC12). Census fallback put it on the city centroid; fixed with an OSM crossing anchor (37.4655,-77.4430).
@@ -585,6 +576,15 @@ per-source forensics) belongs in the run log or the sheet, not here.
   - Safety net: 6 Google News RSS queries, no 429s — no missed in-locality crash. Lone unexplained hit ("Woman Hospitalized After Car Overturns in Richmond", Wisevoter 12/06) has no local-outlet corroboration and never became a collector candidate → stale aggregator re-index, not logged.
   - Direct `values().update` at A77:I77 instead of `append` — sidesteps the mid-grid bug entirely; J/K untouched, 0 blanks, 0 duplicate keys verified.
   - `publish_map.sh`: built `incidents=76 (window=75, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **de50c30**, LIVE 76 matches. VRU 29, VDOT 27.
+
+- 2026-12-06 21:00 ET run (processed 12/05–12/06 articles, Sunday): 11 candidates → **1 new incident**, 10 skipped/enrichment, **2 enrichments**. Sheet now **77 incidents** (78 grid rows, pre-window 2026-05-23 at R72, new row R78).
+  - **New R78**: 12/05 ~9 p.m., 14000 block of Woods Edge Road, Chesterfield (Bermuda district) — Ford Fusion northbound ran off the left side and hit a tree; driver died at hospital, name unreleased. 4 sources (WTVR, WRIC, NBC12, Hoodline). WTVR said "1400 block"; WRIC/NBC12 say **14000** — use the 14000 reading (road runs to ~14500 in southern Chesterfield). Anchor exact OSM address node 37.33425,-77.38464; the auto-geocode had put it 1.9 km northwest (37.345,-77.405) on the same road, which the audit does not catch.
+  - **Enrichments**: R76 Richmond Hwy & Dale Ave — second RTD piece ("Man, 20, identified as motorcyclist") added as link. R77 Midlothian Tpke — WTVR + RTD added (sources now 4 outlets); RTD conflicts on day ("killed on Sunday" vs Saturday ~3:49 a.m.) — trust WTVR/WRIC, RTD's og:description is contact-blurb only. R77's tip line (646-1664) matched RTD's Crash Team investigator line, confirming the merge.
+  - Skips (10): New Kent fire-truck/I-64 MM 204.6 ×2 + WRIC duplicate (out of locality); Northumberland VSP fatality ×2 (out); NY chef subway attack (non-traffic); RTD sea-lions study (non-traffic); WTVR 12/06 Midlothian Tpke (R77 repeat). Safety net also surfaced Amelia County gunshot-after-crash ×2, Dinwiddie Route 460 pedestrian, Hanover Ashland man (R60 ID follow-up) — all rejected/known.
+  - Stage 1 exit 0: wtvr 102, nbc12 100, wric 60, vpm 20, richmonder 15, henrico citizen 15, rtd 33; 335 URLs → 11 candidates.
+  - Safety net: 5 Google News RSS queries, 2× 429 on first pass (Richmond/Hanover) — the two answers that mattered (Chesterfield, pedestrian) came back clean; no missed in-locality crash.
+  - Direct `values().update` at A78:I78 — 0 blanks, 0 duplicate keys, J/K untouched.
+  - `publish_map.sh`: built `incidents=77 (window=76, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **deeab72**, LIVE 77 matches. VRU 29, VDOT 27.
 
 ## Police-report lookup — stage 3 (added 2026-09-18)
 - Script: `scripts/police_report_lookup.py --days 40` — fetches BOTH portals, scores

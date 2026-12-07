@@ -12,6 +12,16 @@ Archived from SKILL.md on 2026-12-03 (auto-cap: last 4 entries kept inline). New
 Archived from SKILL.md on 2026-12-04 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-04 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-05 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+Archived from SKILL.md on 2026-12-06 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+
+- 2026-12-03 21:00 ET run (processed 12/02–12/03 articles, Thursday): 13 candidates → **1 new incident**, 12 skipped, **3 enrichments**. Sheet now **73 incidents** (74 grid rows, pre-window 2026-05-23 at R72, new row at R74).
+  - **New R74**: 12/02 ~8 p.m., West Hundred Road & Old Stage Road, Chesterfield — woman pedestrian struck, hospitalized (severity unreleased), driver remained at scene. Single source (WTVR). **Keyword filter missed it** ("hit by driver" ≠ `hit by (car|truck|vehicle)`) — caught by the Google News safety net only. Exact OSM node 37.3536,-77.3967.
+  - **Enrichments**: R73 Iron Bridge Plaza — WRIC 12/3 update IDs the victim as a 48-year-old man approaching his parked vehicle when the driver in the adjacent spot pulled out and hit him; striking driver stayed (+WRIC URL). R67 I-95 SB MM86 — added WTVR's Hanover Fire follow-up (Engine 410, 12:20 a.m.) as source+link. R4 9/15 River Road — driver named Tyler McCray-Carter, 23, of Chesterfield (WRIC 11/29 follow-up).
+  - Skips (12): Caroline deputy/pickup crash ×3 (out of locality), New Kent tractor-trailer death (out), Goochland Wawa death (out), Campbell County dog attack ×3 + MN wolf-dog + LA mauling + Tucson dismemberment (non-traffic), Richmond comedian stabbing, Charlottesville K-9 cruelty plea, RTD Caroline photo gallery, Chesterfield dark-roads/lighting policy story (R70 follow-up, no new incident).
+  - Stage 1 exit 0: wtvr 61, nbc12 100, **wric 0 (transient)** — WP API recovery (pages 1–3) returned 22 crash-keyword posts since 12/01, none new in-locality; vpm 20, richmonder 15, henrico citizen 15, rtd 100; 301 URLs → 13 candidates.
+  - Safety net: 12 Google News RSS queries, 156 items, no 429s — the only local hit beyond R73/R70 was the R74 Old Stage crash.
+  - `values().append` struck the mid-grid bug again (landed at A35 with 72 rows) — reordered the A..K block, verified J/K police notes stayed paired, 0 blanks, 0 duplicate keys.
+  - `publish_map.sh`: built `incidents=73 (window=72, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **565d52b**, LIVE 73 matches. VRU 27, VDOT 26.
 
 - 2026-12-02 21:00 ET run (processed 12/01–12/02 articles, Wednesday): 18 candidates → **1 new incident**, 17 skipped. Sheet now **72 incidents** (73 grid rows, pre-window 2026-05-23 tail at R72, new row at R73).
   - **New R73**: 12/01 ~6:30 p.m., 12000 block of Iron Bridge Plaza, Chesterfield — pedestrian struck, serious leg injury, hospitalized, no fatality. 3 sources (WTVR, WRIC, Hoodline). Crash date is 12/01 although WTVR's slug says dec-2 (article says "Tuesday evening"; 12/01 was the Tuesday).
