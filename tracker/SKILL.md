@@ -176,6 +176,17 @@ All fetching uses a Chrome browser UA — plain urllib works.
 - RTD slip-and-fall / law-firm advertorial pieces pass the crash keyword filter
   ("slip and fall accident report"). Reject anything with no Richmond-locality
   signal in the og:description.
+- **RTD og:description is often just the tip-line blurb** ("Anyone with information is
+  asked to contact Detective X at (804) 646-…"). When two RTD pieces look like the same
+  incident, **match on that phone number**: R77's WTVR story said call 646-1664 and the
+  RTD "Police ID pedestrian, still looking for driver" piece named Crash Team Investigator
+  D. Olson at the same 646-1664 → same case, enrichment not a new row. Beware the blurb's
+  prose: RTD said the pedestrian was killed "on Sunday" while WTVR/WRIC put it at 3:49 a.m.
+  Saturday — trust the outlet with the police detail, not the paywall teaser.
+- **WTVR sometimes drops a digit in block numbers.** 2026-12-06: WTVR wrote "near the 1400
+  block of Woods Edge Road"; WRIC and NBC12 both said **14000** block, and the road runs to
+  ~14500 in southern Chesterfield. Cross-check the block against at least one other outlet
+  (or the OSM address range) before geocoding — a one-digit error puts the pin miles away.
 - **WTVR URL discovery: `/videos/` twins, locality subdirs, and re-indexed old videos.**
   A story can live only at `wtvr.com/videos/news/local-news/<county>/<slug>` while its
   `/news/local-news/<county>/<slug>` twin 404s — and then it appears in neither
