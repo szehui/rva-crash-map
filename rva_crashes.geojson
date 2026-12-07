@@ -2514,8 +2514,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -77.405,
-     37.345
+     -77.38464,
+     37.33425
     ]
    },
    "properties": {
@@ -2532,11 +2532,11 @@
     "severity": "fatal",
     "sources": "WTVR CBS 6; WRIC 8News; NBC12 (WWBT); Hoodline",
     "links": "https://www.wtvr.com/news/local-news/man-dies-after-crash-in-chesterfield-county-police-say; https://www.wric.com/news/local-news/chesterfield-county/man-killed-single-vehicle-crash/; https://www.12onyourside.com/2026/12/06/man-dies-after-car-hits-tree-chesterfield-county/; https://hoodline.com/2026/12/chesterfield-driver-dies-after-ford-fusion-hits-tree-on-woods-edge-road/",
-    "approx": true,
+    "approx": false,
     "month": "2026-12",
     "pre_window": false,
-    "geo_confidence": "approximate",
-    "geo_how": "APPROXIMATE (I-95 Exit 58 / Woods Edge Rd, Chesterfield)",
+    "geo_confidence": "surveyed",
+    "geo_how": "exact OSM address node 14000 Woods Edge Rd",
     "district": "Bermuda",
     "vru": false,
     "road_owner": null
