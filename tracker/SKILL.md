@@ -564,15 +564,6 @@ one line, collector counts, map result. Detail (victim names, every rejected URL
 per-source forensics) belongs in the run log or the sheet, not here.
 
 
-- 2026-12-04 21:00 ET run (processed 12/03–12/04 articles, Friday): 27 candidates → **2 new incidents**, 25 skipped, **2 enrichments**. Sheet now **75 incidents** (76 grid rows, pre-window 2026-05-23 at R72, new rows R75–R76).
-  - **New R75**: 12/03 ~8:50 p.m., 9800 block of Winterpock Road, Chesterfield — two-vehicle crash, at least 3 hospitalized, severity unreleased. 2 sources (WTVR, Hoodline). Pin exact OSM address node 37.3726,-77.6783 (Census agreed to ~100 m; the road is long, so do not sanity-check it against the Route 360 end).
-  - **New R76**: 12/04 ~4:30 p.m., Richmond Highway & Dale Avenue, City of Richmond — motorcycle vs pickup, rider trapped under the truck, extricated, died at hospital; highway closed both directions. 2 sources (WTVR, NBC12). Census fallback put it on the city centroid; fixed with an OSM crossing anchor (37.4655,-77.4430).
-  - **Enrichments**: R60 Hickory Hill Rd driver IDed as Adam Clements, 45, of Ashland (WRIC 12/4, DNA via OCME). R68 I-95 MM86 victims named Javonte Hackett, 19, and Rhonda Kent, 20 (both Navy; WTVR 12/4).
-  - Skips (25): Caroline deputy crash ×3 (out), Dinwiddie pedestrian death (out), New Kent tractor-trailer (out), Goochland Wawa (out), Campbell dog attack ×3, ~10 Gray/AP wire items, RIC $880M airport expansion + Chesterfield pedestrian-beacon story (policy), R73 Iron Bridge follow-up, RTD sailor story (R68).
-  - Stage 1 exit 0: wtvr 83, nbc12 100, wric 139, vpm 20, richmonder 15, henrico citizen 15, rtd 104; 466 URLs → 27 candidates.
-  - Safety net: 8 Google News RSS queries (2× 429, retried) — no missed in-locality crash; it did surface the Hoodline Winterpock second source.
-  - **`values().append` mid-grid bug again** (landed at rows 36–37 with 73 data rows) and the J/K police-note columns then sat one row off after the A..I reorder — repaired by shifting J/K up one and matching every J street token to its row's Location. Audit: `incidents=75 (window=74, pre_window=1)`, **clean**, published **9b2dd7d**, LIVE 75. VRU 28, VDOT 26.
-
 - 2026-12-04 22:00 ET police lookup (window 10/25–12/04): **19 rows swept → 1 cell updated, 18 unchanged, 0 pending review.**
   - Henrico export 3,459 records. All 7 in-window Henrico `match` verdicts (R32, R36, R39, R40, R46, R49, R67) already carried a correct ICR — no rewrites.
   - **J32** (W Broad & Libbie, 10/27 pedestrian) refreshed to `checked 12/04/2026` with the reasoning: the 0.88 candidate ICR 261026200-1 is R36's West End Thrift DUI, and the export has no 10/27 record at that intersection.
@@ -596,6 +587,13 @@ per-source forensics) belongs in the run log or the sheet, not here.
   - Safety net: 5 Google News RSS queries, 2× 429 on first pass (Richmond/Hanover) — the two answers that mattered (Chesterfield, pedestrian) came back clean; no missed in-locality crash.
   - Direct `values().update` at A78:I78 — 0 blanks, 0 duplicate keys, J/K untouched.
   - `publish_map.sh`: built `incidents=77 (window=76, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **deeab72**, LIVE 77 matches. VRU 29, VDOT 27.
+
+- 2026-12-07 21:00 ET run (processed 12/06–12/07 articles, Monday): 24 candidates → **0 new incidents**, 24 skipped/enrichment, **1 enrichment**. Sheet unchanged at **77 incidents** (78 grid rows, pre-window 2026-05-23 at R72).
+  - **Enrichment R77** (6700 blk Midlothian Tpke, 12/05 pedestrian): RPD released photos of the suspected car — white, possibly older four-door sedan, dark windows, possible sunroof, buckled hood/front-end damage; added to What happened with Investigator D. Olson (804) 646-1664, +4 links (NBC12 ×2, WRIC, RTD photo release), sources stay 4 outlets.
+  - Skips (24): Shockoe Bottom shooting ×3 (non-traffic); New Kent fire-engine/I-64 ×3 incl. WRIC + Hoodline copies (out); Dinwiddie Cox Rd pedestrian (out); Ohio Turnpike semi-tire death, CT Woodstock double-strike, TX deputy, Buffalo gunman, Pearl Harbor burial, Navy suicides, kitchen-playset death, holiday-jingle contest, Albemarle motorcyclist, Goochland Fairground Rd, FL Flock story (all out of scope); R77/R78 follow-ups ×5; Richmond left-turn / Vision Zero policy piece.
+  - Stage 1 exit 0: wtvr 119, nbc12 100, wric 95, vpm 20, richmonder 15, henrico citizen 15, rtd 84; 438 URLs → 24 candidates.
+  - Safety net: 10 Google News RSS queries (5× 429, retried) — no missed in-locality crash. One **unlogged flag**: 12/07 ~9:20 a.m. two-vehicle entrapment crash, E Hundred Rd & Burgess Rd, Enon (Chesterfield), Henrico Sheriff transport Ford Explorer with 2 inmates aboard — carried only by The Legacy Newspaper + CrimeRadar dispatch audio, **no coverage from any of the 7 outlets, injuries not released** → no row written; Sze to decide whether third-tier sources earn a row.
+  - `publish_map.sh`: built `incidents=77 (window=76, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **57027ff**, LIVE 77 matches. VRU 29, VDOT 27.
 
 ## Police-report lookup — stage 3 (added 2026-09-18)
 - Script: `scripts/police_report_lookup.py --days 40` — fetches BOTH portals, scores

@@ -13,6 +13,16 @@ Archived from SKILL.md on 2026-12-04 (auto-cap: last 4 entries kept inline). New
 Archived from SKILL.md on 2026-12-04 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-05 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-06 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+Archived from SKILL.md on 2026-12-07 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+
+- 2026-12-04 21:00 ET run (processed 12/03–12/04 articles, Friday): 27 candidates → **2 new incidents**, 25 skipped, **2 enrichments**. Sheet now **75 incidents** (76 grid rows, pre-window 2026-05-23 at R72, new rows R75–R76).
+  - **New R75**: 12/03 ~8:50 p.m., 9800 block of Winterpock Road, Chesterfield — two-vehicle crash, at least 3 hospitalized, severity unreleased. 2 sources (WTVR, Hoodline). Pin exact OSM address node 37.3726,-77.6783 (Census agreed to ~100 m; the road is long, so do not sanity-check it against the Route 360 end).
+  - **New R76**: 12/04 ~4:30 p.m., Richmond Highway & Dale Avenue, City of Richmond — motorcycle vs pickup, rider trapped under the truck, extricated, died at hospital; highway closed both directions. 2 sources (WTVR, NBC12). Census fallback put it on the city centroid; fixed with an OSM crossing anchor (37.4655,-77.4430).
+  - **Enrichments**: R60 Hickory Hill Rd driver IDed as Adam Clements, 45, of Ashland (WRIC 12/4, DNA via OCME). R68 I-95 MM86 victims named Javonte Hackett, 19, and Rhonda Kent, 20 (both Navy; WTVR 12/4).
+  - Skips (25): Caroline deputy crash ×3 (out), Dinwiddie pedestrian death (out), New Kent tractor-trailer (out), Goochland Wawa (out), Campbell dog attack ×3, ~10 Gray/AP wire items, RIC $880M airport expansion + Chesterfield pedestrian-beacon story (policy), R73 Iron Bridge follow-up, RTD sailor story (R68).
+  - Stage 1 exit 0: wtvr 83, nbc12 100, wric 139, vpm 20, richmonder 15, henrico citizen 15, rtd 104; 466 URLs → 27 candidates.
+  - Safety net: 8 Google News RSS queries (2× 429, retried) — no missed in-locality crash; it did surface the Hoodline Winterpock second source.
+  - **`values().append` mid-grid bug again** (landed at rows 36–37 with 73 data rows) and the J/K police-note columns then sat one row off after the A..I reorder — repaired by shifting J/K up one and matching every J street token to its row's Location. Audit: `incidents=75 (window=74, pre_window=1)`, **clean**, published **9b2dd7d**, LIVE 75. VRU 28, VDOT 26.
 
 - 2026-12-03 21:00 ET run (processed 12/02–12/03 articles, Thursday): 13 candidates → **1 new incident**, 12 skipped, **3 enrichments**. Sheet now **73 incidents** (74 grid rows, pre-window 2026-05-23 at R72, new row at R74).
   - **New R74**: 12/02 ~8 p.m., West Hundred Road & Old Stage Road, Chesterfield — woman pedestrian struck, hospitalized (severity unreleased), driver remained at scene. Single source (WTVR). **Keyword filter missed it** ("hit by driver" ≠ `hit by (car|truck|vehicle)`) — caught by the Google News safety net only. Exact OSM node 37.3536,-77.3967.
