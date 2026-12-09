@@ -564,12 +564,6 @@ one line, collector counts, map result. Detail (victim names, every rejected URL
 per-source forensics) belongs in the run log or the sheet, not here.
 
 
-- 2026-12-04 22:00 ET police lookup (window 10/25–12/04): **19 rows swept → 1 cell updated, 18 unchanged, 0 pending review.**
-  - Henrico export 3,459 records. All 7 in-window Henrico `match` verdicts (R32, R36, R39, R40, R46, R49, R67) already carried a correct ICR — no rewrites.
-  - **J32** (W Broad & Libbie, 10/27 pedestrian) refreshed to `checked 12/04/2026` with the reasoning: the 0.88 candidate ICR 261026200-1 is R36's West End Thrift DUI, and the export has no 10/27 record at that intersection.
-  - Richmond portal still dark: 9/25–10/05 = 504 rows, 10/25–12/04 = 0, 11/15–11/30 = 0 → **no K writes and no fresh stamps** for the 8 Richmond rows (30, 43, 47, 48, 57, 59, 66, 76).
-  - Skipped 5 VSP/interstate rows (44, 50, 55, 56, 59); R76 (Richmond Hwy & Dale Ave, 12/04 fatal) has no portal record yet and is untouchable while the portal is down.
-
 - 2026-12-05 21:00 ET run (processed 12/04–12/05 articles, Saturday): 15 candidates → **1 new incident**, 14 skipped, **1 enrichment**. Sheet now **76 incidents** (77 grid rows, pre-window 2026-05-23 at R72, new row R77).
   - **New R77**: 12/05 ~4 a.m., 6700 block of Midlothian Turnpike near Carnation Street, City of Richmond — hit-and-run pedestrian; Melvin Robinson, 72, of Richmond found unresponsive in the eastbound lanes, pronounced dead at scene, driver fled before officers arrived. 2 sources (NBC12, WRIC). Anchor exact OSM address node 6700 Midlothian Tpke 37.50305,-77.51883 → District 9.
   - **Enrichment**: R76 Richmond Hwy & Dale Ave — victim IDed as Issac Valencia, 20, of North Chesterfield (+2 WRIC URLs, NBC12 combined story, RTD URL; sources now 4 outlets).
@@ -594,6 +588,12 @@ per-source forensics) belongs in the run log or the sheet, not here.
   - Stage 1 exit 0: wtvr 119, nbc12 100, wric 95, vpm 20, richmonder 15, henrico citizen 15, rtd 84; 438 URLs → 24 candidates.
   - Safety net: 10 Google News RSS queries (5× 429, retried) — no missed in-locality crash. One **unlogged flag**: 12/07 ~9:20 a.m. two-vehicle entrapment crash, E Hundred Rd & Burgess Rd, Enon (Chesterfield), Henrico Sheriff transport Ford Explorer with 2 inmates aboard — carried only by The Legacy Newspaper + CrimeRadar dispatch audio, **no coverage from any of the 7 outlets, injuries not released** → no row written; Sze to decide whether third-tier sources earn a row.
   - `publish_map.sh`: built `incidents=77 (window=76, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **57027ff**, LIVE 77 matches. VRU 29, VDOT 27.
+
+- 2026-12-08 21:00 ET run (processed 12/07–12/08 articles, Tuesday): 14 candidates → **0 new incidents**, 14 skipped (no enrichment worth writing). Sheet unchanged at **77 incidents** (78 grid rows, pre-window 2026-05-23 at R72).
+  - Skips (14): DMV traffic-ticket reciprocity policy ×4 (WTVR, NBC12, WRIC, Henrico Citizen); Gray wire/out-of-state non-traffic ×4 (LA corporal-punishment sentencing, Atlanta Popeyes drive-thru shooting, SC child-death charges, Missouri deputy lawsuit); out-of-locality crashes ×2 (Dinwiddie Cox Rd pedestrian, Albemarle Seminole Trail motorcyclist); national non-traffic ×3 (Utah death-row dismissal, Cindy Crawford, UN femicide report); Horry County SC hit-and-run ×1.
+  - Stage 1 exit 0: wtvr 137, nbc12 100, wric 133, vpm 20, richmonder 15, henrico citizen 15, rtd 92; 502 URLs → 14 candidates.
+  - Safety net: 6 Google News RSS queries (Henrico/Chesterfield 3d hit 429, re-run with plain queries) — no missed in-locality crash. Verified WTVR "three hospitalized, Winterpock Rd" (12/05) is already R75, not a gap.
+  - `publish_map.sh`: built `incidents=77 (window=76, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), no changes since last publish, LIVE 77 matches. VRU 29, VDOT 27.
 
 ## Police-report lookup — stage 3 (added 2026-09-18)
 - Script: `scripts/police_report_lookup.py --days 40` — fetches BOTH portals, scores

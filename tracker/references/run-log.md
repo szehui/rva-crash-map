@@ -14,6 +14,13 @@ Archived from SKILL.md on 2026-12-04 (auto-cap: last 4 entries kept inline). New
 Archived from SKILL.md on 2026-12-05 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-06 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-07 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+Archived from SKILL.md on 2026-12-08 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+
+- 2026-12-04 22:00 ET police lookup (window 10/25–12/04): **19 rows swept → 1 cell updated, 18 unchanged, 0 pending review.**
+  - Henrico export 3,459 records. All 7 in-window Henrico `match` verdicts (R32, R36, R39, R40, R46, R49, R67) already carried a correct ICR — no rewrites.
+  - **J32** (W Broad & Libbie, 10/27 pedestrian) refreshed to `checked 12/04/2026` with the reasoning: the 0.88 candidate ICR 261026200-1 is R36's West End Thrift DUI, and the export has no 10/27 record at that intersection.
+  - Richmond portal still dark: 9/25–10/05 = 504 rows, 10/25–12/04 = 0, 11/15–11/30 = 0 → **no K writes and no fresh stamps** for the 8 Richmond rows (30, 43, 47, 48, 57, 59, 66, 76).
+  - Skipped 5 VSP/interstate rows (44, 50, 55, 56, 59); R76 (Richmond Hwy & Dale Ave, 12/04 fatal) has no portal record yet and is untouchable while the portal is down.
 
 - 2026-12-04 21:00 ET run (processed 12/03–12/04 articles, Friday): 27 candidates → **2 new incidents**, 25 skipped, **2 enrichments**. Sheet now **75 incidents** (76 grid rows, pre-window 2026-05-23 at R72, new rows R75–R76).
   - **New R75**: 12/03 ~8:50 p.m., 9800 block of Winterpock Road, Chesterfield — two-vehicle crash, at least 3 hospitalized, severity unreleased. 2 sources (WTVR, Hoodline). Pin exact OSM address node 37.3726,-77.6783 (Census agreed to ~100 m; the road is long, so do not sanity-check it against the Route 360 end).
