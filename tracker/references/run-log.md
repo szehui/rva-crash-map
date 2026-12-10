@@ -15,6 +15,16 @@ Archived from SKILL.md on 2026-12-05 (auto-cap: last 4 entries kept inline). New
 Archived from SKILL.md on 2026-12-06 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-07 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-08 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+Archived from SKILL.md on 2026-12-09 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+
+- 2026-12-05 21:00 ET run (processed 12/04–12/05 articles, Saturday): 15 candidates → **1 new incident**, 14 skipped, **1 enrichment**. Sheet now **76 incidents** (77 grid rows, pre-window 2026-05-23 at R72, new row R77).
+  - **New R77**: 12/05 ~4 a.m., 6700 block of Midlothian Turnpike near Carnation Street, City of Richmond — hit-and-run pedestrian; Melvin Robinson, 72, of Richmond found unresponsive in the eastbound lanes, pronounced dead at scene, driver fled before officers arrived. 2 sources (NBC12, WRIC). Anchor exact OSM address node 6700 Midlothian Tpke 37.50305,-77.51883 → District 9.
+  - **Enrichment**: R76 Richmond Hwy & Dale Ave — victim IDed as Issac Valencia, 20, of North Chesterfield (+2 WRIC URLs, NBC12 combined story, RTD URL; sources now 4 outlets).
+  - Skips (14): Amelia County gunshot-after-crash ×4 (out of locality); Gray wire ×2 (TX mail truck, AK head-on); R68/R76 follow-ups (Hanover fire-truck victims, "two deadly incidents" combined piece); Chesterfield kitchen fire; Fort Hood execution victim list; RTD Delmont St shooting.
+  - Stage 1 exit 0: wtvr 97, nbc12 100, wric 116, vpm 20, richmonder 15, henrico citizen 15, rtd 43; 396 URLs → 15 candidates.
+  - Safety net: 6 Google News RSS queries, no 429s — no missed in-locality crash. Lone unexplained hit ("Woman Hospitalized After Car Overturns in Richmond", Wisevoter 12/06) has no local-outlet corroboration and never became a collector candidate → stale aggregator re-index, not logged.
+  - Direct `values().update` at A77:I77 instead of `append` — sidesteps the mid-grid bug entirely; J/K untouched, 0 blanks, 0 duplicate keys verified.
+  - `publish_map.sh`: built `incidents=76 (window=75, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **de50c30**, LIVE 76 matches. VRU 29, VDOT 27.
 
 - 2026-12-04 22:00 ET police lookup (window 10/25–12/04): **19 rows swept → 1 cell updated, 18 unchanged, 0 pending review.**
   - Henrico export 3,459 records. All 7 in-window Henrico `match` verdicts (R32, R36, R39, R40, R46, R49, R67) already carried a correct ICR — no rewrites.

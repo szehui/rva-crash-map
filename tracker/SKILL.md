@@ -564,15 +564,6 @@ one line, collector counts, map result. Detail (victim names, every rejected URL
 per-source forensics) belongs in the run log or the sheet, not here.
 
 
-- 2026-12-05 21:00 ET run (processed 12/04–12/05 articles, Saturday): 15 candidates → **1 new incident**, 14 skipped, **1 enrichment**. Sheet now **76 incidents** (77 grid rows, pre-window 2026-05-23 at R72, new row R77).
-  - **New R77**: 12/05 ~4 a.m., 6700 block of Midlothian Turnpike near Carnation Street, City of Richmond — hit-and-run pedestrian; Melvin Robinson, 72, of Richmond found unresponsive in the eastbound lanes, pronounced dead at scene, driver fled before officers arrived. 2 sources (NBC12, WRIC). Anchor exact OSM address node 6700 Midlothian Tpke 37.50305,-77.51883 → District 9.
-  - **Enrichment**: R76 Richmond Hwy & Dale Ave — victim IDed as Issac Valencia, 20, of North Chesterfield (+2 WRIC URLs, NBC12 combined story, RTD URL; sources now 4 outlets).
-  - Skips (14): Amelia County gunshot-after-crash ×4 (out of locality); Gray wire ×2 (TX mail truck, AK head-on); R68/R76 follow-ups (Hanover fire-truck victims, "two deadly incidents" combined piece); Chesterfield kitchen fire; Fort Hood execution victim list; RTD Delmont St shooting.
-  - Stage 1 exit 0: wtvr 97, nbc12 100, wric 116, vpm 20, richmonder 15, henrico citizen 15, rtd 43; 396 URLs → 15 candidates.
-  - Safety net: 6 Google News RSS queries, no 429s — no missed in-locality crash. Lone unexplained hit ("Woman Hospitalized After Car Overturns in Richmond", Wisevoter 12/06) has no local-outlet corroboration and never became a collector candidate → stale aggregator re-index, not logged.
-  - Direct `values().update` at A77:I77 instead of `append` — sidesteps the mid-grid bug entirely; J/K untouched, 0 blanks, 0 duplicate keys verified.
-  - `publish_map.sh`: built `incidents=76 (window=75, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **de50c30**, LIVE 76 matches. VRU 29, VDOT 27.
-
 - 2026-12-06 21:00 ET run (processed 12/05–12/06 articles, Sunday): 11 candidates → **1 new incident**, 10 skipped/enrichment, **2 enrichments**. Sheet now **77 incidents** (78 grid rows, pre-window 2026-05-23 at R72, new row R78).
   - **New R78**: 12/05 ~9 p.m., 14000 block of Woods Edge Road, Chesterfield (Bermuda district) — Ford Fusion northbound ran off the left side and hit a tree; driver died at hospital, name unreleased. 4 sources (WTVR, WRIC, NBC12, Hoodline). WTVR said "1400 block"; WRIC/NBC12 say **14000** — use the 14000 reading (road runs to ~14500 in southern Chesterfield). Anchor exact OSM address node 37.33425,-77.38464; the auto-geocode had put it 1.9 km northwest (37.345,-77.405) on the same road, which the audit does not catch.
   - **Enrichments**: R76 Richmond Hwy & Dale Ave — second RTD piece ("Man, 20, identified as motorcyclist") added as link. R77 Midlothian Tpke — WTVR + RTD added (sources now 4 outlets); RTD conflicts on day ("killed on Sunday" vs Saturday ~3:49 a.m.) — trust WTVR/WRIC, RTD's og:description is contact-blurb only. R77's tip line (646-1664) matched RTD's Crash Team investigator line, confirming the merge.
@@ -593,6 +584,12 @@ per-source forensics) belongs in the run log or the sheet, not here.
   - Skips (14): DMV traffic-ticket reciprocity policy ×4 (WTVR, NBC12, WRIC, Henrico Citizen); Gray wire/out-of-state non-traffic ×4 (LA corporal-punishment sentencing, Atlanta Popeyes drive-thru shooting, SC child-death charges, Missouri deputy lawsuit); out-of-locality crashes ×2 (Dinwiddie Cox Rd pedestrian, Albemarle Seminole Trail motorcyclist); national non-traffic ×3 (Utah death-row dismissal, Cindy Crawford, UN femicide report); Horry County SC hit-and-run ×1.
   - Stage 1 exit 0: wtvr 137, nbc12 100, wric 133, vpm 20, richmonder 15, henrico citizen 15, rtd 92; 502 URLs → 14 candidates.
   - Safety net: 6 Google News RSS queries (Henrico/Chesterfield 3d hit 429, re-run with plain queries) — no missed in-locality crash. Verified WTVR "three hospitalized, Winterpock Rd" (12/05) is already R75, not a gap.
+  - `publish_map.sh`: built `incidents=77 (window=76, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), no changes since last publish, LIVE 77 matches. VRU 29, VDOT 27.
+
+- 2026-12-09 21:00 ET run (processed 12/08–12/09 articles, Wednesday): 16 candidates → **0 new incidents**, 16 skipped, no enrichment. Sheet unchanged at **77 incidents** (78 grid rows, pre-window 2026-05-23 at R72).
+  - Skips (16): Buckingham County EMS SUV rear-ended a car stopped in a Route 60 work zone, adult + infant killed ×4 (WTVR, NBC12, WRIC, Hoodline) — **out of locality**; Gray-wire non-traffic ×8 (GA Popeyes arrests, NYC subway chef, TN prison nurse, LA Basin Bridge, WI team-bus crash, WWE Reed autopsy, WV grandmother sentencing, St. Louis guard shooting); Nexstar/AP national ×4 (Celeste Rivas lawsuit, Columbus school shooting, NYC youth prosecution, Gabby Petito).
+  - Stage 1 exit 0: wtvr 149, nbc12 100, wric 125, vpm 20, richmonder 15, henrico citizen 15, rtd 92; 506 URLs → 16 candidates.
+  - Safety net: 6 Google News RSS queries, no 429s — no missed in-locality crash. Verified the "Chesterfield County deputy rollover" wire item (WSOC/WLTX, 12/06) is **Chesterfield County, SC** (Hwy 109 near Mount Croghan → taken to Florence), not VA.
   - `publish_map.sh`: built `incidents=77 (window=76, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), no changes since last publish, LIVE 77 matches. VRU 29, VDOT 27.
 
 ## Police-report lookup — stage 3 (added 2026-09-18)
