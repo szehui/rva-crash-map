@@ -28,6 +28,8 @@ ANCHORS_PATH = os.path.expanduser("~/.hermes/state/rva_map_row_anchors.json")
 #             "interpolated" (mile-marker interpolation between OSM junctions)
 #             "midpoint" (vague source: corridor midpoint inside the locality)
 ROW_ANCHORS = {
+    80: (37.42207, -77.63867, "surveyed", "OSM shared intersection node S Old Hundred Rd x Millridge Pkwy (gap 0.0 m)"),
+    79: (37.53430, -77.43317, "surveyed", "OSM shared intersection node Virginia St x E Canal St (gap 0.0 m)"),
     78: (37.33425, -77.38464, "surveyed", "exact OSM address node 14000 Woods Edge Rd"),
     77: (37.50305, -77.51883, "surveyed", "exact OSM address node 6700 Midlothian Tpke (130 m from the Carnation St crossing)"),
     75: (37.37261, -77.67825, "surveyed", "exact OSM address node 9800 Winterpock Rd"),
@@ -101,6 +103,8 @@ ROW_ANCHORS = {
 
 # Fallback matching when row numbers shift: (row, location substring)
 ROW_LOCATION_HINTS = {
+    80: "South Old Hundred Road & Millridge",
+    79: "Virginia Street & East Canal",
     78: "14000 block of Woods Edge Road",
     77: "6700 block of Midlothian Turnpike",
     75: "9800 block of Winterpock Road",
