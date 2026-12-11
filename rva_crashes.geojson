@@ -2541,6 +2541,72 @@
     "vru": false,
     "road_owner": null
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -77.43320004015,
+     37.534293019626
+    ]
+   },
+   "properties": {
+    "row": 79,
+    "date": "2026-10-22",
+    "time": "Not reported",
+    "location": "Virginia Street & East Canal Street, downtown Richmond",
+    "locality": "City of Richmond",
+    "what": "Hit-and-run: Richmond Police were called on Thursday, Oct. 22 to Virginia and East Canal streets for a reported hit-and-run. A witness saw the driver of a green pickup truck leave the scene and gave officers the truck's license plate, which police said helped move the investigation forward. On Tuesday, Oct. 27, detectives arrested Perry Wine, who was charged with felony hit-and-run and denied bond. Police detailed the case in a Dec. 10 Facebook post.",
+    "injuries": "1 (63-year-old man, serious but non-life-threatening injuries; stable condition)",
+    "fatalities": "0 (none reported)",
+    "fatal_n": 0,
+    "inj_n": 1,
+    "severity": "injury",
+    "sources": "WRIC 8News",
+    "links": "https://www.wric.com/news/local-news/richmond/hit-and-run-east-canal-street-oct-22/",
+    "approx": false,
+    "month": "2026-10",
+    "pre_window": false,
+    "geo_confidence": "approximate",
+    "geo_how": "VIRGINIA ST & E CANAL ST, RICHMOND, VA, 23219",
+    "district": "District 6",
+    "vru": false,
+    "road_owner": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -77.55,
+     37.43
+    ]
+   },
+   "properties": {
+    "row": 80,
+    "date": "2026-12-09",
+    "time": "Not reported",
+    "location": "South Old Hundred Road & Millridge Parkway, Chesterfield County",
+    "locality": "Chesterfield County",
+    "what": "Two-vehicle crash involving a school bus: Virginia Statewide Incidents reported the crash happened near the intersection of South Old Hundred Road and Millridge Parkway on Wednesday. First responders evaluated the school bus driver for injuries; police had not released details on potential injuries in the crash. A parent of a student who was on the bus said their 17-year-old daughter was taken to the emergency room for treatment.",
+    "injuries": "1 student (17) taken to emergency room per a parent; bus driver evaluated by first responders; police had not released injury details",
+    "fatalities": "0 (none reported)",
+    "fatal_n": 0,
+    "inj_n": 1,
+    "severity": "injury",
+    "sources": "WTVR CBS 6",
+    "links": "https://www.wtvr.com/news/local-news/chesterfield-county/school-bus-crash-12-10-2026",
+    "approx": true,
+    "month": "2026-12",
+    "pre_window": false,
+    "geo_confidence": "approximate",
+    "geo_how": "APPROXIMATE (Chesterfield County centroid)",
+    "district": "Dale",
+    "vru": false,
+    "road_owner": null
+   }
   }
  ]
 }
