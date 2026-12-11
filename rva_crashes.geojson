@@ -2547,8 +2547,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -77.43320004015,
-     37.534293019626
+     -77.43317,
+     37.5343
     ]
    },
    "properties": {
@@ -2568,8 +2568,8 @@
     "approx": false,
     "month": "2026-10",
     "pre_window": false,
-    "geo_confidence": "approximate",
-    "geo_how": "VIRGINIA ST & E CANAL ST, RICHMOND, VA, 23219",
+    "geo_confidence": "surveyed",
+    "geo_how": "OSM shared intersection node Virginia St x E Canal St (gap 0.0 m)",
     "district": "District 6",
     "vru": false,
     "road_owner": null
@@ -2580,8 +2580,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -77.55,
-     37.43
+     -77.63867,
+     37.42207
     ]
    },
    "properties": {
@@ -2598,12 +2598,12 @@
     "severity": "injury",
     "sources": "WTVR CBS 6",
     "links": "https://www.wtvr.com/news/local-news/chesterfield-county/school-bus-crash-12-10-2026",
-    "approx": true,
+    "approx": false,
     "month": "2026-12",
     "pre_window": false,
-    "geo_confidence": "approximate",
-    "geo_how": "APPROXIMATE (Chesterfield County centroid)",
-    "district": "Dale",
+    "geo_confidence": "surveyed",
+    "geo_how": "OSM shared intersection node S Old Hundred Rd x Millridge Pkwy (gap 0.0 m)",
+    "district": "Clover Hill",
     "vru": false,
     "road_owner": null
    }
