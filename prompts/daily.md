@@ -14,7 +14,10 @@ Run the RVA Crash Tracker daily update.
 
 2. Load `$state_dir/rva_crash_candidates.json`. For each article, classify:
    - **keep** — a traffic crash in City of Richmond, Henrico, Chesterfield, or Hanover
-   - **skip, not traffic** — homicide, shooting, policy story, live-traffic page, fire
+   - **keep** — a highway-rail grade-crossing strike in those localities (vehicle, pedestrian or
+     cyclist struck by a train at a crossing); name the railroad in *What happened*
+   - **skip, not traffic** — homicide, shooting, policy story, live-traffic page, fire,
+     and a person struck by a train away from a crossing (trespasser on open track)
      with no collision, sentencing/anniversary retrospective with no new event
    - **skip, out of locality** — Goochland, New Kent, Middlesex, Louisa, or wire copy
      from another state

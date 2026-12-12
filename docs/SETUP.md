@@ -16,6 +16,15 @@ judgement call. Everything else — fetching, parsing, geocoding, auditing, publ
 is deterministic code. The split keeps the expensive part small and the fragile part
 testable.
 
+## What counts as an incident
+
+In scope: a crash involving a road user in the City of Richmond, Henrico, Chesterfield or
+Hanover — motor vehicles, pedestrians, cyclists, motorcyclists, scooters. That includes
+**highway-rail grade-crossing strikes**: a vehicle, pedestrian or cyclist struck by a train at a
+crossing (name the railroad in the description). Out of scope: a person struck by a train away
+from a crossing, crashes outside those four localities, and non-traffic "crash" stories
+(stock market, website launch, wedding).
+
 You do not need Hermes to use this. Any agent or human that can run shell commands and
 edit a Google Sheet can perform stage 2; the prompts used are in
 [`../prompts/`](../prompts/).
