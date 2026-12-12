@@ -2613,8 +2613,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -77.634805888491,
-     37.35066026418
+     -77.63385,
+     37.35281
     ]
    },
    "properties": {
@@ -2634,8 +2634,8 @@
     "approx": false,
     "month": "2026-12",
     "pre_window": false,
-    "geo_confidence": "approximate",
-    "geo_how": "13000 BEACH RD, CHESTERFIELD, VA, 23838",
+    "geo_confidence": "surveyed",
+    "geo_how": "OSM interpolation 13000 Beach Rd between exact nodes 12930 (37.35202,-77.63087) and 13024 (37.35308,-77.63487)",
     "district": "Matoaca",
     "vru": false,
     "road_owner": null
