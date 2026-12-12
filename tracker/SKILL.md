@@ -24,6 +24,12 @@ crash and should be skipped. Grade-crossing rows get the crossing name in Locati
 railroad plus the road(s) in *What happened* (e.g. "CSX train struck a car stopped on the tracks at
 England St & Railroad Ave").
 
+**A scope change is retroactive, and nothing re-collects for you.** Articles the previous run
+skipped are already marked seen in `rva_crash_state.json`, so widening the scope will never
+bring them back through stage 1. When the user rules a skipped class in scope, go back to that
+run's skip list and write the newly in-scope incidents by hand in the same session — sheet row,
+anchor in `map_anchors.py`, republish — instead of waiting for the collector to resurface them.
+
 Output: one row per incident (deduplicated across outlets), appended to a Google Sheet.
 
 ## Sheet
@@ -36,6 +42,21 @@ Output: one row per incident (deduplicated across outlets), appended to a Google
   says it, but the real file is under `.hermes/`. Cost a FileNotFoundError on 2026-09-26.)
   (re-consented Sept 2026; note gmail.modify got DROPPED in that consent round —
   Gmail cleanup cron 174aed0641d9 may need scope re-consent if it breaks).
+
+### Writing one row safely (preferred over `values().append`)
+`append` is the source of most sheet damage here — mid-grid inserts, leftover blank rows,
+shifted J/K police notes. For one row, write it directly and prove it landed:
+
+1. Read `Crashes!A<n>:I<n>` for the next row after the last data row; assert A–I are blank.
+2. `values().update(range="Crashes!A<n>:I<n>", valueInputOption="USER_ENTERED",
+   body={"values": [[...9 cells...]]})`.
+   **Dates are real spreadsheet dates, not text.** Read with `UNFORMATTED_VALUE` and a date
+   cell comes back as an Excel serial (int, e.g. 46366). Write the date as `YYYY-MM-DD` with
+   `USER_ENTERED` so it lands as the same kind of serial; `RAW` stores a string that sorts
+   and filters wrong against every existing row.
+3. Re-read `A<n>:K<n>` with `FORMATTED_VALUE` and assert: date renders `YYYY-MM-DD`, no blank
+   in A–I, J/K still empty. The crash pipeline never writes J/K — a non-empty value there
+   means the write landed on a police-note row.
 
 ## Two-Stage Pipeline
 
@@ -411,7 +432,10 @@ cached in `~/.hermes/state/va_locality_bounds.json`.
 
 Known limit: the audit catches wrong county and collapsed coordinates, not a pin 300 m
 down the right road. Verifying that still needs eyes — use `?nocluster=1&lat=&lon=&z=` and
-a headless screenshot.
+a headless screenshot. Cheap numeric proxy: compare the build's `by district:` line before and
+after a re-geocode. A re-resolve that moves the row to a different district is evidence the old
+pin was materially off, even though the county audit stayed green; a re-resolve with a large
+coordinate delta but no district change is worth re-reading the source address before trusting.
 
 ### Highway geocoding (verified anchors)
 
@@ -424,8 +448,12 @@ records where its coordinate came from, and the map renders the tier:
 | `interpolated` | mile marker interpolated between OSM `motorway_junction` nodes, then snapped to the centreline | dashed edge |
 | `midpoint` / `approximate` | source names no landmark; corridor midpoint | hollow |
 
-Rebuild the geometry (only when new roads/areas are needed; Overpass mirrors are flaky —
-`maps.mail.ru` answered when `kumi` and `overpass-api.de` timed out):
+Rebuild the geometry (only when new roads/areas are needed). All the mirrors can fail in one
+run, and the failure usually arrives as an HTML page rather than a network error — a mirror
+serving a broken database (`open64: 2 No such file`) or nginx answering 406. Don't conclude
+"Overpass is down": probe each endpoint with a one-node `out count` query and use whichever
+answers. `osm_lookup.py` carries `overpass.osm.ch` in `ENDPOINTS` for exactly this reason, and
+it answered first try while `kumi` and `overpass-api.de` were erroring:
 
 ```bash
 python3 osm_download.py      # cache way geometry -> ~/.hermes/state/osm_geometry.json
@@ -632,6 +660,18 @@ per-source forensics) belongs in the run log or the sheet, not here.
   Rule: for a `match`, confirm the block/street is the road named in column C, and
   for Richmond rows confirm the offense class is crash-linked (HIT AND RUN, DUI,
   DESTRUCTION PROPERTY) before writing.
+- **`vsp_jurisdiction` is a text test, not a jurisdiction fact.** The verdict fires whenever
+  the Location string mentions an interstate, so a local-police case that merely *mentions*
+  I-295 ("Creighton Road in the area of the I-295 interchange") gets skipped even though
+  Henrico PD wrote the report. Check pursuit/collision codes at the named surface street
+  before accepting the skip: 2026-12-11 row 56 (Henrico PD chase that ran off Creighton Rd)
+  had ICR 261110221-1 (2702 Disregard Signal-Pursuit, Creighton Rd & Cedar Fork Rd, 22:12)
+  sitting in the export the whole time. A record at the named cross street within minutes of
+  the news time is the match; the pursuit record, not a 3340, is often all the portal holds.
+- **Cheap control pass: dump every traffic-code record for the window** (3411/3340/3460/894/
+  2110/2111/2120/27xx/2627/2642/2651) from `fetch_henrico()` and eyeball it against the
+  sheet's Henrico rows. ~259 rows per 40 days — small enough to read, and it catches both
+  the false-VSP class above and scorer misses without any per-row chasing.
 - **Tokenize defensively in stage-2 helpers.** Write a `load_token()` that tries
   `~/google_token.json` then `~/.hermes/google_token.json`. The bare `~/` path in the
   cron prompt does not exist; a read helper with a candidate loop will succeed while
