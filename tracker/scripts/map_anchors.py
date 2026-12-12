@@ -28,6 +28,7 @@ ANCHORS_PATH = os.path.expanduser("~/.hermes/state/rva_map_row_anchors.json")
 #             "interpolated" (mile-marker interpolation between OSM junctions)
 #             "midpoint" (vague source: corridor midpoint inside the locality)
 ROW_ANCHORS = {
+    81: (37.35281, -77.63385, "surveyed", "OSM interpolation 13000 Beach Rd between exact nodes 12930 (37.35202,-77.63087) and 13024 (37.35308,-77.63487)"),
     80: (37.42207, -77.63867, "surveyed", "OSM shared intersection node S Old Hundred Rd x Millridge Pkwy (gap 0.0 m)"),
     79: (37.53430, -77.43317, "surveyed", "OSM shared intersection node Virginia St x E Canal St (gap 0.0 m)"),
     78: (37.33425, -77.38464, "surveyed", "exact OSM address node 14000 Woods Edge Rd"),
@@ -103,6 +104,7 @@ ROW_ANCHORS = {
 
 # Fallback matching when row numbers shift: (row, location substring)
 ROW_LOCATION_HINTS = {
+    81: "13000 block of Beach Road",
     80: "South Old Hundred Road & Millridge",
     79: "Virginia Street & East Canal",
     78: "14000 block of Woods Edge Road",
