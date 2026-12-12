@@ -100,10 +100,12 @@ ROW_ANCHORS = {
     70: (37.35313, -77.35573, "surveyed", "Rivers Bend Blvd x Hogans Alley shared OSM node (gap 0.0 m); article gives the 12700 block near Hogans Alley"),
     71: (37.68813, -77.45177, "surveyed", "snapped to the I-95 northbound (east) carriageway at the Sliding Hill Rd crossing; 26 m east of the row 68 southbound point"),
     72: (37.63003, -77.53562, "approximate", "W Broad St x N Parham Rd (source names only 'West Broad Street')"),
+    82: (37.75889, -77.48119, "surveyed", "England St (VA-54) x Railroad Ave shared OSM node, gap 0.0 m; CSX grade crossing in downtown Ashland"),
 }
 
 # Fallback matching when row numbers shift: (row, location substring)
 ROW_LOCATION_HINTS = {
+    82: "England Street (Route 54) & Railroad Avenue",
     81: "13000 block of Beach Road",
     80: "South Old Hundred Road & Millridge",
     79: "Virginia Street & East Canal",

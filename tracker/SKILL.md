@@ -17,6 +17,13 @@ for a local Strong Towns advocacy group.
 Target localities: City of Richmond, Henrico County, Chesterfield County, Hanover County.
 Reject crashes in other localities (Goochland, New Kent, Middlesex, Tennessee/Gray wire copy, etc.).
 
+Scope includes highway-rail grade-crossing strikes: any collision in a target locality where a
+road user (motor vehicle, pedestrian, cyclist) is struck by a train at a public crossing. A person
+struck by a train away from a crossing (trespasser in a rail yard, on open track) is NOT a traffic
+crash and should be skipped. Grade-crossing rows get the crossing name in Location and the
+railroad plus the road(s) in *What happened* (e.g. "CSX train struck a car stopped on the tracks at
+England St & Railroad Ave").
+
 Output: one row per incident (deduplicated across outlets), appended to a Google Sheet.
 
 ## Sheet
@@ -125,7 +132,9 @@ All fetching uses a Chrome browser UA — plain urllib works.
   "injured", "motorcycl", "bicycl", "collidne" never matched (word boundary swallowed by
   the alternation!). Fixed by re-anchoring `\b` INSIDE the group after suffix wildcards.
 - NON_TRAFFIC_RE similarly hardened: crashed wedding/stock/market/website + plane/
-  aircraft/helicopter + struck-by (falling|tree|branch|train|limb|object) now reject hit.
+  aircraft/helicopter + struck-by (falling|tree|branch|limb|object) now reject hit.
+  `train` was removed from that list on 2026-12-11 — grade-crossing strikes are in scope
+  (Sze's call), and CRASH_RE now also matches "hit by ... train".
 - Google News RSS `site:domain` search is a useful cross-check for spot-verification,
   not for collection (rate limits, dedup complexity). A plain
   `https://news.google.com/rss/search?q=Richmond+crash` (NO `when:` operator, feed
@@ -588,11 +597,14 @@ per-source forensics) belongs in the run log or the sheet, not here.
 - 2026-12-11 21:00 ET run (processed 12/10–12/11 articles, Friday): 11 candidates → **1 new row**, 10 skipped. Sheet now **80 incidents** (81 grid rows, pre-window 2026-05-23 at R72; new R81).
   - **R81**: 12/10 (Thursday) just before 3 p.m., 13000 block of Beach Road, Chesterfield (Matoaca) — USPS postal vehicle drove off the road and hit a tree; driver extricated and taken to hospital with serious injuries. Sole source WTVR (citing Virginia Statewide Incidents); no other outlet covered it.
   - Geocode: auto pass put the pin at 37.3507,-77.6348, ~230 m south of the block (audit-clean but off-road). Fixed with `osm_lookup.py addr` — exact nodes 12930 (37.35202,-77.63087) and 13024 (37.35308,-77.63487) bracket the 13000 block → anchor 37.35281,-77.63385. Block digits verified against the OSM address range, not just the headline.
-  - **Judgment call, skipped**: 12/10 ~6:09 p.m. Ashland grade crossing (England St & Railroad Ave, Hanover) — car broke down on the tracks, CSX train struck it ~2 min later, no injuries (WTVR, WRIC, WWBT + Gray wire copies). Treated as a rail incident, not a traffic crash (the collector's NON_TRAFFIC_RE also excludes "struck by train"). Flag it if the group wants grade-crossing strikes tracked.
-  - Skips (10): the train collision ×3 (above); NBC12/WRIC Gray wire non-traffic (Las Vegas trailer fire, FL cold case, UK 117-year-old, SC child-abuse sentencing, NYC subway chef); WRIC/AP Punch the monkey; RTD Milwaukee Islamic-center shooting, RTD holiday-rest wellness piece.
+  - **Scope change — grade crossings now tracked** (Sze's call, evening of 12/11): highway-rail grade-crossing strikes are in scope (road vehicle, pedestrian or cyclist struck by a train AT a crossing); a trespasser struck on open track is still skipped. `rva_crash_tracker.py`: `train` removed from NON_TRAFFIC_RE's struck-by list, and CRASH_RE now matches `hit by ... train`. Cron prompt step 2 updated to match.
+  - **R82 (backfill)**: 12/10 just after 6 p.m., England St (VA-54) & Railroad Ave, Ashland, Hanover — white car turned onto the CSX crossing south of Randolph-Macon, got stuck; bystanders couldn't push it clear; driver and passenger got out as the gates came down; northbound CSX freight train struck the car. No injuries; cause under investigation. Sources: NBC12 (WWBT), WTVR, WRIC, Hoodline. Anchor 37.75889,-77.48119 (shared OSM node, gap 0.0 m).
+  - Skips (10): the train collision ×3 (later logged as R82); NBC12/WRIC Gray wire non-traffic (Las Vegas trailer fire, FL cold case, UK 117-year-old, SC child-abuse sentencing, NYC subway chef); WRIC/AP Punch the monkey; RTD Milwaukee Islamic-center shooting, RTD holiday-rest wellness piece.
   - Stage 1 exit 0: wtvr 192, nbc12 100, wric 106, vpm 20, richmonder 15, henrico citizen 15, rtd 90; 528 URLs → 11 candidates. No collector failures.
   - Safety net: 10 Google News RSS queries (2× 429, retried) — nothing missed in-locality. Surfaced only the train story, NewsBreak "two-car crash at Nine Mile Rd & N 28th St" (no injuries/outlet coverage → no row) and the Prince George's Co. MD Whitfield Chapel Rd fatal (out).
   - `publish_map.sh`: built `incidents=80 (window=79, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **fe81a03**, LIVE 80 matches. VRU 29, VDOT 27.
+  - After the R82 backfill: rebuilt `incidents=81 (window=80, pre_window=1)`, audit **clean**, published **199afd5**, LIVE 81 matches.
+  - OSM note: overpass.kumi.systems is serving a broken DB (`open64: 2 No such file`) and overpass-api.de returns 406; added `overpass.osm.ch` as a fourth mirror in `osm_lookup.py` (worked first try).
 
 ## Police-report lookup — stage 3 (added 2026-09-18)
 - Script: `scripts/police_report_lookup.py --days 40` — fetches BOTH portals, scores

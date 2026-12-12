@@ -33,8 +33,8 @@ CAND_FILE = paths.CANDIDATES
 CRASH_RE = re.compile(
     r"\b(crash\w*|collid\w*|collision|pedestrian\w*|fatal\w*|killed|kill\w*|injur\w*"
     r"|motorcycl\w*|bicycl\w*|cyclist|struck|overturn\w*"
-    r"|hit[- ]and[- ]run|struck[- ]and[- ](?:kill|injur)\w*|hit by (?:a |an |one )?(?:car|truck|SUV|van|vehicle|driver|motorist)\w*"
-    r"|traffic(?: fatality)?|roadway|wreck\w*|died|death|struck by (?:a |an |one )?(?:car|truck|SUV|van|vehicle|driver|motorist))\b", re.I)
+    r"|hit[- ]and[- ]run|struck[- ]and[- ](?:kill|injur)\w*|hit by (?:a |an |one )?(?:car|truck|SUV|van|vehicle|driver|motorist|train)\w*"
+    r"|traffic(?: fatality)?|roadway|wreck\w*|died|death|struck by (?:a |an |one )?(?:car|truck|SUV|van|vehicle|driver|motorist|train))\b", re.I)
 
 # reject these clearly-non-traffic senses of "crash"/"struck"
 NON_TRAFFIC_RE = re.compile(
@@ -43,7 +43,7 @@ NON_TRAFFIC_RE = re.compile(
     r"|crash(es|ed|ing)? (?:the |a |into )?(?:party|wedding|website|course|gates?"
     r"|stock|markets?|iphone|phone)"
     r"|\bplane\b|\baircraft\b|\bhelicopter\b"
-    r"|struck by (?:a |an |one |the )?(?:falling|fly(ing)?|broken|loose|toppl\w*|train"
+    r"|struck by (?:a |an |one |the )?(?:falling|fly(ing)?|broken|loose|toppl\w*"
     r"|branch|tree|limb|object\w*|goalpost)\w*"
     r"|hit by (?:a |an |one |the )?(?:falling|fly(ing)?|broken|wayward|toppl\w*|branch|tree|limb)", re.I)
 
