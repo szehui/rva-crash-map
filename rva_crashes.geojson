@@ -2607,6 +2607,39 @@
     "vru": false,
     "road_owner": null
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -77.634805888491,
+     37.35066026418
+    ]
+   },
+   "properties": {
+    "row": 81,
+    "date": "2026-12-10",
+    "time": "~2:50 p.m. (just before 3 p.m.)",
+    "location": "13000 block of Beach Road, Chesterfield County",
+    "locality": "Chesterfield County",
+    "what": "Single-vehicle crash: a postal worker's postal vehicle drove off the roadway and struck a tree shortly before 3 p.m. Thursday in the 13000 block of Beach Road, according to Virginia Statewide Incidents. The driver had to be extricated from the vehicle and was taken to a local hospital with serious injuries.",
+    "injuries": "1 (postal worker/driver, serious injuries, extricated and hospitalized)",
+    "fatalities": "0 (none reported)",
+    "fatal_n": 0,
+    "inj_n": 1,
+    "severity": "injury",
+    "sources": "WTVR CBS 6",
+    "links": "https://www.wtvr.com/news/local-news/chesterfield-county/postal-worker-seriously-injured-after-vehicle-strikes-tree-in-chesterfield-county",
+    "approx": false,
+    "month": "2026-12",
+    "pre_window": false,
+    "geo_confidence": "approximate",
+    "geo_how": "13000 BEACH RD, CHESTERFIELD, VA, 23838",
+    "district": "Matoaca",
+    "vru": false,
+    "road_owner": null
+   }
   }
  ]
 }
