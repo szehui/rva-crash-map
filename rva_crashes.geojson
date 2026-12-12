@@ -2640,6 +2640,39 @@
     "vru": false,
     "road_owner": null
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -77.48119,
+     37.75889
+    ]
+   },
+   "properties": {
+    "row": 82,
+    "date": "2026-12-10",
+    "time": "Just after 6 p.m.",
+    "location": "England Street (Route 54) & Railroad Avenue, Ashland, Hanover County",
+    "locality": "Hanover County",
+    "what": "Grade-crossing crash: a white car turned onto the railroad tracks at the England Street (Route 54) and Railroad Avenue crossing just south of Randolph-Macon College and became stuck. Bystanders tried to push it clear but could not, and the driver and a passenger got out as the crossing gates came down. A northbound CSX freight train struck the car, Ashland Police said; CSX confirmed one of its trains was involved. No injuries were reported and the cause is under investigation.",
+    "injuries": "0 (none reported - driver and passenger got out before impact)",
+    "fatalities": "0 (none reported)",
+    "fatal_n": 0,
+    "inj_n": 0,
+    "severity": "property",
+    "sources": "NBC12 (WWBT); WTVR CBS 6; WRIC 8News; Hoodline",
+    "links": "https://www.12onyourside.com/2026/12/11/video-shows-car-stuck-railroad-tracks-hit-by-freight-train-ashland/; https://www.wtvr.com/news/local-news/hanover-county/watch-train-crash-dec-11-2026; https://www.wric.com/news/local-news/hanover-county/csx-hits-vehicle-ashland-caught-on-camera/; https://hoodline.com/2026/12/csx-train-slams-stalled-car-near-ashland-crossing-driver-escapes-unhurt/",
+    "approx": false,
+    "month": "2026-12",
+    "pre_window": false,
+    "geo_confidence": "surveyed",
+    "geo_how": "England St (VA-54) x Railroad Ave shared OSM node, gap 0.0 m; CSX grade crossing in downtown Ashland",
+    "district": "Ashland",
+    "vru": false,
+    "road_owner": null
+   }
   }
  ]
 }
