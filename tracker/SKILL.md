@@ -601,12 +601,6 @@ one line, collector counts, map result. Detail (victim names, every rejected URL
 per-source forensics) belongs in the run log or the sheet, not here.
 
 
-- 2026-12-08 21:00 ET run (processed 12/07–12/08 articles, Tuesday): 14 candidates → **0 new incidents**, 14 skipped (no enrichment worth writing). Sheet unchanged at **77 incidents** (78 grid rows, pre-window 2026-05-23 at R72).
-  - Skips (14): DMV traffic-ticket reciprocity policy ×4 (WTVR, NBC12, WRIC, Henrico Citizen); Gray wire/out-of-state non-traffic ×4 (LA corporal-punishment sentencing, Atlanta Popeyes drive-thru shooting, SC child-death charges, Missouri deputy lawsuit); out-of-locality crashes ×2 (Dinwiddie Cox Rd pedestrian, Albemarle Seminole Trail motorcyclist); national non-traffic ×3 (Utah death-row dismissal, Cindy Crawford, UN femicide report); Horry County SC hit-and-run ×1.
-  - Stage 1 exit 0: wtvr 137, nbc12 100, wric 133, vpm 20, richmonder 15, henrico citizen 15, rtd 92; 502 URLs → 14 candidates.
-  - Safety net: 6 Google News RSS queries (Henrico/Chesterfield 3d hit 429, re-run with plain queries) — no missed in-locality crash. Verified WTVR "three hospitalized, Winterpock Rd" (12/05) is already R75, not a gap.
-  - `publish_map.sh`: built `incidents=77 (window=76, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), no changes since last publish, LIVE 77 matches. VRU 29, VDOT 27.
-
 - 2026-12-09 21:00 ET run (processed 12/08–12/09 articles, Wednesday): 16 candidates → **0 new incidents**, 16 skipped, no enrichment. Sheet unchanged at **77 incidents** (78 grid rows, pre-window 2026-05-23 at R72).
   - Skips (16): Buckingham County EMS SUV rear-ended a car stopped in a Route 60 work zone, adult + infant killed ×4 (WTVR, NBC12, WRIC, Hoodline) — **out of locality**; Gray-wire non-traffic ×8 (GA Popeyes arrests, NYC subway chef, TN prison nurse, LA Basin Bridge, WI team-bus crash, WWE Reed autopsy, WV grandmother sentencing, St. Louis guard shooting); Nexstar/AP national ×4 (Celeste Rivas lawsuit, Columbus school shooting, NYC youth prosecution, Gabby Petito).
   - Stage 1 exit 0: wtvr 149, nbc12 100, wric 125, vpm 20, richmonder 15, henrico citizen 15, rtd 92; 506 URLs → 16 candidates.
@@ -633,6 +627,14 @@ per-source forensics) belongs in the run log or the sheet, not here.
   - `publish_map.sh`: built `incidents=80 (window=79, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **fe81a03**, LIVE 80 matches. VRU 29, VDOT 27.
   - After the R82 backfill: rebuilt `incidents=81 (window=80, pre_window=1)`, audit **clean**, published **199afd5**, LIVE 81 matches.
   - OSM note: overpass.kumi.systems is serving a broken DB (`open64: 2 No such file`) and overpass-api.de returns 406; added `overpass.osm.ch` as a fourth mirror in `osm_lookup.py` (worked first try).
+
+- 2026-12-12 21:00 ET run (processed 12/11–12/12 articles, Saturday): 4 candidates → **1 new row**, 3 candidate skips. Sheet now **81 incidents** (83 grid rows, pre-window 2026-05-23 at R72; new R83).
+  - **R83**: 12/11 (Friday) ~8:20 p.m., Cross Corner Road near Washington Highway (Route 1), Hanover (Beaverdam) — a Hanover sheriff's deputy responding to back up another deputy in a vehicle pursuit left the road and overturned on Cross Corner Rd near the 14100 block of Washington Hwy; no other vehicles; deputy taken to VCU Medical Center with non-life-threatening injuries and released. Sole source WTVR (via Virginia Statewide Incidents).
+  - Collector miss: WTVR published it 18:21 ET (3 h before the collector ran) and it was in `news-sitemap-content.xml` at 21:30, yet the URL never entered `seen_urls` — the WTVR sitemap pass missed it again. Only the Google News `when:3d` safety net caught it; the safety net stays mandatory.
+  - Skips (3 candidates + net): NBC12 Gray wire Phoenix AZ 100-mph fatal (out), NBC12 Knoxville TN Pike/Slemmer obit (non-traffic), RTD SEC football column, RTD NYC subway killing (non-traffic); NewsBreak scanner-only items with no outlet coverage/injury detail (Warbro Rd rollover "found empty", W Broad St two-vehicle); Firehouse New Kent pumper on I-64 (out).
+  - Stage 1 exit 0: wtvr 196, nbc12 100, **wric 0 (transient)**, vpm 20, richmonder 15, henrico citizen 15, rtd 26; 362 URLs → 4 candidates. WRIC recovered by hand (WP API pages 1–3, 140 recent posts): only the already-logged Ashland crossing and 10/22 E Canal hit-and-run, no new local crash.
+  - Anchor 37.80060,-77.47237 = Cross Corner Rd x Washington Hwy shared OSM node (gap 0.0 m); county confirmed Hanover (Census reverse geocode, FIPS 51085).
+  - `publish_map.sh`: built `incidents=82 (window=81, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **58d2966**, LIVE 82 matches. VRU 29, VDOT 27.
 
 ## Police-report lookup — stage 3 (added 2026-09-18)
 - Script: `scripts/police_report_lookup.py --days 40` — fetches BOTH portals, scores

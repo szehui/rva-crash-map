@@ -18,6 +18,13 @@ Archived from SKILL.md on 2026-12-08 (auto-cap: last 4 entries kept inline). New
 Archived from SKILL.md on 2026-12-09 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-10 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-11 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+Archived from SKILL.md on 2026-12-12 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+
+- 2026-12-08 21:00 ET run (processed 12/07–12/08 articles, Tuesday): 14 candidates → **0 new incidents**, 14 skipped (no enrichment worth writing). Sheet unchanged at **77 incidents** (78 grid rows, pre-window 2026-05-23 at R72).
+  - Skips (14): DMV traffic-ticket reciprocity policy ×4 (WTVR, NBC12, WRIC, Henrico Citizen); Gray wire/out-of-state non-traffic ×4 (LA corporal-punishment sentencing, Atlanta Popeyes drive-thru shooting, SC child-death charges, Missouri deputy lawsuit); out-of-locality crashes ×2 (Dinwiddie Cox Rd pedestrian, Albemarle Seminole Trail motorcyclist); national non-traffic ×3 (Utah death-row dismissal, Cindy Crawford, UN femicide report); Horry County SC hit-and-run ×1.
+  - Stage 1 exit 0: wtvr 137, nbc12 100, wric 133, vpm 20, richmonder 15, henrico citizen 15, rtd 92; 502 URLs → 14 candidates.
+  - Safety net: 6 Google News RSS queries (Henrico/Chesterfield 3d hit 429, re-run with plain queries) — no missed in-locality crash. Verified WTVR "three hospitalized, Winterpock Rd" (12/05) is already R75, not a gap.
+  - `publish_map.sh`: built `incidents=77 (window=76, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), no changes since last publish, LIVE 77 matches. VRU 29, VDOT 27.
 
 - 2026-12-07 21:00 ET run (processed 12/06–12/07 articles, Monday): 24 candidates → **0 new incidents**, 24 skipped/enrichment, **1 enrichment**. Sheet unchanged at **77 incidents** (78 grid rows, pre-window 2026-05-23 at R72).
   - **Enrichment R77** (6700 blk Midlothian Tpke, 12/05 pedestrian): RPD released photos of the suspected car — white, possibly older four-door sedan, dark windows, possible sunroof, buckled hood/front-end damage; added to What happened with Investigator D. Olson (804) 646-1664, +4 links (NBC12 ×2, WRIC, RTD photo release), sources stay 4 outlets.
