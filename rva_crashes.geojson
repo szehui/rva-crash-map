@@ -2673,6 +2673,39 @@
     "vru": false,
     "road_owner": null
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -77.47237,
+     37.8006
+    ]
+   },
+   "properties": {
+    "row": 83,
+    "date": "2026-12-11",
+    "time": "~8:20 p.m.",
+    "location": "Cross Corner Road near Washington Highway (Route 1), Hanover County",
+    "locality": "Hanover County",
+    "what": "A Hanover County sheriff's deputy responding to assist another deputy involved in a vehicle pursuit left the road and overturned on Cross Corner Road around 8:20 p.m., near the 14100 block of Washington Highway, the sheriff's office told WTVR's partner Virginia Statewide Incidents. No other vehicles were involved.",
+    "injuries": "Deputy taken to VCU Medical Center with injuries described as non-life-threatening; has since been released from the hospital",
+    "fatalities": "0",
+    "fatal_n": 0,
+    "inj_n": 1,
+    "severity": "injury",
+    "sources": "WTVR CBS 6",
+    "links": "https://www.wtvr.com/news/local-news/hanover-county/hanover-deputy-dec-12-2026",
+    "approx": false,
+    "month": "2026-12",
+    "pre_window": false,
+    "geo_confidence": "surveyed",
+    "geo_how": "Cross Corner Rd x Washington Hwy (US-1) shared OSM node, gap 0.0 m; crash occurred on Cross Corner Rd while the deputy responded to the 14100 block of Washington Hwy",
+    "district": "Beaverdam",
+    "vru": false,
+    "road_owner": null
+   }
   }
  ]
 }
