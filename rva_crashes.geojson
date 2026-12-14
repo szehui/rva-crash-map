@@ -2706,6 +2706,105 @@
     "vru": false,
     "road_owner": null
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -77.28653,
+     37.55098
+    ]
+   },
+   "properties": {
+    "row": 84,
+    "date": "2026-12-11",
+    "time": "~11:01 p.m.",
+    "location": "I-295 northbound at mile marker 31.4, just north of the N. Airport Drive (VA-156) interchange, Henrico",
+    "locality": "Henrico County",
+    "what": "Pedestrian fatality: a 2015 Honda Crosstour traveling north on I-295 rear-ended a 2026 Tesla Model 3; the Honda pulled onto the left shoulder while the Tesla came to a stop disabled in a travel lane. The Honda's driver got out and was walking from the left shoulder toward the right shoulder when a 2015 GMC Savana struck her; the GMC stayed at the scene. The Tesla driver was not injured. VSP says the crash remains under investigation.",
+    "injuries": "0 (Tesla driver uninjured; the pedestrian died at the scene)",
+    "fatalities": "1 (Eve Nailah Simmons, 21, of White Plains, Md. \u2014 driver of the Honda)",
+    "fatal_n": 1,
+    "inj_n": 0,
+    "severity": "fatal",
+    "sources": "WTVR CBS 6; NBC12 (WWBT); WRIC 8News; Richmond Times-Dispatch",
+    "links": "https://www.wtvr.com/news/local-news/henrico-county/vsp-crash-dec-13-2026; https://www.12onyourside.com/2026/12/13/pedestrian-killed-interstate-after-crash/; https://www.wric.com/news/local-news/henrico-county/21-year-old-woman-dead-pedestrian-crash-i-295/; https://richmond.com/news/local/crime-courts/article_261c1666-87a9-4364-9e2a-99afa34ef7b4.html",
+    "approx": true,
+    "month": "2026-12",
+    "pre_window": false,
+    "geo_confidence": "interpolated",
+    "geo_how": "MM 31.4 = 0.4 mi north of the I-295 x VA-156 (N. Airport Dr) interchange, walked along OSM I-295 mainline geometry",
+    "district": "Varina",
+    "vru": true,
+    "road_owner": "VDOT"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -77.35674,
+     37.34855
+    ]
+   },
+   "properties": {
+    "row": 85,
+    "date": "2026-12-13",
+    "time": "~1:38 a.m.",
+    "location": "Route 10 (E. Hundred Road) eastbound near Rivers Bend Boulevard, Chester",
+    "locality": "Chesterfield County",
+    "what": "Police pursuit crash: a state trooper stopped an SUV on Route 150 (Chippenham Parkway) at the I-95 interchange on suspicion of DUI; before the trooper reached the vehicle the SUV fled, exited onto eastbound Route 10 and struck a Kia Seltos that was attempting a U-turn in the median, overturning the Kia. The SUV kept going east until it became disabled at Route 10 and Rivers Bend Boulevard. Charges against the SUV driver are pending.",
+    "injuries": "2 (Kia passenger hospitalized with injuries; Kia driver and SUV driver taken to hospital with no apparent injuries; a female SUV passenger had minor injuries and was not transported)",
+    "fatalities": "0 (none reported)",
+    "fatal_n": 0,
+    "inj_n": 2,
+    "severity": "injury",
+    "sources": "WTVR CBS 6; NBC12 (WWBT); WRIC 8News; Richmond Times-Dispatch",
+    "links": "https://www.wtvr.com/news/local-news/chesterfield-county/police-chase-crash-dec-13-2026; https://www.12onyourside.com/2026/12/13/vsp-chase-ends-crash-two-people-sent-hospital/; https://www.wric.com/news/local-news/chesterfield-county/two-injured-police-pursuit-crash/; https://richmond.com/news/local/crime-courts/article_be60c312-2e16-4461-88c1-da2104e0330a.html",
+    "approx": true,
+    "month": "2026-12",
+    "pre_window": false,
+    "geo_confidence": "approximate",
+    "geo_how": "OSM shared node VA-10 East Hundred Rd x Rivers Bend Blvd (gap 0.0 m); source places the fleeing SUV's breakdown at this intersection, with the collision on eastbound Route 10",
+    "district": "Bermuda",
+    "vru": false,
+    "road_owner": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -77.44065,
+     37.36628
+    ]
+   },
+   "properties": {
+    "row": 86,
+    "date": "2026-12-13",
+    "time": "~1:23 p.m.",
+    "location": "Intersection of Old Centralia Road and Wood Dale Road, Chesterfield County",
+    "locality": "Chesterfield County",
+    "what": "Two-vehicle crash: two cars collided at Old Centralia and Wood Dale roads and one of them spun onto the sidewalk, striking a group of pedestrians that included juveniles. Chesterfield Police said the injuries were not serious; one driver was charged with failure to yield and the other faces charges unrelated to the crash.",
+    "injuries": "Multiple pedestrians (adults and juveniles) hospitalized with non-life-threatening injuries",
+    "fatalities": "0 (none reported)",
+    "fatal_n": 0,
+    "inj_n": 1,
+    "severity": "injury",
+    "sources": "WTVR CBS 6; NBC12 (WWBT); WRIC 8News",
+    "links": "https://www.wtvr.com/news/local-news/chesterfield-county/old-centralia-wood-dale-crash-dec-13-2026; https://www.12onyourside.com/2026/12/13/multiple-pedestrians-taken-hospital-after-chesterfield-car-crash/; https://www.wric.com/news/local-news/chesterfield-county/group-pedestrians-sidewalk-hit-vehicle/",
+    "approx": false,
+    "month": "2026-12",
+    "pre_window": false,
+    "geo_confidence": "surveyed",
+    "geo_how": "OSM shared intersection node Old Centralia Rd x Wood Dale Rd (gap 0.0 m)",
+    "district": "Bermuda",
+    "vru": true,
+    "road_owner": null
+   }
   }
  ]
 }
