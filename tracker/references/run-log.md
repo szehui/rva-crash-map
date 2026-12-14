@@ -19,6 +19,13 @@ Archived from SKILL.md on 2026-12-09 (auto-cap: last 4 entries kept inline). New
 Archived from SKILL.md on 2026-12-10 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-11 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-12 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+Archived from SKILL.md on 2026-12-13 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+
+- 2026-12-09 21:00 ET run (processed 12/08–12/09 articles, Wednesday): 16 candidates → **0 new incidents**, 16 skipped, no enrichment. Sheet unchanged at **77 incidents** (78 grid rows, pre-window 2026-05-23 at R72).
+  - Skips (16): Buckingham County EMS SUV rear-ended a car stopped in a Route 60 work zone, adult + infant killed ×4 (WTVR, NBC12, WRIC, Hoodline) — **out of locality**; Gray-wire non-traffic ×8 (GA Popeyes arrests, NYC subway chef, TN prison nurse, LA Basin Bridge, WI team-bus crash, WWE Reed autopsy, WV grandmother sentencing, St. Louis guard shooting); Nexstar/AP national ×4 (Celeste Rivas lawsuit, Columbus school shooting, NYC youth prosecution, Gabby Petito).
+  - Stage 1 exit 0: wtvr 149, nbc12 100, wric 125, vpm 20, richmonder 15, henrico citizen 15, rtd 92; 506 URLs → 16 candidates.
+  - Safety net: 6 Google News RSS queries, no 429s — no missed in-locality crash. Verified the "Chesterfield County deputy rollover" wire item (WSOC/WLTX, 12/06) is **Chesterfield County, SC** (Hwy 109 near Mount Croghan → taken to Florence), not VA.
+  - `publish_map.sh`: built `incidents=77 (window=76, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), no changes since last publish, LIVE 77 matches. VRU 29, VDOT 27.
 
 - 2026-12-08 21:00 ET run (processed 12/07–12/08 articles, Tuesday): 14 candidates → **0 new incidents**, 14 skipped (no enrichment worth writing). Sheet unchanged at **77 incidents** (78 grid rows, pre-window 2026-05-23 at R72).
   - Skips (14): DMV traffic-ticket reciprocity policy ×4 (WTVR, NBC12, WRIC, Henrico Citizen); Gray wire/out-of-state non-traffic ×4 (LA corporal-punishment sentencing, Atlanta Popeyes drive-thru shooting, SC child-death charges, Missouri deputy lawsuit); out-of-locality crashes ×2 (Dinwiddie Cox Rd pedestrian, Albemarle Seminole Trail motorcyclist); national non-traffic ×3 (Utah death-row dismissal, Cindy Crawford, UN femicide report); Horry County SC hit-and-run ×1.

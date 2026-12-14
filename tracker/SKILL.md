@@ -601,12 +601,6 @@ one line, collector counts, map result. Detail (victim names, every rejected URL
 per-source forensics) belongs in the run log or the sheet, not here.
 
 
-- 2026-12-09 21:00 ET run (processed 12/08–12/09 articles, Wednesday): 16 candidates → **0 new incidents**, 16 skipped, no enrichment. Sheet unchanged at **77 incidents** (78 grid rows, pre-window 2026-05-23 at R72).
-  - Skips (16): Buckingham County EMS SUV rear-ended a car stopped in a Route 60 work zone, adult + infant killed ×4 (WTVR, NBC12, WRIC, Hoodline) — **out of locality**; Gray-wire non-traffic ×8 (GA Popeyes arrests, NYC subway chef, TN prison nurse, LA Basin Bridge, WI team-bus crash, WWE Reed autopsy, WV grandmother sentencing, St. Louis guard shooting); Nexstar/AP national ×4 (Celeste Rivas lawsuit, Columbus school shooting, NYC youth prosecution, Gabby Petito).
-  - Stage 1 exit 0: wtvr 149, nbc12 100, wric 125, vpm 20, richmonder 15, henrico citizen 15, rtd 92; 506 URLs → 16 candidates.
-  - Safety net: 6 Google News RSS queries, no 429s — no missed in-locality crash. Verified the "Chesterfield County deputy rollover" wire item (WSOC/WLTX, 12/06) is **Chesterfield County, SC** (Hwy 109 near Mount Croghan → taken to Florence), not VA.
-  - `publish_map.sh`: built `incidents=77 (window=76, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), no changes since last publish, LIVE 77 matches. VRU 29, VDOT 27.
-
 - 2026-12-10 21:00 ET run (processed 12/09–12/10 articles, Thursday): 12 candidates → **2 new rows**, 10 skipped. Sheet now **79 incidents** (80 grid rows, pre-window 2026-05-23 at R72; new R79–R80).
   - **R80**: 12/09 (Wednesday, time not reported), S Old Hundred Road & Millridge Parkway, Chesterfield (Clover Hill) — two-vehicle crash involving a school bus; bus driver evaluated, a parent says their 17-year-old was taken to the ER; police had not released injury details. Sole source WTVR. Auto-geocode put it at 37.43,-77.55 (~8.6 km east on a same-name road); fixed with `osm_lookup.py xing` exact shared node 37.42207,-77.63867 → district moved Dale→Clover Hill, confirming the fix.
   - **R79 (backfill)**: 10/22 hit-and-run, Virginia St & E Canal St, City of Richmond — 63-year-old man seriously hurt (stable); green pickup fled, witness gave plate, Perry Wine arrested 10/27 and charged with felony hit-and-run. Reported 12/10 via RPD Facebook post (WRIC only). Crash predates the discovery by 7 weeks — no 10/22 row existed.
@@ -635,6 +629,16 @@ per-source forensics) belongs in the run log or the sheet, not here.
   - Stage 1 exit 0: wtvr 196, nbc12 100, **wric 0 (transient)**, vpm 20, richmonder 15, henrico citizen 15, rtd 26; 362 URLs → 4 candidates. WRIC recovered by hand (WP API pages 1–3, 140 recent posts): only the already-logged Ashland crossing and 10/22 E Canal hit-and-run, no new local crash.
   - Anchor 37.80060,-77.47237 = Cross Corner Rd x Washington Hwy shared OSM node (gap 0.0 m); county confirmed Hanover (Census reverse geocode, FIPS 51085).
   - `publish_map.sh`: built `incidents=82 (window=81, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **58d2966**, LIVE 82 matches. VRU 29, VDOT 27.
+
+- 2026-12-13 21:00 ET run (processed 12/12–12/13 articles, Sunday): 22 candidates → **3 new rows**, 11 articles skipped (not traffic / out of locality). Sheet now **85 incidents** (86 grid rows, pre-window 2026-05-23 at R72; new R84–R86).
+  - **R84**: 12/11 (Friday) ~11:01 p.m., I-295 northbound at MM 31.4 just north of the N. Airport Dr (VA-156) interchange, Henrico (Varina) — a Honda Crosstour rear-ended a Tesla Model 3; the Honda stopped on the left shoulder and its driver was walking toward the right shoulder when a GMC Savana struck and killed her (Eve Nailah Simmons, 21, of White Plains, Md.). Sources: WTVR, NBC12, WRIC, RTD.
+  - **R85**: 12/13 (Sunday) ~1:38 a.m., Route 10 eastbound near Rivers Bend Blvd, Chester (Bermuda) — VSP chase: an SUV fled a DUI stop on Route 150 at I-95, struck a Kia Seltos making a median U-turn on Route 10 and overturned it, then broke down at Rt 10 & Rivers Bend Blvd; Kia passenger hospitalized, charges pending. Sources: WTVR, NBC12, WRIC, RTD.
+  - **R86**: 12/13 ~1:23 p.m., Old Centralia Rd & Wood Dale Rd, Chesterfield (Bermuda) — two vehicles collided and one spun onto the sidewalk into a group of pedestrians incl. juveniles; no life-threatening injuries, both drivers charged. Sources: WTVR, NBC12, WRIC.
+  - Anchors: R84 MM 31.4 interpolated 0.4 mi north of the I-295 x VA-156 node (37.55098,-77.28653, tier interpolated); R85 Rt 10 x Rivers Bend Blvd shared node (37.34855,-77.35674, tier approximate — the source names that intersection only as the SUV's breakdown point); R86 Old Centralia x Wood Dale shared node (37.36628,-77.44065).
+  - Skips (11): Prince George fiery Rt 460 tree crash ×2 and Brunswick airlift ×1 — out of locality; Glendale CA Metrolink crossing murder-suicide (Gray wire) — out of locality; WRIC AP/national non-traffic ×5 (Milwaukee mosque ×2, NYC subway ×2, UnitedHealthcare CEO sentencing); RTD ×2 (UVa basketball, Nothing AZ general store).
+  - Stage 1 exit 0: wtvr 206, nbc12 100, wric 54, vpm 20, richmonder 15, henrico citizen 15, rtd 34; 434 URLs → 22 candidates (33 RTD titles resolved). No collector failures.
+  - Safety net: 8 Google News RSS queries, no 429s — nothing missed in-locality; only scanner-only NewsBreak items (W Broad St two-vehicle) with no outlet coverage or injury detail.
+  - `publish_map.sh`: built `incidents=85 (window=84, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **7ac9ccc**, LIVE 85 matches. VRU 31, VDOT 28.
 
 ## Police-report lookup — stage 3 (added 2026-09-18)
 - Script: `scripts/police_report_lookup.py --days 40` — fetches BOTH portals, scores

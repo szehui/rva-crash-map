@@ -28,6 +28,9 @@ ANCHORS_PATH = os.path.expanduser("~/.hermes/state/rva_map_row_anchors.json")
 #             "interpolated" (mile-marker interpolation between OSM junctions)
 #             "midpoint" (vague source: corridor midpoint inside the locality)
 ROW_ANCHORS = {
+    86: (37.36628, -77.44065, "surveyed", "OSM shared intersection node Old Centralia Rd x Wood Dale Rd (gap 0.0 m)"),
+    85: (37.34855, -77.35674, "approximate", "OSM shared node VA-10 East Hundred Rd x Rivers Bend Blvd (gap 0.0 m); source places the fleeing SUV's breakdown at this intersection, with the collision on eastbound Route 10"),
+    84: (37.55098, -77.28653, "interpolated", "MM 31.4 = 0.4 mi north of the I-295 x VA-156 (N. Airport Dr) interchange, walked along OSM I-295 mainline geometry"),
     81: (37.35281, -77.63385, "surveyed", "OSM interpolation 13000 Beach Rd between exact nodes 12930 (37.35202,-77.63087) and 13024 (37.35308,-77.63487)"),
     80: (37.42207, -77.63867, "surveyed", "OSM shared intersection node S Old Hundred Rd x Millridge Pkwy (gap 0.0 m)"),
     79: (37.53430, -77.43317, "surveyed", "OSM shared intersection node Virginia St x E Canal St (gap 0.0 m)"),
@@ -106,6 +109,9 @@ ROW_ANCHORS = {
 
 # Fallback matching when row numbers shift: (row, location substring)
 ROW_LOCATION_HINTS = {
+    86: "Old Centralia Road and Wood Dale",
+    85: "Rivers Bend Boulevard, Chester",
+    84: "mile marker 31.4",
     83: "Cross Corner Road near Washington Highway",
     82: "England Street (Route 54) & Railroad Avenue",
     81: "13000 block of Beach Road",
