@@ -478,6 +478,13 @@ Add the row to `ROW_ANCHORS` **and** a distinctive substring to `ROW_LOCATION_HI
 without breaking the anchors.
 
 Gotchas:
+- **The cached `osm_geometry.json` is bbox-clipped, so `mm_reference.py` and
+  `osm_lookup.py xing` fail *silently* on I-295 north of ~37.53** (an MM 31.4 lookup
+  returned zero ways and the nearest cached vertex sat 197 m off-road). Interpolate from a
+  live `way["ref"="I 295"]["highway"](s,w,n,e)` fetch: walk the oneway carriageway chain
+  from the named interchange node and place the point at the stated distance along it.
+  I-295 exits there: 22 US-301, 25, 28 US-60 Sandston, **31A VA-156 / N Airport Dr**, 34,
+  37 I-64.
 - **OSM exit nodes are not always one per exit.** I-64 exits 177 and 178 sit 300 m apart
   (A/B ramps), so interpolation between 175 and 177 lands ~0.6 mi east of the real point.
   When the article also names a cross street, prefer the crossing (row 55).
