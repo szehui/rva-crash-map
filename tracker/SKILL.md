@@ -608,14 +608,6 @@ one line, collector counts, map result. Detail (victim names, every rejected URL
 per-source forensics) belongs in the run log or the sheet, not here.
 
 
-- 2026-12-12 21:00 ET run (processed 12/11–12/12 articles, Saturday): 4 candidates → **1 new row**, 3 candidate skips. Sheet now **81 incidents** (83 grid rows, pre-window 2026-05-23 at R72; new R83).
-  - **R83**: 12/11 (Friday) ~8:20 p.m., Cross Corner Road near Washington Highway (Route 1), Hanover (Beaverdam) — a Hanover sheriff's deputy responding to back up another deputy in a vehicle pursuit left the road and overturned on Cross Corner Rd near the 14100 block of Washington Hwy; no other vehicles; deputy taken to VCU Medical Center with non-life-threatening injuries and released. Sole source WTVR (via Virginia Statewide Incidents).
-  - Collector miss: WTVR published it 18:21 ET (3 h before the collector ran) and it was in `news-sitemap-content.xml` at 21:30, yet the URL never entered `seen_urls` — the WTVR sitemap pass missed it again. Only the Google News `when:3d` safety net caught it; the safety net stays mandatory.
-  - Skips (3 candidates + net): NBC12 Gray wire Phoenix AZ 100-mph fatal (out), NBC12 Knoxville TN Pike/Slemmer obit (non-traffic), RTD SEC football column, RTD NYC subway killing (non-traffic); NewsBreak scanner-only items with no outlet coverage/injury detail (Warbro Rd rollover "found empty", W Broad St two-vehicle); Firehouse New Kent pumper on I-64 (out).
-  - Stage 1 exit 0: wtvr 196, nbc12 100, **wric 0 (transient)**, vpm 20, richmonder 15, henrico citizen 15, rtd 26; 362 URLs → 4 candidates. WRIC recovered by hand (WP API pages 1–3, 140 recent posts): only the already-logged Ashland crossing and 10/22 E Canal hit-and-run, no new local crash.
-  - Anchor 37.80060,-77.47237 = Cross Corner Rd x Washington Hwy shared OSM node (gap 0.0 m); county confirmed Hanover (Census reverse geocode, FIPS 51085).
-  - `publish_map.sh`: built `incidents=82 (window=81, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **58d2966**, LIVE 82 matches. VRU 29, VDOT 27.
-
 - 2026-12-13 21:00 ET run (processed 12/12–12/13 articles, Sunday): 22 candidates → **3 new rows**, 11 articles skipped (not traffic / out of locality). Sheet now **85 incidents** (86 grid rows, pre-window 2026-05-23 at R72; new R84–R86).
   - **R84**: 12/11 (Friday) ~11:01 p.m., I-295 northbound at MM 31.4 just north of the N. Airport Dr (VA-156) interchange, Henrico (Varina) — a Honda Crosstour rear-ended a Tesla Model 3; the Honda stopped on the left shoulder and its driver was walking toward the right shoulder when a GMC Savana struck and killed her (Eve Nailah Simmons, 21, of White Plains, Md.). Sources: WTVR, NBC12, WRIC, RTD.
   - **R85**: 12/13 (Sunday) ~1:38 a.m., Route 10 eastbound near Rivers Bend Blvd, Chester (Bermuda) — VSP chase: an SUV fled a DUI stop on Route 150 at I-95, struck a Kia Seltos making a median U-turn on Route 10 and overturned it, then broke down at Rt 10 & Rivers Bend Blvd; Kia passenger hospitalized, charges pending. Sources: WTVR, NBC12, WRIC, RTD.
@@ -639,6 +631,13 @@ per-source forensics) belongs in the run log or the sheet, not here.
   - Stage 1 exit 0: wtvr 239, nbc12 100, wric 128, vpm 20, richmonder 15, henrico citizen 15, rtd 90; 597 URLs → 17 candidates (77 RTD titles resolved). No collector failures.
   - Safety net: 15 Google News RSS queries (1× 429 on the Hanover query — Henrico/Citizen sweep covered it) — nothing missed in-locality; only PG Rt 460, Brunswick, Woodbridge/NoVA, and scanner-only items.
   - `publish_map.sh`: built `incidents=85 (window=84, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **673093f**, LIVE 85 matches. VRU 31, VDOT 28.
+
+- 2026-12-16 21:00 ET run (processed 12/15–12/16 articles, Wednesday): 9 candidates → **0 new rows**, all 9 skipped. Sheet unchanged at 85 incidents (84 tracked + 1 pre-window 2026-05-23; 86 grid rows).
+  - Skips (9): Powhatan Genito Rd/Schroeder Rd two-fatality VSP crash ×2 outlets + RTD (out-of-locality); Gray wire ×4 (LA son-burns-mother, MS infant murder, KS Christmas-lights crash, TX school-bus acorn death); NBC12 Chesterfield basketball tournament honoring 2023 crash victims (memorial, not a new crash); Henrico Citizen "This Day in Henrico History" 1985 shooting; NBC12 Libbie Ave pedestrian-upgrade construction story (policy).
+  - Stage 1 exit 0: wtvr 255, nbc12 100, **wric 0 (transient)**, vpm 20, richmonder 15, henrico citizen 15, rtd 97; 492 URLs → 9 candidates (92 RTD titles resolved).
+  - WRIC recovered by hand again (WP API pages 1–3, 190 posts since 12/14): only in-locality crash hits were the already-logged R84/R85/R86/R80 items (12/15 WRIC entries: R47 hit-and-run court update, R80 bus video); rest Powhatan/Prince George/Petersburg/national.
+  - Safety net: ~29 Google News queries (7× 429 retried after backoff) — no unlogged in-locality crash in 12/14–12/16; only scanner-only NewsBreak "Lee Davis Rd at Route 360, Mechanicsville" (no outlet coverage/injury detail) and out-of-locality (Powhatan, Prince George Rt 460, Brunswick, Nelson I-64 rockslide, NoVA, FL deputy wire).
+  - `publish_map.sh`: built `incidents=85 (window=84, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), PUBLISH no changes, LIVE 85 matches. VRU 31, VDOT 28.
 
 ## Police-report lookup — stage 3 (added 2026-09-18)
 - Script: `scripts/police_report_lookup.py --days 40` — fetches BOTH portals, scores

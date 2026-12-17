@@ -22,6 +22,15 @@ Archived from SKILL.md on 2026-12-12 (auto-cap: last 4 entries kept inline). New
 Archived from SKILL.md on 2026-12-13 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-14 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-15 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+Archived from SKILL.md on 2026-12-16 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+
+- 2026-12-12 21:00 ET run (processed 12/11–12/12 articles, Saturday): 4 candidates → **1 new row**, 3 candidate skips. Sheet now **81 incidents** (83 grid rows, pre-window 2026-05-23 at R72; new R83).
+  - **R83**: 12/11 (Friday) ~8:20 p.m., Cross Corner Road near Washington Highway (Route 1), Hanover (Beaverdam) — a Hanover sheriff's deputy responding to back up another deputy in a vehicle pursuit left the road and overturned on Cross Corner Rd near the 14100 block of Washington Hwy; no other vehicles; deputy taken to VCU Medical Center with non-life-threatening injuries and released. Sole source WTVR (via Virginia Statewide Incidents).
+  - Collector miss: WTVR published it 18:21 ET (3 h before the collector ran) and it was in `news-sitemap-content.xml` at 21:30, yet the URL never entered `seen_urls` — the WTVR sitemap pass missed it again. Only the Google News `when:3d` safety net caught it; the safety net stays mandatory.
+  - Skips (3 candidates + net): NBC12 Gray wire Phoenix AZ 100-mph fatal (out), NBC12 Knoxville TN Pike/Slemmer obit (non-traffic), RTD SEC football column, RTD NYC subway killing (non-traffic); NewsBreak scanner-only items with no outlet coverage/injury detail (Warbro Rd rollover "found empty", W Broad St two-vehicle); Firehouse New Kent pumper on I-64 (out).
+  - Stage 1 exit 0: wtvr 196, nbc12 100, **wric 0 (transient)**, vpm 20, richmonder 15, henrico citizen 15, rtd 26; 362 URLs → 4 candidates. WRIC recovered by hand (WP API pages 1–3, 140 recent posts): only the already-logged Ashland crossing and 10/22 E Canal hit-and-run, no new local crash.
+  - Anchor 37.80060,-77.47237 = Cross Corner Rd x Washington Hwy shared OSM node (gap 0.0 m); county confirmed Hanover (Census reverse geocode, FIPS 51085).
+  - `publish_map.sh`: built `incidents=82 (window=81, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **58d2966**, LIVE 82 matches. VRU 29, VDOT 27.
 
 - 2026-12-11 21:00 ET run (processed 12/10–12/11 articles, Friday): 11 candidates → **1 new row**, 10 skipped. Sheet now **80 incidents** (81 grid rows, pre-window 2026-05-23 at R72; new R81).
   - **R81**: 12/10 (Thursday) just before 3 p.m., 13000 block of Beach Road, Chesterfield (Matoaca) — USPS postal vehicle drove off the road and hit a tree; driver extricated and taken to hospital with serious injuries. Sole source WTVR (citing Virginia Statewide Incidents); no other outlet covered it.
