@@ -608,16 +608,6 @@ one line, collector counts, map result. Detail (victim names, every rejected URL
 per-source forensics) belongs in the run log or the sheet, not here.
 
 
-- 2026-12-13 21:00 ET run (processed 12/12–12/13 articles, Sunday): 22 candidates → **3 new rows**, 11 articles skipped (not traffic / out of locality). Sheet now **85 incidents** (86 grid rows, pre-window 2026-05-23 at R72; new R84–R86).
-  - **R84**: 12/11 (Friday) ~11:01 p.m., I-295 northbound at MM 31.4 just north of the N. Airport Dr (VA-156) interchange, Henrico (Varina) — a Honda Crosstour rear-ended a Tesla Model 3; the Honda stopped on the left shoulder and its driver was walking toward the right shoulder when a GMC Savana struck and killed her (Eve Nailah Simmons, 21, of White Plains, Md.). Sources: WTVR, NBC12, WRIC, RTD.
-  - **R85**: 12/13 (Sunday) ~1:38 a.m., Route 10 eastbound near Rivers Bend Blvd, Chester (Bermuda) — VSP chase: an SUV fled a DUI stop on Route 150 at I-95, struck a Kia Seltos making a median U-turn on Route 10 and overturned it, then broke down at Rt 10 & Rivers Bend Blvd; Kia passenger hospitalized, charges pending. Sources: WTVR, NBC12, WRIC, RTD.
-  - **R86**: 12/13 ~1:23 p.m., Old Centralia Rd & Wood Dale Rd, Chesterfield (Bermuda) — two vehicles collided and one spun onto the sidewalk into a group of pedestrians incl. juveniles; no life-threatening injuries, both drivers charged. Sources: WTVR, NBC12, WRIC.
-  - Anchors: R84 MM 31.4 interpolated 0.4 mi north of the I-295 x VA-156 node (37.55098,-77.28653, tier interpolated); R85 Rt 10 x Rivers Bend Blvd shared node (37.34855,-77.35674, tier approximate — the source names that intersection only as the SUV's breakdown point); R86 Old Centralia x Wood Dale shared node (37.36628,-77.44065).
-  - Skips (11): Prince George fiery Rt 460 tree crash ×2 and Brunswick airlift ×1 — out of locality; Glendale CA Metrolink crossing murder-suicide (Gray wire) — out of locality; WRIC AP/national non-traffic ×5 (Milwaukee mosque ×2, NYC subway ×2, UnitedHealthcare CEO sentencing); RTD ×2 (UVa basketball, Nothing AZ general store).
-  - Stage 1 exit 0: wtvr 206, nbc12 100, wric 54, vpm 20, richmonder 15, henrico citizen 15, rtd 34; 434 URLs → 22 candidates (33 RTD titles resolved). No collector failures.
-  - Safety net: 8 Google News RSS queries, no 429s — nothing missed in-locality; only scanner-only NewsBreak items (W Broad St two-vehicle) with no outlet coverage or injury detail.
-  - `publish_map.sh`: built `incidents=85 (window=84, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **7ac9ccc**, LIVE 85 matches. VRU 31, VDOT 28.
-
 - 2026-12-14 21:00 ET run (processed 12/13–12/14 articles, Monday): 9 candidates → **0 new rows**, all 9 skipped. Sheet unchanged at **85 incidents** (86 grid rows, 0 blanks, 0 duplicate keys).
   - Skips: Prince George Rt 460 fatal (×2 outlets, out of locality), Brunswick airlift-style WRIC items already logged, Gray wire ×2 (Binghamton NY indictment, Toledo OH fentanyl), Mableton GA SUV-into-home, NYC Jacky Liang subway plea, WRIC Ohio measles ×2 (non-traffic), RTD large-truck-deaths advertorial; Henrico Citizen I-295 piece = WTVR partner republish of **R84**, already logged.
   - Quiet news day: WTVR news sitemap (27 urls) had only the Prince George crash + a stabbing on 12/14; WRIC WP API 79 posts since 12/13 had nothing in-locality new; all 12/13 crash stories (R84–R86) were logged by the 12/13 run.
@@ -638,6 +628,14 @@ per-source forensics) belongs in the run log or the sheet, not here.
   - WRIC recovered by hand again (WP API pages 1–3, 190 posts since 12/14): only in-locality crash hits were the already-logged R84/R85/R86/R80 items (12/15 WRIC entries: R47 hit-and-run court update, R80 bus video); rest Powhatan/Prince George/Petersburg/national.
   - Safety net: ~29 Google News queries (7× 429 retried after backoff) — no unlogged in-locality crash in 12/14–12/16; only scanner-only NewsBreak "Lee Davis Rd at Route 360, Mechanicsville" (no outlet coverage/injury detail) and out-of-locality (Powhatan, Prince George Rt 460, Brunswick, Nelson I-64 rockslide, NoVA, FL deputy wire).
   - `publish_map.sh`: built `incidents=85 (window=84, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), PUBLISH no changes, LIVE 85 matches. VRU 31, VDOT 28.
+
+- 2026-12-17 21:00 ET run (processed 12/16–12/17 articles, Thursday): 7 candidates → **0 new rows**, all 7 skipped, **1 existing row enriched** (R84). Sheet unchanged at 85 incidents (84 tracked + 1 pre-window 2026-05-23; 86 grid rows).
+  - **R84 enriched**: WRIC/WAVY follow-up (12/17) identified the victim as a Hampton University senior majoring in psychology on the pre-med track → sentence appended to What happened + link appended; Location/anchor unchanged.
+  - Skips (7): I-64 Afton Mountain rockslide ×2 outlets (WTVR, NBC12 survivors) — Nelson County, out of locality; WTVR Chesterfield shooting (7600 Hull St Rd) — not traffic; Gray wire ×3 (Alaska moose crash, NC bear-poaching hearing, St. Louis school HVAC death); Richmonder Chesterfield 1% sales-tax approval — policy.
+  - Stage 1 exit 0: wtvr 276, nbc12 100, **wric 0 (transient)**, vpm 20, richmonder 15, henrico citizen 15, rtd 39; 455 URLs → 7 candidates (36 RTD titles resolved).
+  - WRIC recovered by hand (WP API pages 1–3, 300 posts since 12/12): only in-locality new crash item was the 12/17 R84 follow-up; rest Powhatan ×2, Prince George, Albemarle, Nelson rockslide, R47/R80 already logged, national.
+  - Safety net: ~25 Google News queries (2× 429 retried) — nothing unlogged in-locality; Goochland Rt 288 fatality (WTVR 12/17, out of locality), FL St. Johns deputy I-95 (wire).
+  - `publish_map.sh`: built `incidents=85 (window=84, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **d3b50f4**, LIVE 85 matches. VRU 31, VDOT 28.
 
 ## Police-report lookup — stage 3 (added 2026-09-18)
 - Script: `scripts/police_report_lookup.py --days 40` — fetches BOTH portals, scores
