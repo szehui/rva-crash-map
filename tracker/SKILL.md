@@ -285,6 +285,14 @@ dashed edge = mile-marker interpolation, hollow = no landmark in the source); fi
 jurisdiction, outcome, and month. `?nocluster=1` disables clustering and
 `?lat=&lon=&z=` deep-links a view — both are for verifying individual pins.
 
+**Subtitle date span is generated, never hand-edited.** The sidebar line
+`Media-reported vehicle crashes · <span>` comes from `__COVERAGE__` in the template,
+filled by `coverage_label()` in `build_crash_map.py`: start = month of the earliest
+plotted incident, end = the later of the latest incident's month and the build month
+(so it advances through a quiet month), plus the pre-window count. It used to be a
+hardcoded "May–Nov 2026" string that froze as time passed. Don't reintroduce a literal
+month in the template — tests in `tests/test_coverage_label.py`.
+
 ### District boundary overlay
 
 The sidebar's "District overlay" checkboxes draw Richmond City Council districts and the
