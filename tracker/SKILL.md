@@ -608,13 +608,6 @@ one line, collector counts, map result. Detail (victim names, every rejected URL
 per-source forensics) belongs in the run log or the sheet, not here.
 
 
-- 2026-12-14 21:00 ET run (processed 12/13–12/14 articles, Monday): 9 candidates → **0 new rows**, all 9 skipped. Sheet unchanged at **85 incidents** (86 grid rows, 0 blanks, 0 duplicate keys).
-  - Skips: Prince George Rt 460 fatal (×2 outlets, out of locality), Brunswick airlift-style WRIC items already logged, Gray wire ×2 (Binghamton NY indictment, Toledo OH fentanyl), Mableton GA SUV-into-home, NYC Jacky Liang subway plea, WRIC Ohio measles ×2 (non-traffic), RTD large-truck-deaths advertorial; Henrico Citizen I-295 piece = WTVR partner republish of **R84**, already logged.
-  - Quiet news day: WTVR news sitemap (27 urls) had only the Prince George crash + a stabbing on 12/14; WRIC WP API 79 posts since 12/13 had nothing in-locality new; all 12/13 crash stories (R84–R86) were logged by the 12/13 run.
-  - Stage 1 exit 0: wtvr 223, nbc12 100, wric 79, vpm 20, richmonder 15, henrico citizen 15, rtd 93; 535 URLs → 9 candidates (85 RTD titles resolved). No collector failures.
-  - Safety net: 10 Google News RSS queries, no 429s — nothing missed in-locality (only scanner-only NewsBreak items and out-of-state I-95/Ashland-adjacent hits).
-  - `publish_map.sh`: built `incidents=85 (window=84, pre_window=1)`, audit **clean**, PUBLISH no changes, LIVE 85 matches. VRU 31, VDOT 28.
-
 - 2026-12-15 21:00 ET run (processed 12/14–12/15 articles, Tuesday): 17 candidates → **0 new rows**, 16 skipped, **1 existing row enriched** (R80). Sheet unchanged at 85 incidents (86 grid rows, 0 blanks, 0 duplicate keys).
   - **R80 enriched** (12/9 Chesterfield school bus crash): WRIC 8News published video of the collision 12/15 → Time set `~3:55 p.m.`, What happened adds CCPS's detail (bus 135, 17 students aboard, near Millridge Pkwy & Charter Colony Pkwy), Sources += WRIC 8News, link appended. Location/anchor unchanged (S Old Hundred Rd x Millridge Pkwy): the outlets name two Millridge intersections ~1.5 km apart on the same corridor, no better evidence either way.
   - Skips (16): Gray wire/national ×7 (FL raccoon attack ×2, FL deputy I-95, bobcat meth, GA Tesla lawsuit, SC shooting, MN ICE shooting); out-of-locality ×4 (Hopewell homicide sentencing, Petersburg remains search, PG fatal Rt 460, I-64 Nelson rockslide ×2 with RTD); non-traffic ×3 (SwimRVA timeline, UNOS CEO obit, Petersburg house fire); WRIC E Main & 21st hit-and-run court update = R47, already logged.
@@ -636,6 +629,13 @@ per-source forensics) belongs in the run log or the sheet, not here.
   - WRIC recovered by hand (WP API pages 1–3, 300 posts since 12/12): only in-locality new crash item was the 12/17 R84 follow-up; rest Powhatan ×2, Prince George, Albemarle, Nelson rockslide, R47/R80 already logged, national.
   - Safety net: ~25 Google News queries (2× 429 retried) — nothing unlogged in-locality; Goochland Rt 288 fatality (WTVR 12/17, out of locality), FL St. Johns deputy I-95 (wire).
   - `publish_map.sh`: built `incidents=85 (window=84, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **d3b50f4**, LIVE 85 matches. VRU 31, VDOT 28.
+
+- 2026-12-18 21:00 ET run (processed 12/17–12/18 articles, Friday): 14 candidates → **0 new rows**, all 14 skipped. Sheet unchanged at 85 incidents (84 tracked + 1 pre-window 2026-05-23; 86 grid rows).
+  - Skips (14): out-of-locality ×4 — Goochland Patterson Ave/Route 288 ramp tree-crew worker struck by F-350 (WTVR + NBC12, VSP), Prince George 10800 S Crater Rd pedestrian, Nelson County Route 250 detour/traffic-control after I-64 rockslide; not traffic ×4 — Hanover 1987 dumpster-newborn cold-case arrest (WTVR + NBC12), Henrico West Broad/Glenside double homicide (NBC12), Henrico Staunton Ave shots-fired; Gray wire ×5 (KS deputy sentencing, AZ murder-for-hire, MI teen stabbing, OH Rolls-Royce into police station, TN Sam's Club); policy ×1 (Henrico Citizen/Virginia Mercury speed & road-safety-laws advocacy).
+  - Stage 1 exit 0: wtvr 300, nbc12 100, **wric 0 (transient)**, vpm 20, richmonder 15, henrico citizen 15, rtd 41; 481 URLs → 14 candidates (40 RTD titles resolved). No collector failures beyond the WRIC 0.
+  - WRIC recovered by hand again (WP API pages 1–3, 300 posts since 12/14): only in-locality crash hits were already-logged R84 (Hampton U student, I-295) and R47 (pedestrian hit-and-run court); rest Goochland, Powhatan ×2, Albemarle, Prince George, Nelson rockslide, national.
+  - Safety net: 14 Google News queries (1× 429 retried) — no unlogged in-locality crash; only scanner-only NewsBreak "Two-vehicle crash on Walnut Grove Road, Mechanicsville" (no outlet coverage or detail) and out-of-locality wire/rockslide items.
+  - `publish_map.sh`: built `incidents=85 (window=84, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), PUBLISH no changes, LIVE 85 matches. VRU 31, VDOT 28.
 
 ## Police-report lookup — stage 3 (added 2026-09-18)
 - Script: `scripts/police_report_lookup.py --days 40` — fetches BOTH portals, scores
@@ -714,14 +714,19 @@ per-source forensics) belongs in the run log or the sheet, not here.
 - Richmond reports can lag: portal only shows "OTHER"/offense classifications, no injury/
   fatality detail. Report format: incident# — address — datetime — offenses — disposition.
 - Known portal quirks: dates M/D/YYYY; incident # = YYYYMMDD### (### = sequence).
-- **Portal data outage (found 2026-11-13, still ongoing 2026-12-04 — 6 consecutive weekly lookups): the `OTHER` listing returns ZERO rows for every date after 2026-10-10.** Confirmed again 12/04: 9/25–10/05 → 504 rows, 10/25–12/04 → 0, 11/15–11/30 → 0. Consequence: **a Richmond `no_match` verdict is meaningless in this state — never write a fresh "No matching public report (checked <date>)" stamp for a Richmond row while the portal is down.** Sanity check first: query 9/25–10/05 and the recent window; old full + recent empty ⇒ portal outage, not "no incidents". Full history in `references/run-log.md`.
+- **Portal data outage (found 2026-11-13, still ongoing 2026-12-18): the `OTHER` listing returns ZERO rows for every date after 2026-10-10.** Re-confirmed 12/18: 9/25–10/05 → 504 rows, 10/25–12/18 → 0, 12/01–12/18 → 0 (same signature every week since). Consequence: **a Richmond `no_match` verdict is meaningless in this state — never write a fresh "No matching public report (checked <date>)" stamp for a Richmond row while the portal is down.** Sanity check first: query 9/25–10/05 and the recent window; old full + recent empty ⇒ portal outage, not "no incidents". Full history in `references/run-log.md`.
 
 - Portal https://ppd.henrico.gov/incident-crime-reports is an htmx app — no JS needed.
   POST form-encoded to the same URL with header `HX-Request: true` +
   `__RequestVerificationToken` (extract token from GET; each fragment returns a new token;
   cookie jar required). CSV export: POST https://ppd.henrico.gov/documents/icr, same fields.
 - Traffic codes in CSV: 3411 Fatal, 3340 Auto Accidents-PD, 3460 Vehicle off-street,
-  894 Hit & Run Felony, 2110/2111/2120 DUI, 2700 Traffic Violation, 264x state traffic.
+  894 Hit & Run Felony, 2110/2111/2120 DUI, 2700 Traffic Violation, 264x state traffic,
+  **3482 Personal Injury** (injury-crash class — Henrico reclassified the 11/24/26
+  Lauderdale Dr & W Broad St pedestrian crash from 2651 to 3482 after the first export,
+  so a record's code can change between sweeps; re-read the export before assuming a
+  note's offense text is still current). Don't confuse it with 3480 "Other Types-County
+  Property" (not a crash) or 3491 Naloxone Use by Officer.
 - Excluded (never public): 4100-4120 sudden death, 3900-4060 suicides, 3490 overdose.
 - Interstate crashes are Virginia State Police jurisdiction — absent from Henrico ICR.
 - Portion block-level only, no names. Portal timestamps can lag news-reported crash time
