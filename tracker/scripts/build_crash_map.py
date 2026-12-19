@@ -27,6 +27,7 @@ Screenshot (headless Chromium, no display needed):
       --screenshot=output/rva_crash_map.png http://127.0.0.1:8791/rva_crash_map.html
 """
 import argparse
+import datetime
 import difflib
 import json
 import os
@@ -58,6 +59,36 @@ TEMPLATE = paths.TEMPLATE
 
 LAT_MIN, LAT_MAX, LON_MIN, LON_MAX = 37.15, 37.95, -78.05, -77.05
 UA = {"User-Agent": "Mozilla/5.0 (RVA-Crash-Tracker map builder)"}
+
+_MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun",
+           "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
+def coverage_label(incidents, today=None):
+    """Subtitle coverage span, derived at build time (replaces a hardcoded string).
+
+    Start = month of the earliest plotted incident. End = the later of the latest
+    plotted incident's month and the build month, because the daily run keeps
+    covering forward even in a month with no new crash yet. Appends the
+    pre-window count so the tracked total is never overstated.
+    """
+    today = today or datetime.date.today()
+    dates = sorted(d for d in (str(x.get("date") or "")[:10] for x in incidents)
+                   if len(d) == 10 and d[4] == "-" and d[7] == "-")
+    if not dates:
+        return "no incidents"
+    lo = (int(dates[0][:4]), int(dates[0][5:7]))
+    hi = max((int(dates[-1][:4]), int(dates[-1][5:7])), (today.year, today.month))
+    if lo == hi:
+        span = f"{_MONTHS[lo[1] - 1]} {lo[0]}"
+    elif lo[0] == hi[0]:
+        span = f"{_MONTHS[lo[1] - 1]}–{_MONTHS[hi[1] - 1]} {hi[0]}"
+    else:
+        span = f"{_MONTHS[lo[1] - 1]} {lo[0]}–{_MONTHS[hi[1] - 1]} {hi[0]}"
+    pre = sum(1 for x in incidents if x.get("pre_window"))
+    if pre:
+        span += f" ({pre} pre-window case{'s' if pre != 1 else ''})"
+    return span
 
 LOCALITY_ALIASES = {
     "Richmond": "City of Richmond",
@@ -463,6 +494,7 @@ def main():
     tpl = open(TEMPLATE).read()
     html = tpl.replace("__DATA__", json.dumps(incidents, ensure_ascii=False))
     html = html.replace("__DISTRICTS__", json.dumps(district_catalog, ensure_ascii=False))
+    html = html.replace("__COVERAGE__", coverage_label(incidents))
     open(os.path.join(OUT_DIR, "rva_crash_map.html"), "w").write(html)
 
     pre = sum(1 for x in incidents if x.get("pre_window"))
