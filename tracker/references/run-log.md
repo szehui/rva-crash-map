@@ -25,6 +25,22 @@ Archived from SKILL.md on 2026-12-15 (auto-cap: last 4 entries kept inline). New
 Archived from SKILL.md on 2026-12-16 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-17 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-18 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+Archived from SKILL.md on 2026-12-19 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+Archived from SKILL.md on 2026-12-20 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+
+- 2026-12-16 21:00 ET run (processed 12/15–12/16 articles, Wednesday): 9 candidates → **0 new rows**, all 9 skipped. Sheet unchanged at 85 incidents (84 tracked + 1 pre-window 2026-05-23; 86 grid rows).
+  - Skips (9): Powhatan Genito Rd/Schroeder Rd two-fatality VSP crash ×2 outlets + RTD (out-of-locality); Gray wire ×4 (LA son-burns-mother, MS infant murder, KS Christmas-lights crash, TX school-bus acorn death); NBC12 Chesterfield basketball tournament honoring 2023 crash victims (memorial, not a new crash); Henrico Citizen "This Day in Henrico History" 1985 shooting; NBC12 Libbie Ave pedestrian-upgrade construction story (policy).
+  - Stage 1 exit 0: wtvr 255, nbc12 100, **wric 0 (transient)**, vpm 20, richmonder 15, henrico citizen 15, rtd 97; 492 URLs → 9 candidates (92 RTD titles resolved).
+  - WRIC recovered by hand again (WP API pages 1–3, 190 posts since 12/14): only in-locality crash hits were the already-logged R84/R85/R86/R80 items (12/15 WRIC entries: R47 hit-and-run court update, R80 bus video); rest Powhatan/Prince George/Petersburg/national.
+  - Safety net: ~29 Google News queries (7× 429 retried after backoff) — no unlogged in-locality crash in 12/14–12/16; only scanner-only NewsBreak "Lee Davis Rd at Route 360, Mechanicsville" (no outlet coverage/injury detail) and out-of-locality (Powhatan, Prince George Rt 460, Brunswick, Nelson I-64 rockslide, NoVA, FL deputy wire).
+  - `publish_map.sh`: built `incidents=85 (window=84, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), PUBLISH no changes, LIVE 85 matches. VRU 31, VDOT 28.
+
+- 2026-12-15 21:00 ET run (processed 12/14–12/15 articles, Tuesday): 17 candidates → **0 new rows**, 16 skipped, **1 existing row enriched** (R80). Sheet unchanged at 85 incidents (86 grid rows, 0 blanks, 0 duplicate keys).
+  - **R80 enriched** (12/9 Chesterfield school bus crash): WRIC 8News published video of the collision 12/15 → Time set `~3:55 p.m.`, What happened adds CCPS's detail (bus 135, 17 students aboard, near Millridge Pkwy & Charter Colony Pkwy), Sources += WRIC 8News, link appended. Location/anchor unchanged (S Old Hundred Rd x Millridge Pkwy): the outlets name two Millridge intersections ~1.5 km apart on the same corridor, no better evidence either way.
+  - Skips (16): Gray wire/national ×7 (FL raccoon attack ×2, FL deputy I-95, bobcat meth, GA Tesla lawsuit, SC shooting, MN ICE shooting); out-of-locality ×4 (Hopewell homicide sentencing, Petersburg remains search, PG fatal Rt 460, I-64 Nelson rockslide ×2 with RTD); non-traffic ×3 (SwimRVA timeline, UNOS CEO obit, Petersburg house fire); WRIC E Main & 21st hit-and-run court update = R47, already logged.
+  - Stage 1 exit 0: wtvr 239, nbc12 100, wric 128, vpm 20, richmonder 15, henrico citizen 15, rtd 90; 597 URLs → 17 candidates (77 RTD titles resolved). No collector failures.
+  - Safety net: 15 Google News RSS queries (1× 429 on the Hanover query — Henrico/Citizen sweep covered it) — nothing missed in-locality; only PG Rt 460, Brunswick, Woodbridge/NoVA, and scanner-only items.
+  - `publish_map.sh`: built `incidents=85 (window=84, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **673093f**, LIVE 85 matches. VRU 31, VDOT 28.
 
 - 2026-12-14 21:00 ET run (processed 12/13–12/14 articles, Monday): 9 candidates → **0 new rows**, all 9 skipped. Sheet unchanged at **85 incidents** (86 grid rows, 0 blanks, 0 duplicate keys).
   - Skips: Prince George Rt 460 fatal (×2 outlets, out of locality), Brunswick airlift-style WRIC items already logged, Gray wire ×2 (Binghamton NY indictment, Toledo OH fentanyl), Mableton GA SUV-into-home, NYC Jacky Liang subway plea, WRIC Ohio measles ×2 (non-traffic), RTD large-truck-deaths advertorial; Henrico Citizen I-295 piece = WTVR partner republish of **R84**, already logged.

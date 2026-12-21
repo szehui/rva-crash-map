@@ -290,8 +290,10 @@ jurisdiction, outcome, and month. `?nocluster=1` disables clustering and
 filled by `coverage_label()` in `build_crash_map.py`: start = month of the earliest
 plotted incident, end = the later of the latest incident's month and the build month
 (so it advances through a quiet month), plus the pre-window count. It used to be a
-hardcoded "May–Nov 2026" string that froze as time passed. Don't reintroduce a literal
-month in the template — tests in `tests/test_coverage_label.py`.
+hardcoded month string that froze as time passed. Don't reintroduce a literal month in
+the template; run the check with
+`/usr/bin/python3 tests/test_coverage_label.py` (tests live at the skill root, not
+under `scripts/`, and are not shipped in the public repo).
 
 ### District boundary overlay
 
@@ -527,7 +529,9 @@ Local checkout: `~/repos/rva-crash-map` (`index.html` = map, plus geojson/json/p
 The repo is also a runnable distribution: `tracker/` (this skill + scripts),
 `docs/SETUP.md`, `docs/OPERATIONS.md`, `docs/TROUBLESHOOTING.md`, `prompts/`. `tracker/`
 `tracker/` is **generated** — after changing a script run `bash scripts/package_to_repo.sh`
-(it rewrites the sheet id to a placeholder before publishing). **SKILL.md counts too:**
+(it rewrites the sheet id to a placeholder before publishing). **It copies an explicit
+`FILES` whitelist**, so a new or renamed script silently does not ship until you add it
+to that array; `tests/` is not packaged at all. **SKILL.md counts too:**
 editing this manual (trimming Status, adding a gotcha) leaves the public copy stale until
 the next sync, and the two then disagree about the procedure. Sync after any change to a
 packaged file, not just after script edits. Paths resolve through
@@ -616,20 +620,6 @@ one line, collector counts, map result. Detail (victim names, every rejected URL
 per-source forensics) belongs in the run log or the sheet, not here.
 
 
-- 2026-12-15 21:00 ET run (processed 12/14–12/15 articles, Tuesday): 17 candidates → **0 new rows**, 16 skipped, **1 existing row enriched** (R80). Sheet unchanged at 85 incidents (86 grid rows, 0 blanks, 0 duplicate keys).
-  - **R80 enriched** (12/9 Chesterfield school bus crash): WRIC 8News published video of the collision 12/15 → Time set `~3:55 p.m.`, What happened adds CCPS's detail (bus 135, 17 students aboard, near Millridge Pkwy & Charter Colony Pkwy), Sources += WRIC 8News, link appended. Location/anchor unchanged (S Old Hundred Rd x Millridge Pkwy): the outlets name two Millridge intersections ~1.5 km apart on the same corridor, no better evidence either way.
-  - Skips (16): Gray wire/national ×7 (FL raccoon attack ×2, FL deputy I-95, bobcat meth, GA Tesla lawsuit, SC shooting, MN ICE shooting); out-of-locality ×4 (Hopewell homicide sentencing, Petersburg remains search, PG fatal Rt 460, I-64 Nelson rockslide ×2 with RTD); non-traffic ×3 (SwimRVA timeline, UNOS CEO obit, Petersburg house fire); WRIC E Main & 21st hit-and-run court update = R47, already logged.
-  - Stage 1 exit 0: wtvr 239, nbc12 100, wric 128, vpm 20, richmonder 15, henrico citizen 15, rtd 90; 597 URLs → 17 candidates (77 RTD titles resolved). No collector failures.
-  - Safety net: 15 Google News RSS queries (1× 429 on the Hanover query — Henrico/Citizen sweep covered it) — nothing missed in-locality; only PG Rt 460, Brunswick, Woodbridge/NoVA, and scanner-only items.
-  - `publish_map.sh`: built `incidents=85 (window=84, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **673093f**, LIVE 85 matches. VRU 31, VDOT 28.
-
-- 2026-12-16 21:00 ET run (processed 12/15–12/16 articles, Wednesday): 9 candidates → **0 new rows**, all 9 skipped. Sheet unchanged at 85 incidents (84 tracked + 1 pre-window 2026-05-23; 86 grid rows).
-  - Skips (9): Powhatan Genito Rd/Schroeder Rd two-fatality VSP crash ×2 outlets + RTD (out-of-locality); Gray wire ×4 (LA son-burns-mother, MS infant murder, KS Christmas-lights crash, TX school-bus acorn death); NBC12 Chesterfield basketball tournament honoring 2023 crash victims (memorial, not a new crash); Henrico Citizen "This Day in Henrico History" 1985 shooting; NBC12 Libbie Ave pedestrian-upgrade construction story (policy).
-  - Stage 1 exit 0: wtvr 255, nbc12 100, **wric 0 (transient)**, vpm 20, richmonder 15, henrico citizen 15, rtd 97; 492 URLs → 9 candidates (92 RTD titles resolved).
-  - WRIC recovered by hand again (WP API pages 1–3, 190 posts since 12/14): only in-locality crash hits were the already-logged R84/R85/R86/R80 items (12/15 WRIC entries: R47 hit-and-run court update, R80 bus video); rest Powhatan/Prince George/Petersburg/national.
-  - Safety net: ~29 Google News queries (7× 429 retried after backoff) — no unlogged in-locality crash in 12/14–12/16; only scanner-only NewsBreak "Lee Davis Rd at Route 360, Mechanicsville" (no outlet coverage/injury detail) and out-of-locality (Powhatan, Prince George Rt 460, Brunswick, Nelson I-64 rockslide, NoVA, FL deputy wire).
-  - `publish_map.sh`: built `incidents=85 (window=84, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), PUBLISH no changes, LIVE 85 matches. VRU 31, VDOT 28.
-
 - 2026-12-17 21:00 ET run (processed 12/16–12/17 articles, Thursday): 7 candidates → **0 new rows**, all 7 skipped, **1 existing row enriched** (R84). Sheet unchanged at 85 incidents (84 tracked + 1 pre-window 2026-05-23; 86 grid rows).
   - **R84 enriched**: WRIC/WAVY follow-up (12/17) identified the victim as a Hampton University senior majoring in psychology on the pre-med track → sentence appended to What happened + link appended; Location/anchor unchanged.
   - Skips (7): I-64 Afton Mountain rockslide ×2 outlets (WTVR, NBC12 survivors) — Nelson County, out of locality; WTVR Chesterfield shooting (7600 Hull St Rd) — not traffic; Gray wire ×3 (Alaska moose crash, NC bear-poaching hearing, St. Louis school HVAC death); Richmonder Chesterfield 1% sales-tax approval — policy.
@@ -643,6 +633,18 @@ per-source forensics) belongs in the run log or the sheet, not here.
   - Stage 1 exit 0: wtvr 300, nbc12 100, **wric 0 (transient)**, vpm 20, richmonder 15, henrico citizen 15, rtd 41; 481 URLs → 14 candidates (40 RTD titles resolved). No collector failures beyond the WRIC 0.
   - WRIC recovered by hand again (WP API pages 1–3, 300 posts since 12/14): only in-locality crash hits were already-logged R84 (Hampton U student, I-295) and R47 (pedestrian hit-and-run court); rest Goochland, Powhatan ×2, Albemarle, Prince George, Nelson rockslide, national.
   - Safety net: 14 Google News queries (1× 429 retried) — no unlogged in-locality crash; only scanner-only NewsBreak "Two-vehicle crash on Walnut Grove Road, Mechanicsville" (no outlet coverage or detail) and out-of-locality wire/rockslide items.
+  - `publish_map.sh`: built `incidents=85 (window=84, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), PUBLISH no changes, LIVE 85 matches. VRU 31, VDOT 28.
+
+- 2026-12-19 21:00 ET run (processed 12/18–12/19 articles, Saturday): 16 candidates → **0 new rows**, all 16 skipped. Sheet unchanged at 85 incidents (84 tracked + 1 pre-window 2026-05-23; 86 grid rows).
+  - Skips (16): not traffic ×5 — Richmond 5000 blk Snead Ct shooting (WTVR + WRIC), Henrico W Broad St & Glenside Dr double-homicide charge (WRIC), swing recall, DeWalt saw-blade recall; out-of-locality ×1 — Goochland Patterson Ave/Route 288 ramp tree-crew worker struck by F-350 (WRIC); Gray wire/national ×10 (KY teen crash legacy fund, OH couple single bullet, KY wrestler Miami crash, MI deputies shot, KY officer/K-9 stabbing, Mangione sentencing ×2, FL raccoon daycare, Delphi appeal, LA police-chase crash).
+  - Stage 1 exit 0: wtvr 309, nbc12 100, wric 70, vpm 20, richmonder 15, henrico citizen 15, rtd 24; 543 URLs → 16 candidates (21 RTD titles resolved). No collector failures.
+  - Safety net: 10 Google News queries (1× "Sorry" rate-limit retried) — nothing unlogged in-locality; only scanner-only NewsBreak items (I-295 N near Pole Green Rd, church parking lot rollover in Mechanicsville) and out-of-locality (Prince George pedestrian, Goochland, Alexandria/NoVA).
+  - `publish_map.sh`: built `incidents=85 (window=84, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), PUBLISH no changes, LIVE 85 matches. VRU 31, VDOT 28.
+
+- 2026-12-20 21:00 ET run (processed 12/19–12/20 articles, Sunday): 4 candidates → **0 new rows**, all 4 skipped. Sheet unchanged at 85 incidents (84 tracked + 1 pre-window 2026-05-23; 86 grid rows).
+  - Skips (4): not traffic ×3 — Richmond 2500 blk Bethel St shooting (WTVR + NBC12 + WRIC, one incident); Gray wire ×1 — St. Louis/Scott AFB airman guilty in 2025 wrong-way I-64 (MO) crash.
+  - Stage 1 exit 0: wtvr 313, nbc12 100, wric 33, vpm 20, richmonder 15, henrico citizen 15, rtd 27; 513 URLs → 4 candidates (24 RTD titles resolved). No collector failures.
+  - Safety net: 16 Google News queries (8× 429 retried after backoff) — nothing unlogged in-locality; the two apparent local hits were **Chesterfield NH** (Newport Dispatch 12/18 Route 9 bridge 3-vehicle, 2 women injured — Cheshire County NH) and a 2025-12 (already-logged, year-old) Valentine Museum Bill Martin crash story Google re-indexed. Rest Toronto Richmond Hill / SF Richmond District / Richmond Register KY / UK football.
   - `publish_map.sh`: built `incidents=85 (window=84, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), PUBLISH no changes, LIVE 85 matches. VRU 31, VDOT 28.
 
 ## Police-report lookup — stage 3 (added 2026-09-18)
