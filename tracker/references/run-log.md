@@ -27,6 +27,23 @@ Archived from SKILL.md on 2026-12-17 (auto-cap: last 4 entries kept inline). New
 Archived from SKILL.md on 2026-12-18 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-19 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-20 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+Archived from SKILL.md on 2026-12-21 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+Archived from SKILL.md on 2026-12-22 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+
+- 2026-12-18 21:00 ET run (processed 12/17–12/18 articles, Friday): 14 candidates → **0 new rows**, all 14 skipped. Sheet unchanged at 85 incidents (84 tracked + 1 pre-window 2026-05-23; 86 grid rows).
+  - Skips (14): out-of-locality ×4 — Goochland Patterson Ave/Route 288 ramp tree-crew worker struck by F-350 (WTVR + NBC12, VSP), Prince George 10800 S Crater Rd pedestrian, Nelson County Route 250 detour/traffic-control after I-64 rockslide; not traffic ×4 — Hanover 1987 dumpster-newborn cold-case arrest (WTVR + NBC12), Henrico West Broad/Glenside double homicide (NBC12), Henrico Staunton Ave shots-fired; Gray wire ×5 (KS deputy sentencing, AZ murder-for-hire, MI teen stabbing, OH Rolls-Royce into police station, TN Sam's Club); policy ×1 (Henrico Citizen/Virginia Mercury speed & road-safety-laws advocacy).
+  - Stage 1 exit 0: wtvr 300, nbc12 100, **wric 0 (transient)**, vpm 20, richmonder 15, henrico citizen 15, rtd 41; 481 URLs → 14 candidates (40 RTD titles resolved). No collector failures beyond the WRIC 0.
+  - WRIC recovered by hand again (WP API pages 1–3, 300 posts since 12/14): only in-locality crash hits were already-logged R84 (Hampton U student, I-295) and R47 (pedestrian hit-and-run court); rest Goochland, Powhatan ×2, Albemarle, Prince George, Nelson rockslide, national.
+  - Safety net: 14 Google News queries (1× 429 retried) — no unlogged in-locality crash; only scanner-only NewsBreak "Two-vehicle crash on Walnut Grove Road, Mechanicsville" (no outlet coverage or detail) and out-of-locality wire/rockslide items.
+  - `publish_map.sh`: built `incidents=85 (window=84, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), PUBLISH no changes, LIVE 85 matches. VRU 31, VDOT 28.
+
+- 2026-12-17 21:00 ET run (processed 12/16–12/17 articles, Thursday): 7 candidates → **0 new rows**, all 7 skipped, **1 existing row enriched** (R84). Sheet unchanged at 85 incidents (84 tracked + 1 pre-window 2026-05-23; 86 grid rows).
+  - **R84 enriched**: WRIC/WAVY follow-up (12/17) identified the victim as a Hampton University senior majoring in psychology on the pre-med track → sentence appended to What happened + link appended; Location/anchor unchanged.
+  - Skips (7): I-64 Afton Mountain rockslide ×2 outlets (WTVR, NBC12 survivors) — Nelson County, out of locality; WTVR Chesterfield shooting (7600 Hull St Rd) — not traffic; Gray wire ×3 (Alaska moose crash, NC bear-poaching hearing, St. Louis school HVAC death); Richmonder Chesterfield 1% sales-tax approval — policy.
+  - Stage 1 exit 0: wtvr 276, nbc12 100, **wric 0 (transient)**, vpm 20, richmonder 15, henrico citizen 15, rtd 39; 455 URLs → 7 candidates (36 RTD titles resolved).
+  - WRIC recovered by hand (WP API pages 1–3, 300 posts since 12/12): only in-locality new crash item was the 12/17 R84 follow-up; rest Powhatan ×2, Prince George, Albemarle, Nelson rockslide, R47/R80 already logged, national.
+  - Safety net: ~25 Google News queries (2× 429 retried) — nothing unlogged in-locality; Goochland Rt 288 fatality (WTVR 12/17, out of locality), FL St. Johns deputy I-95 (wire).
+  - `publish_map.sh`: built `incidents=85 (window=84, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), published **d3b50f4**, LIVE 85 matches. VRU 31, VDOT 28.
 
 - 2026-12-16 21:00 ET run (processed 12/15–12/16 articles, Wednesday): 9 candidates → **0 new rows**, all 9 skipped. Sheet unchanged at 85 incidents (84 tracked + 1 pre-window 2026-05-23; 86 grid rows).
   - Skips (9): Powhatan Genito Rd/Schroeder Rd two-fatality VSP crash ×2 outlets + RTD (out-of-locality); Gray wire ×4 (LA son-burns-mother, MS infant murder, KS Christmas-lights crash, TX school-bus acorn death); NBC12 Chesterfield basketball tournament honoring 2023 crash victims (memorial, not a new crash); Henrico Citizen "This Day in Henrico History" 1985 shooting; NBC12 Libbie Ave pedestrian-upgrade construction story (policy).
