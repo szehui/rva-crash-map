@@ -29,6 +29,13 @@ Archived from SKILL.md on 2026-12-19 (auto-cap: last 4 entries kept inline). New
 Archived from SKILL.md on 2026-12-20 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-21 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-22 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+Archived from SKILL.md on 2026-12-23 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+
+- 2026-12-19 21:00 ET run (processed 12/18–12/19 articles, Saturday): 16 candidates → **0 new rows**, all 16 skipped. Sheet unchanged at 85 incidents (84 tracked + 1 pre-window 2026-05-23; 86 grid rows).
+  - Skips (16): not traffic ×5 — Richmond 5000 blk Snead Ct shooting (WTVR + WRIC), Henrico W Broad St & Glenside Dr double-homicide charge (WRIC), swing recall, DeWalt saw-blade recall; out-of-locality ×1 — Goochland Patterson Ave/Route 288 ramp tree-crew worker struck by F-350 (WRIC); Gray wire/national ×10 (KY teen crash legacy fund, OH couple single bullet, KY wrestler Miami crash, MI deputies shot, KY officer/K-9 stabbing, Mangione sentencing ×2, FL raccoon daycare, Delphi appeal, LA police-chase crash).
+  - Stage 1 exit 0: wtvr 309, nbc12 100, wric 70, vpm 20, richmonder 15, henrico citizen 15, rtd 24; 543 URLs → 16 candidates (21 RTD titles resolved). No collector failures.
+  - Safety net: 10 Google News queries (1× "Sorry" rate-limit retried) — nothing unlogged in-locality; only scanner-only NewsBreak items (I-295 N near Pole Green Rd, church parking lot rollover in Mechanicsville) and out-of-locality (Prince George pedestrian, Goochland, Alexandria/NoVA).
+  - `publish_map.sh`: built `incidents=85 (window=84, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), PUBLISH no changes, LIVE 85 matches. VRU 31, VDOT 28.
 
 - 2026-12-18 21:00 ET run (processed 12/17–12/18 articles, Friday): 14 candidates → **0 new rows**, all 14 skipped. Sheet unchanged at 85 incidents (84 tracked + 1 pre-window 2026-05-23; 86 grid rows).
   - Skips (14): out-of-locality ×4 — Goochland Patterson Ave/Route 288 ramp tree-crew worker struck by F-350 (WTVR + NBC12, VSP), Prince George 10800 S Crater Rd pedestrian, Nelson County Route 250 detour/traffic-control after I-64 rockslide; not traffic ×4 — Hanover 1987 dumpster-newborn cold-case arrest (WTVR + NBC12), Henrico West Broad/Glenside double homicide (NBC12), Henrico Staunton Ave shots-fired; Gray wire ×5 (KS deputy sentencing, AZ murder-for-hire, MI teen stabbing, OH Rolls-Royce into police station, TN Sam's Club); policy ×1 (Henrico Citizen/Virginia Mercury speed & road-safety-laws advocacy).
