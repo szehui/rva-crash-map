@@ -2123,5 +2123,30 @@
   "district": "Bermuda",
   "vru": true,
   "road_owner": null
+ },
+ {
+  "row": 87,
+  "date": "2026-12-22",
+  "time": "~8:10 p.m.",
+  "location": "2700 block of Osborne Road (reported as Osbourne Road) near Route 1, between Wilton Drive and Perdue Avenue, Chesterfield County",
+  "locality": "Chesterfield County",
+  "what": "Chesterfield County Police were called to the 2700 block of Osbourne Road around 8:10 p.m. on Tuesday, Dec. 22 for a deadly motorcycle crash. Police said the motorcyclist was traveling north on Route 1 when he struck a vehicle and then fled west on Osbourne Road, where he ran off the left side of the roadway and crashed into a wooded area. He was pronounced dead; police said he had been attempting to flee the scene of a hit-and-run. Osbourne Road was closed between Wilton Drive and Perdue Avenue while police investigated. On Dec. 23, police identified him as Raymond A. Hicks, 48.",
+  "injuries": "0 (none reported; the motorcyclist died at the scene)",
+  "fatalities": "1 (Raymond A. Hicks, 48 \u2014 motorcyclist; identified by Chesterfield Police Dec. 23)",
+  "fatal_n": 1,
+  "inj_n": 0,
+  "severity": "fatal",
+  "sources": "WTVR CBS 6; NBC12 (WWBT); WRIC 8News; Richmond Times-Dispatch",
+  "links": "https://www.wtvr.com/news/local-news/chesterfield-county/motorcyclist-killed-following-crash-on-chesterfield-county-road; https://www.12onyourside.com/2026/12/23/motorcyclist-killed-chesterfield-crash-route-1/; https://www.12onyourside.com/2026/12/23/section-osbourne-road-closed-after-deadly-motorcycle-crash/; https://www.wric.com/news/local-news/chesterfield-county/deadly-motorcycle-crash-osborne/; https://www.wric.com/news/local-news/chesterfield-county/48-year-old-man-id-motorcycle-crash-cfield/; https://richmond.com/news/local/crime-courts/article_2f9fd56f-fa06-49a1-ab25-c840f1cd55de.html",
+  "lat": 37.36821,
+  "lon": -77.41951,
+  "approx": false,
+  "month": "2026-12",
+  "pre_window": false,
+  "geo_confidence": "surveyed",
+  "geo_how": "exact OSM address node 2700 Osborne Rd (OSM spelling; sources also print 'Osbourne Rd'), Chesterfield \u2014 exit off Route 1",
+  "district": "Bermuda",
+  "vru": true,
+  "road_owner": null
  }
 ]
