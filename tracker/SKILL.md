@@ -440,6 +440,19 @@ Checks every pin against OSM county/city polygons, and flags coordinates shared 
 with different locations. Both must report `none` before publishing. Boundary polygons are
 cached in `~/.hermes/state/va_locality_bounds.json`.
 
+**The boundary cache must hold stitched closed rings fetched by relation id.** Fixed
+2026-12-24: `fetch_bounds()` queried by name regex (`^(...|Richmond)$`) and stored each
+outer *way* as its own ring, so "Richmond" resolved to Richmond, PEI (the City of Richmond
+polygon was missing entirely) and counties arrived as 20–50 border fragments — 86 of 88
+pins matched zero or two polygons, i.e. the audit was answering at random and had never
+actually validated a Richmond pin. `BOUND_RELS` + `stitch()` in `locality_audit.py` now
+fetch each relation by id and chain its outer ways into one closed ring. With real polygons
+the audit immediately caught a long-published wrong-county pin: R56 (Creighton Rd) had been
+anchored at the Creighton Rd x I-295 crossing, which OSM puts ~200 m inside Hanover; the
+crash is Henrico PD's, at the county line, so the anchor moved 40 m inside the line.
+When a flag looks wrong, test the point against the Richmond ring directly before editing —
+a pin that is truly in the city must not be "fixed" to satisfy a broken polygon.
+
 Known limit: the audit catches wrong county and collapsed coordinates, not a pin 300 m
 down the right road. Verifying that still needs eyes — use `?nocluster=1&lat=&lon=&z=` and
 a headless screenshot. Cheap numeric proxy: compare the build's `by district:` line before and
@@ -620,12 +633,6 @@ one line, collector counts, map result. Detail (victim names, every rejected URL
 per-source forensics) belongs in the run log or the sheet, not here.
 
 
-- 2026-12-20 21:00 ET run (processed 12/19–12/20 articles, Sunday): 4 candidates → **0 new rows**, all 4 skipped. Sheet unchanged at 85 incidents (84 tracked + 1 pre-window 2026-05-23; 86 grid rows).
-  - Skips (4): not traffic ×3 — Richmond 2500 blk Bethel St shooting (WTVR + NBC12 + WRIC, one incident); Gray wire ×1 — St. Louis/Scott AFB airman guilty in 2025 wrong-way I-64 (MO) crash.
-  - Stage 1 exit 0: wtvr 313, nbc12 100, wric 33, vpm 20, richmonder 15, henrico citizen 15, rtd 27; 513 URLs → 4 candidates (24 RTD titles resolved). No collector failures.
-  - Safety net: 16 Google News queries (8× 429 retried after backoff) — nothing unlogged in-locality; the two apparent local hits were **Chesterfield NH** (Newport Dispatch 12/18 Route 9 bridge 3-vehicle, 2 women injured — Cheshire County NH) and a 2025-12 (already-logged, year-old) Valentine Museum Bill Martin crash story Google re-indexed. Rest Toronto Richmond Hill / SF Richmond District / Richmond Register KY / UK football.
-  - `publish_map.sh`: built `incidents=85 (window=84, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), PUBLISH no changes, LIVE 85 matches. VRU 31, VDOT 28.
-
 - 2026-12-21 21:00 ET run (processed 12/20–12/21 articles, Monday): 21 candidates → **0 new rows**, all 21 skipped. Sheet unchanged at 85 incidents (84 tracked + 1 pre-window 2026-05-23; 86 grid rows).
   - Skips (21): out-of-locality ×7 — Caroline County Tidewater Trail/Hazelwood Ln fatal (WTVR + NBC12 + WRIC, same case), King George Windsor Dr/Tetotum Rd fatal, Louisa County 11/25 School Bus Rd triple fatal ID'd (WTVR + WRIC), Temple TX pedestrian (Gray), Kansas City Ring-cam rollover (WRIC wire); not traffic ×12 — Henrico 5000 blk Nine Mile Rd Crafty Crab restaurant shooting (NBC12), Richmond 2500 blk Bethel St shooting (WRIC, already skipped 12/20), Chesterfield 2022 Marcus Johnson cold case, GoMacro recall ×2, Johnson Injury Firm advertorial, St. John's Church reenactment, House prediction-market bill, FAA AI ATC, Gray wire FL intruder shooting + MS shooting, Richmond.com holiday-home-injuries advertorial; policy/enforcement ×2 — Hanover Beaverdam Rd speed enforcement operation (WRIC), NBC12 Va. traffic-law-gaps advocacy.
   - Stage 1 exit 0: wtvr 327, nbc12 100, wric 78, vpm 20, richmonder 15, henrico citizen 15, rtd 102; 647 URLs → 21 candidates (95 RTD titles resolved). No collector failures.
@@ -645,6 +652,15 @@ per-source forensics) belongs in the run log or the sheet, not here.
   - Safety net: 16 Google News queries (3× 429 retried) — only the row-70 follow-up (WTVR "Driver charged in deadly Chesterfield hit-and-run", already linked) plus out-of-locality (Caroline/Louisa/Petersburg/Mecklenburg/Prince George's/Fredericksburg); Hoodline had no findable URL (404 guess, skipped).
   - Anchor: `ROW_ANCHORS[87]` = exact OSM node 2700 Osborne Rd (37.36821, -77.41951, surveyed); OSM spells it "Osborne", outlets "Osbourne".
   - `publish_map.sh`: built `incidents=86 (window=85, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), PUBLISH 204630c, LIVE 86 matches. VRU 32, VDOT 28.
+
+- 2026-12-24 21:00 ET run (processed 12/23–12/24 articles, Thursday): 11 candidates → **2 new rows** (88, 89). Sheet now 88 incidents (87 tracked + 1 pre-window 2026-05-23; 89 grid rows).
+  - New R88: 2026-12-23 ~8:40 p.m., Midlothian Turnpike & Greshamwood Place, Richmond — pedestrian hit-and-run, victim pronounced dead at scene, driver reportedly fled (WTVR only; VSI-sourced, no second outlet yet). Anchor = OSM shared node (37.50183, -77.52234), District 9.
+  - New R89: 2026-12-24 ~1 p.m., Nine Mile Road & Dabbs House Road, Henrico — two-vehicle crash, one car cut a power pole in half, ~481 customers out per Dominion (NBC12 + WRIC; both crews saw it). Anchor = OSM shared node (37.54140, -77.38190), Varina.
+  - Skips (9): not traffic ×5 — Henrico Brookley Rd house fire (WRIC), Petersburg motorcycle-club bike giveaway (WTVR), Gray wire (Cincinnati PS5 killing, Santa Ana cold case, Colorado 1970 cold case); out-of-locality ×3 — Georgia 4-dead head-on (Gray), Afton Route 250/151 VDOT roundabout changes, I-95 MM 120 Spotsylvania motorcycle pursuit crash (RTD/Fox5/DC News Now).
+  - Stage 1 exit 0: wtvr 366, nbc12 100, wric 73, vpm 20, richmonder 15, henrico citizen 15, rtd 65; 644 URLs → 11 candidates (63 RTD titles resolved). WRIC body 403s as usual. No collector failures.
+  - Safety net: 12 Google News queries — nothing unlogged in-locality (I-95 chase crash was MM 120 Spotsylvania; rest out-of-area).
+  - **Audit bug fixed:** the boundary cache had a PEI "Richmond" (no City of Richmond polygon) and per-way border fragments; 86/88 pins matched 0 or 2 polygons. Rebuilt via `BOUND_RELS` + `stitch()`; the honest polygons then flagged R56 (Creighton Rd) as a Hanover pin — re-anchored 40 m inside the Henrico line, district Varina.
+  - `publish_map.sh`: built `incidents=88 (window=87, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), PUBLISH 7f7cbc6, LIVE 88 matches. VRU 33, VDOT 29.
 
 ## Police-report lookup — stage 3 (added 2026-09-18)
 - Script: `scripts/police_report_lookup.py --days 40` — fetches BOTH portals, scores

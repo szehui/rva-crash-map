@@ -47,6 +47,20 @@ LOCALITY_NAMES = {
     "Charles City County": "Charles City County",
 }
 
+# OSM relation id (and Wikidata Q) for each boundary — fetched by id, never by name.
+# Fetching by name regex matched Richmond, PEI (admin_level 8) instead of Richmond, VA, and
+# stored each outer *way* as its own "ring", so a county border arrived as 20-50 fragments
+# and point-in-polygon answered almost at random (2026-12-24: 86 of 88 pins matched zero or
+# two polygons). Both bugs are fixed here: id lookup + stitching outer ways into closed rings.
+BOUND_RELS = {
+    "Richmond": (3864712, "Q43421"),
+    "Henrico County": (3070728, "Q341639"),
+    "Chesterfield County": (2534172, "Q340608"),
+    "Hanover County": (2534182, "Q341679"),
+    "New Kent County": (2534194, "Q337270"),
+    "Charles City County": (2534170, "Q337348"),
+}
+
 
 def overpass(query, timeout=120):
     data = urllib.parse.urlencode({"data": query}).encode()
@@ -61,25 +75,50 @@ def overpass(query, timeout=120):
     raise RuntimeError(f"overpass failed: {last}")
 
 
+def stitch(ways):
+    """Chain open ways into closed rings. Each way is [(lat, lon), ...]."""
+    segs = [list(w) for w in ways if len(w) >= 2]
+    rings = []
+    while segs:
+        cur = segs.pop(0)
+        changed = True
+        while cur[0] != cur[-1] and changed:
+            changed = False
+            for i, s in enumerate(segs):
+                if s[0] == cur[-1]:
+                    cur += s[1:]; segs.pop(i); changed = True; break
+                if s[-1] == cur[-1]:
+                    cur += list(reversed(s))[1:]; segs.pop(i); changed = True; break
+                if s[-1] == cur[0]:
+                    cur = s[:-1] + cur; segs.pop(i); changed = True; break
+                if s[0] == cur[0]:
+                    cur = list(reversed(s))[:-1] + cur; segs.pop(i); changed = True; break
+        if len(cur) >= 4:
+            if cur[0] != cur[-1]:
+                print(f"WARN: unclosed boundary ring ({len(cur)} pts) — point-in-polygon "
+                      f"results near it are unreliable")
+            rings.append(cur)
+    return rings
+
+
 def fetch_bounds():
-    """Download admin boundary polygons for the tracked localities."""
-    names = "|".join(LOCALITY_NAMES.values())
-    q = f"""[out:json][timeout:120];
-relation["boundary"="administrative"]["admin_level"~"6|8"]["name"~"^({names})$"];
-out geom;"""
-    els = overpass(q)["elements"]
+    """Download admin boundary polygons for the tracked localities, as closed rings."""
     out = {}
-    for el in els:
-        name = el["tags"].get("name")
-        rings = []
+    for name, (rel_id, qid) in BOUND_RELS.items():
+        q = f"[out:json][timeout:180];relation({rel_id});out geom;"
+        els = overpass(q)["elements"]
+        if not els:
+            raise RuntimeError(f"relation {rel_id} ({name}, {qid}) not returned")
+        el = els[0]
+        ways = []
         for m in el.get("members", []):
             if m.get("role") != "outer" or "geometry" not in m:
                 continue
-            ring = [(p["lat"], p["lon"]) for p in m["geometry"]]
-            if len(ring) >= 4:
-                rings.append(ring)
-        if rings:
-            out[name] = rings
+            ways.append([(p["lat"], p["lon"]) for p in m["geometry"]])
+        rings = stitch(ways)
+        if not rings:
+            raise RuntimeError(f"{name}: no outer geometry on relation {rel_id}")
+        out[name] = rings
     json.dump(out, open(BOUNDS, "w"))
     return out
 

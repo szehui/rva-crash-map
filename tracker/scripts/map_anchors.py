@@ -28,6 +28,8 @@ ANCHORS_PATH = os.path.expanduser("~/.hermes/state/rva_map_row_anchors.json")
 #             "interpolated" (mile-marker interpolation between OSM junctions)
 #             "midpoint" (vague source: corridor midpoint inside the locality)
 ROW_ANCHORS = {
+    89: (37.54140, -77.38190, "surveyed", "OSM shared intersection node Nine Mile Rd x Dabbs House Rd, Henrico (gap 0.0 m)"),
+    88: (37.50183, -77.52234, "surveyed", "OSM shared intersection node Midlothian Tpke x Greshamwood Pl, Richmond (gap 0.0 m)"),
     87: (37.36821, -77.41951, "surveyed", "exact OSM address node 2700 Osborne Rd (OSM spelling; sources also print 'Osbourne Rd'), Chesterfield — exit off Route 1"),
     86: (37.36628, -77.44065, "surveyed", "OSM shared intersection node Old Centralia Rd x Wood Dale Rd (gap 0.0 m)"),
     85: (37.34855, -77.35674, "approximate", "OSM shared node VA-10 East Hundred Rd x Rivers Bend Blvd (gap 0.0 m); source places the fleeing SUV's breakdown at this intersection, with the collision on eastbound Route 10"),
@@ -95,7 +97,7 @@ ROW_ANCHORS = {
     51: (37.73314, -77.47100, "surveyed", "Census address 12100 Washington Hwy, Ashland"),
     52: (37.30708, -77.39521, "interpolated", "I-95 MM 57.9, bracketed by OSM exits 54 and 58"),
     55: (37.66313, -77.62990, "surveyed", "I-64 x N Gayton Rd overpass geometry (article cites MM 176.3; OSM exits 177/178 are coincident, so the named cross street is the more reliable anchor)"),
-    56: (37.58113, -77.32882, "surveyed", "Creighton Rd x I-295 geometry"),
+    56: (37.57566, -77.33741, "approximate", "Creighton Rd 40 m inside the Henrico/Hanover line (OSM boundary crosses Creighton Rd at 37.57575, -77.33697). The I-295 interchange sits ~200 m NE, just inside Hanover, so the old 'Creighton Rd x I-295' point landed in the wrong county; VSI says the pursuit ended 'on Creighton Road in the area of the Interstate 295 interchange' and Henrico PD ran the case, so the pin stays on Creighton Rd on the Henrico side of the line"),
     58: (37.44748, -77.42320, "interpolated", "I-95 MM 67, bracketed by OSM exits 62 and 69"),
     59: (37.54702, -77.43034, "surveyed", "I-95 x N 7th St geometry"),
     61: (37.37801, -77.40910, "surveyed", "VA-288 x I-95 geometry"),
@@ -110,6 +112,8 @@ ROW_ANCHORS = {
 
 # Fallback matching when row numbers shift: (row, location substring)
 ROW_LOCATION_HINTS = {
+    89: "Dabbs House Road",
+    88: "Greshamwood Place",
     87: "2700 block of Osborne Road",
     86: "Old Centralia Road and Wood Dale",
     85: "Rivers Bend Boulevard, Chester",

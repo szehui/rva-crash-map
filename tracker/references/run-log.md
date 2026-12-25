@@ -30,6 +30,13 @@ Archived from SKILL.md on 2026-12-20 (auto-cap: last 4 entries kept inline). New
 Archived from SKILL.md on 2026-12-21 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-22 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-23 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+Archived from SKILL.md on 2026-12-24 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+
+- 2026-12-20 21:00 ET run (processed 12/19–12/20 articles, Sunday): 4 candidates → **0 new rows**, all 4 skipped. Sheet unchanged at 85 incidents (84 tracked + 1 pre-window 2026-05-23; 86 grid rows).
+  - Skips (4): not traffic ×3 — Richmond 2500 blk Bethel St shooting (WTVR + NBC12 + WRIC, one incident); Gray wire ×1 — St. Louis/Scott AFB airman guilty in 2025 wrong-way I-64 (MO) crash.
+  - Stage 1 exit 0: wtvr 313, nbc12 100, wric 33, vpm 20, richmonder 15, henrico citizen 15, rtd 27; 513 URLs → 4 candidates (24 RTD titles resolved). No collector failures.
+  - Safety net: 16 Google News queries (8× 429 retried after backoff) — nothing unlogged in-locality; the two apparent local hits were **Chesterfield NH** (Newport Dispatch 12/18 Route 9 bridge 3-vehicle, 2 women injured — Cheshire County NH) and a 2025-12 (already-logged, year-old) Valentine Museum Bill Martin crash story Google re-indexed. Rest Toronto Richmond Hill / SF Richmond District / Richmond Register KY / UK football.
+  - `publish_map.sh`: built `incidents=85 (window=84, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), PUBLISH no changes, LIVE 85 matches. VRU 31, VDOT 28.
 
 - 2026-12-19 21:00 ET run (processed 12/18–12/19 articles, Saturday): 16 candidates → **0 new rows**, all 16 skipped. Sheet unchanged at 85 incidents (84 tracked + 1 pre-window 2026-05-23; 86 grid rows).
   - Skips (16): not traffic ×5 — Richmond 5000 blk Snead Ct shooting (WTVR + WRIC), Henrico W Broad St & Glenside Dr double-homicide charge (WRIC), swing recall, DeWalt saw-blade recall; out-of-locality ×1 — Goochland Patterson Ave/Route 288 ramp tree-crew worker struck by F-350 (WRIC); Gray wire/national ×10 (KY teen crash legacy fund, OH couple single bullet, KY wrestler Miami crash, MI deputies shot, KY officer/K-9 stabbing, Mangione sentencing ×2, FL raccoon daycare, Delphi appeal, LA police-chase crash).
