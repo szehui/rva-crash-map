@@ -1788,8 +1788,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -77.32882,
-     37.58113
+     -77.33741,
+     37.57566
     ]
    },
    "properties": {
@@ -1806,12 +1806,12 @@
     "severity": "injury",
     "sources": "WTVR CBS 6; WRIC 8News; Henrico Citizen",
     "links": "https://www.wtvr.com/news/local-news/henrico-county/vsi-henrico-police-chase-nov-11-2026; https://www.wric.com/news/local-news/henrico-county/pursuit-crash-creighton-road-hanover-line/; https://www.henricocitizen.com/henrico-police-chase-ends-in-life-threatening-crash/",
-    "approx": false,
+    "approx": true,
     "month": "2026-11",
     "pre_window": false,
-    "geo_confidence": "surveyed",
-    "geo_how": "Creighton Rd x I-295 geometry",
-    "district": "unattributed",
+    "geo_confidence": "approximate",
+    "geo_how": "Creighton Rd 40 m inside the Henrico/Hanover line (OSM boundary crosses Creighton Rd at 37.57575, -77.33697). The I-295 interchange sits ~200 m NE, just inside Hanover, so the old 'Creighton Rd x I-295' point landed in the wrong county; VSI says the pursuit ended 'on Creighton Road in the area of the Interstate 295 interchange' and Henrico PD ran the case, so the pin stays on Creighton Rd on the Henrico side of the line",
+    "district": "Varina",
     "vru": false,
     "road_owner": null
    }
