@@ -2838,6 +2838,72 @@
     "vru": true,
     "road_owner": null
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -77.52234,
+     37.50183
+    ]
+   },
+   "properties": {
+    "row": 88,
+    "date": "2026-12-23",
+    "time": "~8:40 p.m.",
+    "location": "Midlothian Turnpike & Greshamwood Place, Richmond",
+    "locality": "City of Richmond",
+    "what": "Pedestrian hit-and-run: Virginia Statewide Incidents sources say a pedestrian is dead following a crash on Midlothian Turnpike at Greshamwood Place in Richmond, reported around 8:40 p.m. on Wednesday, Dec. 23. The victim was pronounced dead at the scene, and the driver reportedly fled. Eastbound lanes of Midlothian Turnpike were closed at Chippenham Parkway while the investigation continued.",
+    "injuries": "0 (none reported; the pedestrian died at the scene)",
+    "fatalities": "1 (pedestrian; not yet identified)",
+    "fatal_n": 1,
+    "inj_n": 0,
+    "severity": "fatal",
+    "sources": "WTVR CBS 6",
+    "links": "https://www.wtvr.com/news/local-news/richmond/pedestrian-killed-following-crash-on-midlothian-turnpike-in-richmond",
+    "approx": false,
+    "month": "2026-12",
+    "pre_window": false,
+    "geo_confidence": "surveyed",
+    "geo_how": "OSM shared intersection node Midlothian Tpke x Greshamwood Pl, Richmond (gap 0.0 m)",
+    "district": "District 9",
+    "vru": true,
+    "road_owner": "VDOT"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -77.3819,
+     37.5414
+    ]
+   },
+   "properties": {
+    "row": 89,
+    "date": "2026-12-24",
+    "time": "~1 p.m. (Thursday afternoon)",
+    "location": "Nine Mile Road & Dabbs House Road, Henrico County",
+    "locality": "Henrico County",
+    "what": "Two-vehicle crash near the intersection of Dabbs House and Nine Mile roads in Henrico on Thursday afternoon, Dec. 24. NBC12 crews saw one of the cars cut a power pole in half; WRIC reported one vehicle hit a power pole along Nine Mile Road, leaving about 481 homes and businesses in the county\u2019s Windsor Place area without power as of about 1 p.m. per Dominion Energy\u2019s outage map (the utility estimated restoration between 3 and 8 p.m.). Both outlets\u2019 crews happened to be in the area and saw the crash; 8News said it asked Henrico County Police for further information.",
+    "injuries": "0 (none reported)",
+    "fatalities": "0 (none reported)",
+    "fatal_n": 0,
+    "inj_n": 0,
+    "severity": "property",
+    "sources": "NBC12 (WWBT); WRIC 8News",
+    "links": "https://www.12onyourside.com/2026/12/24/nearly-500-without-power-after-crash-near-nine-mile-road/; https://www.wric.com/news/local-news/henrico-county/power-outage-henrico-dec-24-2026-crash/",
+    "approx": false,
+    "month": "2026-12",
+    "pre_window": false,
+    "geo_confidence": "surveyed",
+    "geo_how": "OSM shared intersection node Nine Mile Rd x Dabbs House Rd, Henrico (gap 0.0 m)",
+    "district": "Varina",
+    "vru": false,
+    "road_owner": null
+   }
   }
  ]
 }
