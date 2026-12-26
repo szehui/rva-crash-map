@@ -28,6 +28,7 @@ ANCHORS_PATH = os.path.expanduser("~/.hermes/state/rva_map_row_anchors.json")
 #             "interpolated" (mile-marker interpolation between OSM junctions)
 #             "midpoint" (vague source: corridor midpoint inside the locality)
 ROW_ANCHORS = {
+    90: (37.44200, -77.47448, "approximate", "Chippenham Parkway (VA-150) ~245 m north of the Hopkins Rd overpass, midpoint of the two carriageways; OSM closest approach Chippenham Pkwy x Hopkins Rd = 37.44075,-77.47226 (gap 32.8 m, grade-separated). Sources say 'on Chippenham Parkway just north of Hopkins Road'"),
     89: (37.54140, -77.38190, "surveyed", "OSM shared intersection node Nine Mile Rd x Dabbs House Rd, Henrico (gap 0.0 m)"),
     88: (37.50183, -77.52234, "surveyed", "OSM shared intersection node Midlothian Tpke x Greshamwood Pl, Richmond (gap 0.0 m)"),
     87: (37.36821, -77.41951, "surveyed", "exact OSM address node 2700 Osborne Rd (OSM spelling; sources also print 'Osbourne Rd'), Chesterfield — exit off Route 1"),
@@ -112,6 +113,7 @@ ROW_ANCHORS = {
 
 # Fallback matching when row numbers shift: (row, location substring)
 ROW_LOCATION_HINTS = {
+    90: "Chippenham Parkway (Route 150) just north of Hopkins",
     89: "Dabbs House Road",
     88: "Greshamwood Place",
     87: "2700 block of Osborne Road",

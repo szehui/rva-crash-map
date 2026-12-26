@@ -31,6 +31,13 @@ Archived from SKILL.md on 2026-12-21 (auto-cap: last 4 entries kept inline). New
 Archived from SKILL.md on 2026-12-22 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-23 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-24 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+Archived from SKILL.md on 2026-12-25 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+
+- 2026-12-21 21:00 ET run (processed 12/20–12/21 articles, Monday): 21 candidates → **0 new rows**, all 21 skipped. Sheet unchanged at 85 incidents (84 tracked + 1 pre-window 2026-05-23; 86 grid rows).
+  - Skips (21): out-of-locality ×7 — Caroline County Tidewater Trail/Hazelwood Ln fatal (WTVR + NBC12 + WRIC, same case), King George Windsor Dr/Tetotum Rd fatal, Louisa County 11/25 School Bus Rd triple fatal ID'd (WTVR + WRIC), Temple TX pedestrian (Gray), Kansas City Ring-cam rollover (WRIC wire); not traffic ×12 — Henrico 5000 blk Nine Mile Rd Crafty Crab restaurant shooting (NBC12), Richmond 2500 blk Bethel St shooting (WRIC, already skipped 12/20), Chesterfield 2022 Marcus Johnson cold case, GoMacro recall ×2, Johnson Injury Firm advertorial, St. John's Church reenactment, House prediction-market bill, FAA AI ATC, Gray wire FL intruder shooting + MS shooting, Richmond.com holiday-home-injuries advertorial; policy/enforcement ×2 — Hanover Beaverdam Rd speed enforcement operation (WRIC), NBC12 Va. traffic-law-gaps advocacy.
+  - Stage 1 exit 0: wtvr 327, nbc12 100, wric 78, vpm 20, richmonder 15, henrico citizen 15, rtd 102; 647 URLs → 21 candidates (95 RTD titles resolved). No collector failures.
+  - Safety net: 25 Google News queries + 12 site:/locality queries — nothing unlogged in-locality; only scanner-only NewsBreak items (I-295 N near Pole Green Rd, church parking lot rollover in Mechanicsville, disabled vehicle Willow Brook) and re-indexed year-old Valentine Museum Bill Martin story. Rest Richmond CA/TX/MN/Queens, Chesterfield NH, Chesterfield UK football.
+  - `publish_map.sh`: built `incidents=85 (window=84, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), PUBLISH no changes, LIVE 85 matches. VRU 31, VDOT 28.
 
 - 2026-12-20 21:00 ET run (processed 12/19–12/20 articles, Sunday): 4 candidates → **0 new rows**, all 4 skipped. Sheet unchanged at 85 incidents (84 tracked + 1 pre-window 2026-05-23; 86 grid rows).
   - Skips (4): not traffic ×3 — Richmond 2500 blk Bethel St shooting (WTVR + NBC12 + WRIC, one incident); Gray wire ×1 — St. Louis/Scott AFB airman guilty in 2025 wrong-way I-64 (MO) crash.
