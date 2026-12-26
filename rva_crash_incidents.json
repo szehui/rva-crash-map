@@ -2198,5 +2198,30 @@
   "district": "Varina",
   "vru": false,
   "road_owner": null
+ },
+ {
+  "row": 90,
+  "date": "2026-12-25",
+  "time": "~6:38 a.m.",
+  "location": "Chippenham Parkway (Route 150) just north of Hopkins Road, Chesterfield County",
+  "locality": "Chesterfield County",
+  "what": "Fire engine struck: Chesterfield Fire and EMS Engine 203 was parked at the scene of an earlier crash on Chippenham Parkway just north of Hopkins Road when a vehicle struck the engine at a high rate of speed. One person in the striking vehicle was trapped and had to be extricated by firefighters, and the engine sustained significant damage and had to be towed from the scene. Virginia State Police are investigating; Chesterfield Fire and EMS reminded drivers of Virginia's Move Over law, and WRIC noted the crash came weeks after two people were killed when a sedan hit a Hanover County Fire and EMS truck on I-95 on Nov. 27.",
+  "injuries": "2 (both in the striking vehicle: one taken to the hospital with serious but non-life-threatening injuries, one with non-life-threatening injuries; no firefighters hurt)",
+  "fatalities": "0 (none reported)",
+  "fatal_n": 0,
+  "inj_n": 2,
+  "severity": "injury",
+  "sources": "WTVR CBS 6; NBC12 (WWBT); WRIC 8News; Richmond Times-Dispatch",
+  "links": "https://www.wtvr.com/news/local-news/chesterfield-fire-engine-struck-dec-25-2026; https://www.12onyourside.com/2026/12/25/fire-engine-struck-chippenham-parkway/; https://www.wric.com/news/local-news/chesterfield-county/2-hurt-fire-truck-crash-chippenham/; https://richmond.com/news/local/article_f2e60c9e-5e5a-4b12-806b-510ec53f4ef0.html",
+  "lat": 37.442,
+  "lon": -77.47448,
+  "approx": true,
+  "month": "2026-12",
+  "pre_window": false,
+  "geo_confidence": "approximate",
+  "geo_how": "Chippenham Parkway (VA-150) ~245 m north of the Hopkins Rd overpass, midpoint of the two carriageways; OSM closest approach Chippenham Pkwy x Hopkins Rd = 37.44075,-77.47226 (gap 32.8 m, grade-separated). Sources say 'on Chippenham Parkway just north of Hopkins Road'",
+  "district": "Dale",
+  "vru": false,
+  "road_owner": null
  }
 ]
