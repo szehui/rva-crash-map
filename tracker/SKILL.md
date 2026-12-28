@@ -633,14 +633,6 @@ one line, collector counts, map result. Detail (victim names, every rejected URL
 per-source forensics) belongs in the run log or the sheet, not here.
 
 
-- 2026-12-23 21:00 ET run (processed 12/22–12/23 articles, Wednesday): 22 candidates → **1 new row** (row 87). Sheet now 86 incidents (85 tracked + 1 pre-window 2026-05-23; 87 grid rows).
-  - New: 2026-12-22 ~8:10 p.m., 2700 block of Osborne (Osbourne) Road near Route 1, Chesterfield — motorcyclist Raymond A. Hicks, 48, struck a vehicle on Route 1, fled west on Osbourne Rd, ran off the road into a wooded area and died. Sources WTVR/NBC12/WRIC/RTD (6 links, 6 articles merged into one row).
-  - Skips (16): out-of-locality/wire ×7 — Phenix City AL (Gray), Fairfax I-495 (Gray), Albemarle Plank Rd tractor-trailer, Spotsylvania I-95 two-motorcycle, Caroline County Richmond Turnpike truck driver, Buckingham Cartersville Rd SUV, Missouri excavator shooting (KTVI wire); not traffic ×9 — TX warehouse collapse, OH Bronco CO deaths, ND I-94 marijuana, Nashville stabbing, NY bowling-pin explosion (all Gray), Henrico Glenside confession + Brook Rd shooting, MERS-CoV, RTD air-traffic-controller feature.
-  - Stage 1 exit 0: wtvr 353, nbc12 100, wric 107, vpm 20, richmonder 15, henrico citizen 15, rtd 95; 695 URLs → 22 candidates (90 RTD titles resolved). WRIC body 403s as usual (description used). No collector failures.
-  - Safety net: 16 Google News queries (3× 429 retried) — only the row-70 follow-up (WTVR "Driver charged in deadly Chesterfield hit-and-run", already linked) plus out-of-locality (Caroline/Louisa/Petersburg/Mecklenburg/Prince George's/Fredericksburg); Hoodline had no findable URL (404 guess, skipped).
-  - Anchor: `ROW_ANCHORS[87]` = exact OSM node 2700 Osborne Rd (37.36821, -77.41951, surveyed); OSM spells it "Osborne", outlets "Osbourne".
-  - `publish_map.sh`: built `incidents=86 (window=85, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), PUBLISH 204630c, LIVE 86 matches. VRU 32, VDOT 28.
-
 - 2026-12-24 21:00 ET run (processed 12/23–12/24 articles, Thursday): 11 candidates → **2 new rows** (88, 89). Sheet now 88 incidents (87 tracked + 1 pre-window 2026-05-23; 89 grid rows).
   - New R88: 2026-12-23 ~8:40 p.m., Midlothian Turnpike & Greshamwood Place, Richmond — pedestrian hit-and-run, victim pronounced dead at scene, driver reportedly fled (WTVR only; VSI-sourced, no second outlet yet). Anchor = OSM shared node (37.50183, -77.52234), District 9.
   - New R89: 2026-12-24 ~1 p.m., Nine Mile Road & Dabbs House Road, Henrico — two-vehicle crash, one car cut a power pole in half, ~481 customers out per Dominion (NBC12 + WRIC; both crews saw it). Anchor = OSM shared node (37.54140, -77.38190), Varina.
@@ -662,6 +654,12 @@ per-source forensics) belongs in the run log or the sheet, not here.
   - Stage 1 exit 0: wtvr 375, nbc12 100, wric 24, vpm 20, richmonder 15, henrico citizen 15, rtd 34; 573 URLs → 6 candidates (28 RTD titles resolved). WRIC body 403s as usual (description used). No collector failures.
   - Safety net: 15 Google News queries (1× 429) — nothing unlogged in-locality; repeats of rows 88/90 plus out-of-locality (Fredericksburg I-95 MM 120, Caroline County, Prince George's MD, Norfolk I-64).
   - `publish_map.sh`: built `incidents=89 (window=88, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), PUBLISH 28c7069, LIVE 89 matches. VRU 33, VDOT 29.
+
+- 2026-12-27 21:00 ET run (processed 12/26–12/27 articles, Sunday): 5 candidates → **0 new rows**, 5 skipped. Sheet stays 89 incidents (88 tracked + 1 pre-window 2026-05-23; 90 grid rows); **row 88 enriched** — RTD "Arrest made in deadly hit-and-run on Midlothian Turnpike" merged in (Sources + Richmond Times-Dispatch, +1 link).
+  - Skips (5): row-88 follow-ups ×2 — WTVR "Teen arrested in hit-and-run..." (already covered), RTD arrest story (link merged, not a new row); out-of-locality/wire ×2 — Covington KY e-bike (WXIX/Gray), Fulton County IL ATV (WEEK/Gray); not traffic ×1 — WRIC Henrico Mechanicsville Tpke vape-shop shooting.
+  - Stage 1 exit 0: wtvr 382, nbc12 100, wric 23, vpm 20, richmonder 15, henrico citizen 15, rtd 27; 572 URLs → 5 candidates (27 RTD titles resolved). WRIC body 403s as usual (description used). No collector failures.
+  - Safety net: 22 Google News queries (1× 429 retried) — nothing unlogged in-locality; only NewsBreak scanner-only Mechanicsville items (12/26 Creighton Rd car-into-tree, 12/25 I-295 off-road, no injuries) from none of the 7 tracked outlets, plus out-of-area (Fredericksburg I-95, Prince George's MD, Richmond Hill ON, NJ). NewsBreak Google-News links do not resolve without JS — skip them, they are not a tracked source.
+  - `publish_map.sh`: built `incidents=89 (window=88, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), PUBLISH 7296083, LIVE 89 matches. VRU 33, VDOT 29.
 
 ## Police-report lookup — stage 3 (added 2026-09-18)
 - Script: `scripts/police_report_lookup.py --days 40` — fetches BOTH portals, scores
