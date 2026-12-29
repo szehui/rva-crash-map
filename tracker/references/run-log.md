@@ -34,6 +34,16 @@ Archived from SKILL.md on 2026-12-24 (auto-cap: last 4 entries kept inline). New
 Archived from SKILL.md on 2026-12-25 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-26 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-27 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+Archived from SKILL.md on 2026-12-28 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+
+- 2026-12-24 21:00 ET run (processed 12/23–12/24 articles, Thursday): 11 candidates → **2 new rows** (88, 89). Sheet now 88 incidents (87 tracked + 1 pre-window 2026-05-23; 89 grid rows).
+  - New R88: 2026-12-23 ~8:40 p.m., Midlothian Turnpike & Greshamwood Place, Richmond — pedestrian hit-and-run, victim pronounced dead at scene, driver reportedly fled (WTVR only; VSI-sourced, no second outlet yet). Anchor = OSM shared node (37.50183, -77.52234), District 9.
+  - New R89: 2026-12-24 ~1 p.m., Nine Mile Road & Dabbs House Road, Henrico — two-vehicle crash, one car cut a power pole in half, ~481 customers out per Dominion (NBC12 + WRIC; both crews saw it). Anchor = OSM shared node (37.54140, -77.38190), Varina.
+  - Skips (9): not traffic ×5 — Henrico Brookley Rd house fire (WRIC), Petersburg motorcycle-club bike giveaway (WTVR), Gray wire (Cincinnati PS5 killing, Santa Ana cold case, Colorado 1970 cold case); out-of-locality ×3 — Georgia 4-dead head-on (Gray), Afton Route 250/151 VDOT roundabout changes, I-95 MM 120 Spotsylvania motorcycle pursuit crash (RTD/Fox5/DC News Now).
+  - Stage 1 exit 0: wtvr 366, nbc12 100, wric 73, vpm 20, richmonder 15, henrico citizen 15, rtd 65; 644 URLs → 11 candidates (63 RTD titles resolved). WRIC body 403s as usual. No collector failures.
+  - Safety net: 12 Google News queries — nothing unlogged in-locality (I-95 chase crash was MM 120 Spotsylvania; rest out-of-area).
+  - **Audit bug fixed:** the boundary cache had a PEI "Richmond" (no City of Richmond polygon) and per-way border fragments; 86/88 pins matched 0 or 2 polygons. Rebuilt via `BOUND_RELS` + `stitch()`; the honest polygons then flagged R56 (Creighton Rd) as a Hanover pin — re-anchored 40 m inside the Henrico line, district Varina.
+  - `publish_map.sh`: built `incidents=88 (window=87, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), PUBLISH 7f7cbc6, LIVE 88 matches. VRU 33, VDOT 29.
 
 - 2026-12-23 21:00 ET run (processed 12/22–12/23 articles, Wednesday): 22 candidates → **1 new row** (row 87). Sheet now 86 incidents (85 tracked + 1 pre-window 2026-05-23; 87 grid rows).
   - New: 2026-12-22 ~8:10 p.m., 2700 block of Osborne (Osbourne) Road near Route 1, Chesterfield — motorcyclist Raymond A. Hicks, 48, struck a vehicle on Route 1, fled west on Osbourne Rd, ran off the road into a wooded area and died. Sources WTVR/NBC12/WRIC/RTD (6 links, 6 articles merged into one row).
