@@ -633,13 +633,6 @@ one line, collector counts, map result. Detail (victim names, every rejected URL
 per-source forensics) belongs in the run log or the sheet, not here.
 
 
-- 2026-12-25 21:00 ET run (processed 12/24–12/25 articles, Friday/Christmas): 10 candidates → **1 new row** (90). Sheet now 89 incidents (88 tracked + 1 pre-window 2026-05-23; 90 grid rows).
-  - New R90: 2026-12-25 ~6:38 a.m., Chippenham Parkway (Route 150) just north of Hopkins Road, Chesterfield — Chesterfield Fire and EMS Engine 203, parked at the scene of an earlier crash, was struck by a vehicle at high speed; one person extricated, two hospitalized with non-life-threatening injuries, no firefighters hurt, VSP investigating (4 articles merged: WTVR, NBC12, WRIC, RTD). Anchor `ROW_ANCHORS[90]` = approximate, 245 m north of the Hopkins Rd overpass on the VA-150 carriageway midpoint (37.44200, -77.47448), Dale district.
-  - Skips (6): not traffic ×4 — Missouri detention-center cell release (Gray), Alabama father/son shooting (Gray), Nolan Wells boating-death petition (Gray), Pittsylvania family-dog killing (RTD); wire/policy ×1 — Tesla Autopilot lawsuit (The Hill); out-of-locality ×1 — Magoffin County KY fatal crash after traffic-stop flee (Gray).
-  - Stage 1 exit 0: wtvr 370, nbc12 100, wric 31, vpm 20, richmonder 15, henrico citizen 15, rtd 41; 582 URLs → 10 candidates (40 RTD titles resolved). WRIC body 403s as usual. No collector failures.
-  - Safety net: 31 Google News queries (several 429s, retried) — nothing unlogged in-locality; only the 12/23 Caroline County 72-year-old truck driver (out of locality) and already-logged row 87/70 follow-ups.
-  - `publish_map.sh`: built `incidents=89 (window=88, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), PUBLISH f46b8b6, LIVE 89 matches. VRU 33, VDOT 29.
-
 - 2026-12-26 21:00 ET run (processed 12/25–12/26 articles, Saturday): 6 candidates → **0 new rows**, 4 skipped, 2 were follow-ups on row 88 (12/23 Midlothian Tpke pedestrian hit-and-run). Sheet stays 89 incidents (88 tracked + 1 pre-window 2026-05-23; 90 grid rows); **row 88 enriched** — Dec. 26 arrest of Keymya Walker, 19, of Richmond (felony hit-and-run) appended to What happened, Sources now WTVR; NBC12; WRIC, +2 links (NBC12, WRIC).
   - Skips (4): out-of-locality/wire ×3 — NY I-87 Saugerties 4-dead (WWNY/Gray), Alabama teens Tuscaloosa (WBRC/Gray), RTD Albemarle Snapchat manslaughter indictment; not traffic ×1 — Florida baby-in-toilet (Gray).
   - Stage 1 exit 0: wtvr 375, nbc12 100, wric 24, vpm 20, richmonder 15, henrico citizen 15, rtd 34; 573 URLs → 6 candidates (28 RTD titles resolved). WRIC body 403s as usual (description used). No collector failures.
@@ -658,6 +651,12 @@ per-source forensics) belongs in the run log or the sheet, not here.
   - Stage 1 exit 0 but **nbc12.com 0 raw entries (URLError / ConnectionReset)**; a direct re-fetch of the Arc RSS also reset — treat as a transient failure to watch, not "no NBC12 news". wtvr 393, wric 48, vpm 20, richmonder 15, henrico citizen 15, rtd 82; 563 URLs → 11 candidates (78 RTD titles resolved). WRIC body 403s as usual (description used).
   - Safety net: 30 Google News queries — nothing else unlogged in-locality; only NewsBreak scanner-only items (Bells Rd off I-95, Stony Point Pkwy, Magnolia & Third) from none of the 7 tracked outlets.
   - `publish_map.sh`: built `incidents=90 (window=89, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), PUBLISH a337d2c, LIVE 90 matches. VRU 33, VDOT 30.
+
+- 2026-12-29 21:00 ET run (processed 12/28–12/29 articles, Tuesday): 21 candidates → **0 new rows**, 21 skipped. Sheet stays 90 incidents (89 tracked + 1 pre-window 2026-05-23; 91 grid rows). No row edits this run.
+  - Skips (21): not traffic ×13 — VSP storm roundups (NBC12 500+, WRIC 562, RTD 560+), Gray wire copies (Tucson F-16 collision, Nebraska 3-year-old shooting, Wisconsin homicide, Tennessee dog rescue, Texas club shooting, Florida cold case, Florida traffic-stop kindness, Arkansas corpse-abuse charge), VDOT I-81/I-77 road conditions; out-of-locality ×8 — LA red-light fatal, Philadelphia cold case, NY Lowville crash, I-95 wrong-way MM 54 near Colonial Heights (checked against the four target polygons via `mm_reference.py`: MM 54 = 37.2542/-77.3967, inside none), Arizona motorcyclist, Cincinnati bus-stop pedestrian, Rockbridge falling tree, Louisa high-water rescue.
+  - Stage 1 exit 0: wtvr 407, nbc12 100, wric 78, vpm 20, richmonder 15, henrico citizen 15, rtd 62; 687 URLs → 21 candidates (53 RTD titles resolved). WRIC body 403s as usual (description used). No collector failures.
+  - Safety net: 30 Google News queries — nothing unlogged in-locality; cleared two look-alikes: "James River High students killed in Chesterfield crash ID'd" = re-indexed Apr 2023 crash, "Mother of 8 killed in suspect street-racing crash" = St. Louis (Gray wire). Storm fatals already covered by row 91.
+  - `publish_map.sh`: built `incidents=90 (window=89, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), PUBLISH no changes (map already current), LIVE 90 matches. VRU 33, VDOT 30.
 
 ## Police-report lookup — stage 3 (added 2026-09-18)
 - Script: `scripts/police_report_lookup.py --days 40` — fetches BOTH portals, scores

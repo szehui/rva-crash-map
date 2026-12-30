@@ -35,6 +35,14 @@ Archived from SKILL.md on 2026-12-25 (auto-cap: last 4 entries kept inline). New
 Archived from SKILL.md on 2026-12-26 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-27 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-28 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+Archived from SKILL.md on 2026-12-29 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+
+- 2026-12-25 21:00 ET run (processed 12/24–12/25 articles, Friday/Christmas): 10 candidates → **1 new row** (90). Sheet now 89 incidents (88 tracked + 1 pre-window 2026-05-23; 90 grid rows).
+  - New R90: 2026-12-25 ~6:38 a.m., Chippenham Parkway (Route 150) just north of Hopkins Road, Chesterfield — Chesterfield Fire and EMS Engine 203, parked at the scene of an earlier crash, was struck by a vehicle at high speed; one person extricated, two hospitalized with non-life-threatening injuries, no firefighters hurt, VSP investigating (4 articles merged: WTVR, NBC12, WRIC, RTD). Anchor `ROW_ANCHORS[90]` = approximate, 245 m north of the Hopkins Rd overpass on the VA-150 carriageway midpoint (37.44200, -77.47448), Dale district.
+  - Skips (6): not traffic ×4 — Missouri detention-center cell release (Gray), Alabama father/son shooting (Gray), Nolan Wells boating-death petition (Gray), Pittsylvania family-dog killing (RTD); wire/policy ×1 — Tesla Autopilot lawsuit (The Hill); out-of-locality ×1 — Magoffin County KY fatal crash after traffic-stop flee (Gray).
+  - Stage 1 exit 0: wtvr 370, nbc12 100, wric 31, vpm 20, richmonder 15, henrico citizen 15, rtd 41; 582 URLs → 10 candidates (40 RTD titles resolved). WRIC body 403s as usual. No collector failures.
+  - Safety net: 31 Google News queries (several 429s, retried) — nothing unlogged in-locality; only the 12/23 Caroline County 72-year-old truck driver (out of locality) and already-logged row 87/70 follow-ups.
+  - `publish_map.sh`: built `incidents=89 (window=88, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), PUBLISH f46b8b6, LIVE 89 matches. VRU 33, VDOT 29.
 
 - 2026-12-24 21:00 ET run (processed 12/23–12/24 articles, Thursday): 11 candidates → **2 new rows** (88, 89). Sheet now 88 incidents (87 tracked + 1 pre-window 2026-05-23; 89 grid rows).
   - New R88: 2026-12-23 ~8:40 p.m., Midlothian Turnpike & Greshamwood Place, Richmond — pedestrian hit-and-run, victim pronounced dead at scene, driver reportedly fled (WTVR only; VSI-sourced, no second outlet yet). Anchor = OSM shared node (37.50183, -77.52234), District 9.
