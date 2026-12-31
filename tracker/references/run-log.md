@@ -36,6 +36,13 @@ Archived from SKILL.md on 2026-12-26 (auto-cap: last 4 entries kept inline). New
 Archived from SKILL.md on 2026-12-27 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-28 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-29 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+Archived from SKILL.md on 2026-12-30 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+
+- 2026-12-26 21:00 ET run (processed 12/25–12/26 articles, Saturday): 6 candidates → **0 new rows**, 4 skipped, 2 were follow-ups on row 88 (12/23 Midlothian Tpke pedestrian hit-and-run). Sheet stays 89 incidents (88 tracked + 1 pre-window 2026-05-23; 90 grid rows); **row 88 enriched** — Dec. 26 arrest of Keymya Walker, 19, of Richmond (felony hit-and-run) appended to What happened, Sources now WTVR; NBC12; WRIC, +2 links (NBC12, WRIC).
+  - Skips (4): out-of-locality/wire ×3 — NY I-87 Saugerties 4-dead (WWNY/Gray), Alabama teens Tuscaloosa (WBRC/Gray), RTD Albemarle Snapchat manslaughter indictment; not traffic ×1 — Florida baby-in-toilet (Gray).
+  - Stage 1 exit 0: wtvr 375, nbc12 100, wric 24, vpm 20, richmonder 15, henrico citizen 15, rtd 34; 573 URLs → 6 candidates (28 RTD titles resolved). WRIC body 403s as usual (description used). No collector failures.
+  - Safety net: 15 Google News queries (1× 429) — nothing unlogged in-locality; repeats of rows 88/90 plus out-of-locality (Fredericksburg I-95 MM 120, Caroline County, Prince George's MD, Norfolk I-64).
+  - `publish_map.sh`: built `incidents=89 (window=88, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), PUBLISH 28c7069, LIVE 89 matches. VRU 33, VDOT 29.
 
 - 2026-12-25 21:00 ET run (processed 12/24–12/25 articles, Friday/Christmas): 10 candidates → **1 new row** (90). Sheet now 89 incidents (88 tracked + 1 pre-window 2026-05-23; 90 grid rows).
   - New R90: 2026-12-25 ~6:38 a.m., Chippenham Parkway (Route 150) just north of Hopkins Road, Chesterfield — Chesterfield Fire and EMS Engine 203, parked at the scene of an earlier crash, was struck by a vehicle at high speed; one person extricated, two hospitalized with non-life-threatening injuries, no firefighters hurt, VSP investigating (4 articles merged: WTVR, NBC12, WRIC, RTD). Anchor `ROW_ANCHORS[90]` = approximate, 245 m north of the Hopkins Rd overpass on the VA-150 carriageway midpoint (37.44200, -77.47448), Dale district.

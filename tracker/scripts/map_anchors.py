@@ -28,6 +28,9 @@ ANCHORS_PATH = os.path.expanduser("~/.hermes/state/rva_map_row_anchors.json")
 #             "interpolated" (mile-marker interpolation between OSM junctions)
 #             "midpoint" (vague source: corridor midpoint inside the locality)
 ROW_ANCHORS = {
+    94: (37.57390, -77.48350, "surveyed", "4100 block of W Broad St, pinned on the city side of the roadway; the OSM address node for 4100 (37.57401,-77.48337) sits ~3 m on the Henrico side because the Richmond/Henrico line runs along W Broad through this block (Census TIGERweb: 37.57401,-77.48337 = Henrico County, 37.5739,-77.4835 = Richmond city). RPD's Crash Team investigated the crash, so the row stays City of Richmond"),
+    93: (37.71996, -77.44842, "approximate", "OSM I-95 northbound carriageway (way 599982011) ~120 m south of the Lewistown Rd (Exit 89) overpass; offset along the NB carriageway from R22's crossing point so the two northbound rows at that exit do not collapse"),
+    92: (37.56740, -77.53941, "surveyed", "OSM shared intersection node Huguenot Rd x Kanawha Dr, Henrico (gap 0.0 m)"),
     91: (37.57963, -77.47440, "approximate", "OSM I-195 southbound carriageway (Beltline Expressway bridge, way 38335640) crosses CSX Acca Yard / Richmond Terminal Subdivision track (way 880021813) at this point, gap 3.4 m; the Acca Yard bridge sits just north of the Richmond city line (OSM relation 3864712), which is why the row is filed Henrico though VSP/WRIC called it 'in Richmond'"),
     90: (37.44200, -77.47448, "approximate", "Chippenham Parkway (VA-150) ~245 m north of the Hopkins Rd overpass, midpoint of the two carriageways; OSM closest approach Chippenham Pkwy x Hopkins Rd = 37.44075,-77.47226 (gap 32.8 m, grade-separated). Sources say 'on Chippenham Parkway just north of Hopkins Road'"),
     89: (37.54140, -77.38190, "surveyed", "OSM shared intersection node Nine Mile Rd x Dabbs House Rd, Henrico (gap 0.0 m)"),
@@ -114,6 +117,9 @@ ROW_ANCHORS = {
 
 # Fallback matching when row numbers shift: (row, location substring)
 ROW_LOCATION_HINTS = {
+    94: "4100 block of West Broad Street",
+    93: "I-95 northbound at Lewistown Road",
+    92: "Kanawha Drive & Huguenot Road",
     91: "I-195 southbound over the Acca train yard",
     90: "Chippenham Parkway (Route 150) just north of Hopkins",
     89: "Dabbs House Road",
