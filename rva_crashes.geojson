@@ -3042,8 +3042,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -77.48337,
-     37.57401
+     -77.4835,
+     37.5739
     ]
    },
    "properties": {
@@ -3064,8 +3064,8 @@
     "month": "2026-12",
     "pre_window": false,
     "geo_confidence": "surveyed",
-    "geo_how": "exact OSM address node 4100 West Broad Street, Richmond",
-    "district": "unattributed",
+    "geo_how": "4100 block of W Broad St, pinned on the city side of the roadway; the OSM address node for 4100 (37.57401,-77.48337) sits ~3 m on the Henrico side because the Richmond/Henrico line runs along W Broad through this block (Census TIGERweb: 37.57401,-77.48337 = Henrico County, 37.5739,-77.4835 = Richmond city). RPD's Crash Team investigated the crash, so the row stays City of Richmond",
+    "district": "District 1",
     "vru": true,
     "road_owner": null
    }
