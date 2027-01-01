@@ -2323,5 +2323,30 @@
   "district": "District 1",
   "vru": true,
   "road_owner": null
+ },
+ {
+  "row": 95,
+  "date": "2026-12-31",
+  "time": "~4:50 p.m. (Thursday)",
+  "location": "4000 block of Kingsland Road (Spencer's Express convenience store), Chesterfield County",
+  "locality": "Chesterfield County",
+  "what": "A pickup truck was driven into a Spencer's Express convenience store in the 4000 block of Kingsland Road on New Year's Eve. Chesterfield County Fire and EMS, including members of its Technical Rescue Team, was called to the store at 4:50 p.m. Thursday, Dec. 31 for a vehicle into a building; photos from the scene show a large hole in the front of the business. Fire officials said the pickup was driven into the building, causing significant damage, and firefighters planned to shore up the building before clearing the scene so it stays stable until repairs can be made. What caused the crash was not immediately available.",
+  "injuries": "Not reported",
+  "fatalities": "0 (none reported)",
+  "fatal_n": 0,
+  "inj_n": 0,
+  "severity": "property",
+  "sources": "NBC12 (WWBT); WRIC 8News",
+  "links": "https://www.12onyourside.com/2026/12/31/truck-crashes-into-chesterfield-convenience-store/; https://www.wric.com/news/local-news/chesterfield-county/truck-hits-store-kingsland-road-dec31/",
+  "lat": 37.404085330815,
+  "lon": -77.460988172168,
+  "approx": false,
+  "month": "2026-12",
+  "pre_window": false,
+  "geo_confidence": "approximate",
+  "geo_how": "4000 KINGSLAND RD, NORTH CHESTERFIELD, VA, 23237",
+  "district": "Dale",
+  "vru": false,
+  "road_owner": null
  }
 ]
