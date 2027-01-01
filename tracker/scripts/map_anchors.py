@@ -28,6 +28,7 @@ ANCHORS_PATH = os.path.expanduser("~/.hermes/state/rva_map_row_anchors.json")
 #             "interpolated" (mile-marker interpolation between OSM junctions)
 #             "midpoint" (vague source: corridor midpoint inside the locality)
 ROW_ANCHORS = {
+    95: (37.40443, -77.46139, "surveyed", "exact OSM address node 4000 Kingsland Rd (gap 0.0 m), Chesterfield (Dale district); Census geocode agreed at 37.40409,-77.46099 (45 m)"),
     94: (37.57390, -77.48350, "surveyed", "4100 block of W Broad St, pinned on the city side of the roadway; the OSM address node for 4100 (37.57401,-77.48337) sits ~3 m on the Henrico side because the Richmond/Henrico line runs along W Broad through this block (Census TIGERweb: 37.57401,-77.48337 = Henrico County, 37.5739,-77.4835 = Richmond city). RPD's Crash Team investigated the crash, so the row stays City of Richmond"),
     93: (37.71996, -77.44842, "approximate", "OSM I-95 northbound carriageway (way 599982011) ~120 m south of the Lewistown Rd (Exit 89) overpass; offset along the NB carriageway from R22's crossing point so the two northbound rows at that exit do not collapse"),
     92: (37.56740, -77.53941, "surveyed", "OSM shared intersection node Huguenot Rd x Kanawha Dr, Henrico (gap 0.0 m)"),
@@ -117,6 +118,7 @@ ROW_ANCHORS = {
 
 # Fallback matching when row numbers shift: (row, location substring)
 ROW_LOCATION_HINTS = {
+    95: "4000 block of Kingsland Road",
     94: "4100 block of West Broad Street",
     93: "I-95 northbound at Lewistown Road",
     92: "Kanawha Drive & Huguenot Road",

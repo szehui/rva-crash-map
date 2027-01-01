@@ -37,6 +37,13 @@ Archived from SKILL.md on 2026-12-27 (auto-cap: last 4 entries kept inline). New
 Archived from SKILL.md on 2026-12-28 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-29 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
 Archived from SKILL.md on 2026-12-30 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+Archived from SKILL.md on 2026-12-31 (auto-cap: last 4 entries kept inline). Newest entries live in SKILL.md `## Status`.
+
+- 2026-12-27 21:00 ET run (processed 12/26–12/27 articles, Sunday): 5 candidates → **0 new rows**, 5 skipped. Sheet stays 89 incidents (88 tracked + 1 pre-window 2026-05-23; 90 grid rows); **row 88 enriched** — RTD "Arrest made in deadly hit-and-run on Midlothian Turnpike" merged in (Sources + Richmond Times-Dispatch, +1 link).
+  - Skips (5): row-88 follow-ups ×2 — WTVR "Teen arrested in hit-and-run..." (already covered), RTD arrest story (link merged, not a new row); out-of-locality/wire ×2 — Covington KY e-bike (WXIX/Gray), Fulton County IL ATV (WEEK/Gray); not traffic ×1 — WRIC Henrico Mechanicsville Tpke vape-shop shooting.
+  - Stage 1 exit 0: wtvr 382, nbc12 100, wric 23, vpm 20, richmonder 15, henrico citizen 15, rtd 27; 572 URLs → 5 candidates (27 RTD titles resolved). WRIC body 403s as usual (description used). No collector failures.
+  - Safety net: 22 Google News queries (1× 429 retried) — nothing unlogged in-locality; only NewsBreak scanner-only Mechanicsville items (12/26 Creighton Rd car-into-tree, 12/25 I-295 off-road, no injuries) from none of the 7 tracked outlets, plus out-of-area (Fredericksburg I-95, Prince George's MD, Richmond Hill ON, NJ). NewsBreak Google-News links do not resolve without JS — skip them, they are not a tracked source.
+  - `publish_map.sh`: built `incidents=89 (window=88, pre_window=1)`, audit **clean** (WRONG COUNTY 0, COLLAPSED 0), PUBLISH 7296083, LIVE 89 matches. VRU 33, VDOT 29.
 
 - 2026-12-26 21:00 ET run (processed 12/25–12/26 articles, Saturday): 6 candidates → **0 new rows**, 4 skipped, 2 were follow-ups on row 88 (12/23 Midlothian Tpke pedestrian hit-and-run). Sheet stays 89 incidents (88 tracked + 1 pre-window 2026-05-23; 90 grid rows); **row 88 enriched** — Dec. 26 arrest of Keymya Walker, 19, of Richmond (felony hit-and-run) appended to What happened, Sources now WTVR; NBC12; WRIC, +2 links (NBC12, WRIC).
   - Skips (4): out-of-locality/wire ×3 — NY I-87 Saugerties 4-dead (WWNY/Gray), Alabama teens Tuscaloosa (WBRC/Gray), RTD Albemarle Snapchat manslaughter indictment; not traffic ×1 — Florida baby-in-toilet (Gray).
