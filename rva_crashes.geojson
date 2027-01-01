@@ -3075,8 +3075,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -77.460988172168,
-     37.404085330815
+     -77.46139,
+     37.40443
     ]
    },
    "properties": {
@@ -3096,8 +3096,8 @@
     "approx": false,
     "month": "2026-12",
     "pre_window": false,
-    "geo_confidence": "approximate",
-    "geo_how": "4000 KINGSLAND RD, NORTH CHESTERFIELD, VA, 23237",
+    "geo_confidence": "surveyed",
+    "geo_how": "exact OSM address node 4000 Kingsland Rd (gap 0.0 m), Chesterfield (Dale district); Census geocode agreed at 37.40409,-77.46099 (45 m)",
     "district": "Dale",
     "vru": false,
     "road_owner": null
