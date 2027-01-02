@@ -722,9 +722,19 @@ per-source forensics) belongs in the run log or the sheet, not here.
   cron prompt does not exist; a read helper with a candidate loop will succeed while
   a later write helper hardcoding `~/google_token.json` dies on FileNotFoundError.
   Resolve the path once and reuse.
-- Refresh "No matching public report (checked MM/DD/YYYY)" stamps on every sweep so
-  the cell records that the CURRENT window was actually swept — otherwise a stale
-  date reads as "never re-checked".
+- Refresh "No matching public report (checked MM/DD/YYYY)" stamps on every sweep so the
+  cell records that the CURRENT window was actually swept — otherwise a stale date reads as
+  "never re-checked".
+- **The Henrico export holds ~1 record for the current day (records post ~1 day later).** A
+  row whose crash is hours old can only get a stamp - say so honestly ("checked <date>;
+  portal had not yet posted <date> records") and re-check next sweep.
+- **A fatal Henrico crash may sit in the portal only as `2700 - Traffic Violation` at the
+  named crossing for days before the `3411 - Fatal` record posts** (2026-12-28 Kanawha Dr &
+  Huguenot Rd: ICR 261228040-1, 2 min after the call, no 3411 anywhere in the export a week
+  later). A 2700 at the exact intersection/date/minute is still the right ICR — write it,
+  name the offense class as the portal shows it, and note in the cell that a fatal record
+  may post later. Same rule as the R56 pursuit record: the citation-class row is often all
+  the portal holds.
 
 ## Signal vs noise (regex)
 - Detect highway keywords in sheet's Location text via `INTERSTATE_RE`:
@@ -756,7 +766,7 @@ per-source forensics) belongs in the run log or the sheet, not here.
 - Richmond reports can lag: portal only shows "OTHER"/offense classifications, no injury/
   fatality detail. Report format: incident# — address — datetime — offenses — disposition.
 - Known portal quirks: dates M/D/YYYY; incident # = YYYYMMDD### (### = sequence).
-- **Portal data outage (found 2026-11-13, still ongoing 2026-12-18): the `OTHER` listing returns ZERO rows for every date after 2026-10-10.** Re-confirmed 12/18: 9/25–10/05 → 504 rows, 10/25–12/18 → 0, 12/01–12/18 → 0 (same signature every week since). Consequence: **a Richmond `no_match` verdict is meaningless in this state — never write a fresh "No matching public report (checked <date>)" stamp for a Richmond row while the portal is down.** Sanity check first: query 9/25–10/05 and the recent window; old full + recent empty ⇒ portal outage, not "no incidents". Full history in `references/run-log.md`.
+- **Portal data outage (found 2026-11-13, still ongoing 2027-01-01): the `OTHER` listing returns ZERO rows for every date after 2026-10-10.** Re-confirmed 12/18: 9/25–10/05 → 504 rows, 10/25–12/18 → 0, 12/01–12/18 → 0 (same signature every week since). Consequence: **a Richmond `no_match` verdict is meaningless in this state — never write a fresh "No matching public report (checked <date>)" stamp for a Richmond row while the portal is down.** Sanity check first: query 9/25–10/05 and the recent window; old full + recent empty ⇒ portal outage, not "no incidents". Full history in `references/run-log.md`.
 
 - Portal https://ppd.henrico.gov/incident-crime-reports is an htmx app — no JS needed.
   POST form-encoded to the same URL with header `HX-Request: true` +
