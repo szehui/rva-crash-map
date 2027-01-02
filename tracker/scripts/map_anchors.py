@@ -28,6 +28,8 @@ ANCHORS_PATH = os.path.expanduser("~/.hermes/state/rva_map_row_anchors.json")
 #             "interpolated" (mile-marker interpolation between OSM junctions)
 #             "midpoint" (vague source: corridor midpoint inside the locality)
 ROW_ANCHORS = {
+    97: (37.47977, -77.43054, "approximate", "OSM I-95 northbound carriageway (way 46789275, oneway south->north) at the Ruffin Rd crossing, interpolated along the way between nodes 37.47221,-77.42880 and 37.48098,-77.43076, offset ~5 m to the left (west) edge where the vehicle hit the concrete barrier; Ruffin Rd (way 6036695) ends at the I-95 overpass at 37.47977,-77.43085. Census TIGERweb: 37.47977,-77.43054 = Richmond city (matches WRIC's 'Richmond's Southside')"),
+    96: (37.58232, -77.49474, "surveyed", "exact OSM address node 4909 W Broad St, Henrico (gap 0.0 m) — inside the 4900 block the story names, and on the Henrico side of the line; the Richmond/Henrico boundary crosses W Broad at ~37.5818,-77.4937 and the block's own numbered nodes (4909/4913/4915/4916/4925) all test Henrico, while the 4900 node sits ~3 m city-side. Henrico PD's Crash Investigator (C. Bolinger) worked the crash. Census TIGERweb: 37.58232,-77.49474 = Henrico County"),
     95: (37.40443, -77.46139, "surveyed", "exact OSM address node 4000 Kingsland Rd (gap 0.0 m), Chesterfield (Dale district); Census geocode agreed at 37.40409,-77.46099 (45 m)"),
     94: (37.57390, -77.48350, "surveyed", "4100 block of W Broad St, pinned on the city side of the roadway; the OSM address node for 4100 (37.57401,-77.48337) sits ~3 m on the Henrico side because the Richmond/Henrico line runs along W Broad through this block (Census TIGERweb: 37.57401,-77.48337 = Henrico County, 37.5739,-77.4835 = Richmond city). RPD's Crash Team investigated the crash, so the row stays City of Richmond"),
     93: (37.71996, -77.44842, "approximate", "OSM I-95 northbound carriageway (way 599982011) ~120 m south of the Lewistown Rd (Exit 89) overpass; offset along the NB carriageway from R22's crossing point so the two northbound rows at that exit do not collapse"),
@@ -118,6 +120,8 @@ ROW_ANCHORS = {
 
 # Fallback matching when row numbers shift: (row, location substring)
 ROW_LOCATION_HINTS = {
+    97: "I-95 northbound near Ruffin Road",
+    96: "4900 block of West Broad Street",
     95: "4000 block of Kingsland Road",
     94: "4100 block of West Broad Street",
     93: "I-95 northbound at Lewistown Road",
